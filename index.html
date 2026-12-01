@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamer's Calendar</title>
+<meta name="description" id="meta-desc" content="Le date di uscita dei videogiochi PC e console da dicembre 2026 in poi, a cura di Gamer's Digest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout: palinsesto a righe raggruppate per mese; a sinistra la data stampata come un biglietto, a destra scheda e azioni. Barra filtri compatta in alto. */
+:root {
+  --bg: #eceff4;
+  --surface: #ffffff;
+  --ink: #141a26;
+  --muted: #5a6476;
+  --line: #d5dbe5;
+  --accent: #2448cc;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3e9fb;
+  --hot: #d93a22;
+  --ok: #1f7a3d;
+  --warn-bg: #fff4d6;
+  --warn-ink: #6b4b00;
+  --pc: #5a6476; --ps: #2763d8; --xb: #23883a; --nin: #d8102a;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1320; --surface: #161d2c; --ink: #e9edf5; --muted: #9ba5b9; --line: #283247;
+    --accent: #8aa2ff; --accent-ink: #0e1320; --accent-soft: #1f2a48; --hot: #ff7a5e; --ok: #6fcf8f;
+    --warn-bg: #3a2f12; --warn-ink: #f3d68a;
+    --pc: #aab3c4; --ps: #6d9cff; --xb: #5fcf78; --nin: #ff5c6f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1320; --surface: #161d2c; --ink: #e9edf5; --muted: #9ba5b9; --line: #283247;
+  --accent: #8aa2ff; --accent-ink: #0e1320; --accent-soft: #1f2a48; --hot: #ff7a5e; --ok: #6fcf8f;
+  --warn-bg: #3a2f12; --warn-ink: #f3d68a;
+  --pc: #aab3c4; --ps: #6d9cff; --xb: #5fcf78; --nin: #ff5c6f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--font-body); }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+/* Testata */
+.masthead { padding: 28px 0 18px; display: grid; gap: 6px; }
+.brand { font: 700 13px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--hot); }
+.brand a { color: inherit; text-decoration: none; }
+h1 { font: 700 clamp(34px, 6vw, 56px)/0.95 var(--font-display); letter-spacing: .01em; margin: 0; text-transform: uppercase; text-wrap: balance; }
+.titlerow { display: flex; align-items: center; gap: 12px 16px; }
+.titlerow h1 { min-width: 0; }
+.seg.lang { flex: none; }
+.seg.lang button { padding: 7px 12px; font: 700 13px/1 var(--font-mono); letter-spacing: .06em; }
+.sub { margin: 4px 0 0; color: var(--muted); max-width: 70ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+.stat b { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.promo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--hot); border-radius: var(--r); color: var(--ink); text-decoration: none; font-size: 15px; max-width: 760px; }
+.promo:hover { border-color: var(--hot); }
+.promo-cta { color: var(--hot); white-space: nowrap; }
+.promo-arrow { font: 700 22px/1 var(--font-display); color: var(--hot); flex: none; }
+
+/* Barra fissa in alto: ricerca e vista restano visibili durante lo scorrimento */
+html { scroll-padding-top: calc(var(--sticky-h, 64px) + 8px); }
+#sticky-sentinel { height: 1px; margin-bottom: -1px; }
+.stickybar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px 16px; padding: 10px 0; margin-top: 12px; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+.stickybar.stuck { box-shadow: 0 0 0 100vmax var(--bg), 0 1px 0 100vmax var(--line); clip-path: inset(0 -100vmax -1px); }
+.stickybar .search { position: relative; display: block; flex: 1 1 auto; min-width: 0; }
+.stickybar input[type="search"] { padding-left: 40px; background: var(--surface); }
+.search-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+.viewsw { display: flex; align-items: center; gap: 8px; flex: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (max-width: 600px) {
+  .viewsw .lbl, .seg .seg-t { display: none; }
+  .viewsw .seg button { padding: 9px 11px; }
+}
+/* Tab */
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); margin-top: 8px; }
+.tab { appearance: none; border: 0; background: none; color: var(--muted); font: 700 20px/1 var(--font-display); text-transform: uppercase; letter-spacing: .03em; padding: 12px 14px 10px; cursor: pointer; border-bottom: 4px solid transparent; margin-bottom: -2px; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+/* Scheda Changelog: le novità della pagina, una riga per giorno */
+.log-lead { color: var(--muted); margin: 18px 0 12px; }
+.log-wrap { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; }
+table.log { width: 100%; border-collapse: collapse; }
+.log th, .log td { text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
+.log thead th { border-top: 0; font: 700 12px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 12px; padding-bottom: 12px; }
+.log tbody th { white-space: nowrap; font-weight: 700; }
+.log td.log-n { width: 28%; }
+.log-items { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-weight: 600; }
+.log-items li { padding-left: 14px; position: relative; }
+.log-items li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.tabs { overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; }
+.tab .ts { display: none; }
+/* Telefoni stretti: schede ridotte solo quanto serve a stare in una riga */
+@media (max-width: 409px) { .tabs .tab { font-size: 18px; padding: 12px 10px 10px; } .tabs .tab .count { margin-left: 4px; } }
+@media (max-width: 374px) { .tabs .tab { font-size: 17px; padding: 12px 8px 10px; letter-spacing: .02em; } .tabs .tab .count { padding: 3px 6px; } }
+@media (max-width: 329px) { .tabs { gap: 2px; } .tabs .tab { font-size: 16px; padding: 12px 6px 10px; letter-spacing: .01em; } .tabs .tab .count { padding: 2px 5px; margin-left: 3px; } }
+@media (max-width: 600px) {
+  .tab .tl { display: none; }
+  .tab .ts { display: inline; }
+  .log thead { display: none; }
+  .log tr { display: block; padding: 14px 14px 12px; border-top: 1px solid var(--line); }
+  .log tbody tr:first-child { border-top: 0; }
+  .log th, .log td { display: block; border: 0; padding: 0; width: auto; }
+  .log td.log-n { width: auto; margin: 8px 0; }
+  .log td::before { content: attr(data-l); display: block; font: 700 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 4px; }
+}
+.tab .count { font: 500 13px/1 var(--font-mono); background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 3px 7px; margin-left: 6px; vertical-align: 2px; }
+
+/* Controlli */
+.controls { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; margin: 16px 0; display: grid; gap: 12px; }
+.search { display: grid; gap: 4px; }
+label, .lbl { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+input[type="search"], input[type="text"], select { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; min-width: 0; }
+input[type="search"] { font-size: 16px; padding: 11px 12px; }
+.filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.more > summary { cursor: pointer; font: 700 18px/1 var(--font-display); text-transform: uppercase; letter-spacing: .03em; padding: 4px 0; list-style-position: inside; }
+.more-body { display: grid; gap: 12px; margin-top: 10px; }
+.field { display: grid; gap: 4px; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chipbtn { appearance: none; font: 500 13px/1 var(--font-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.chipbtn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.sortrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.sortrow .field { flex: 1 1 160px; }
+.dir { appearance: none; font: 600 13px/1 var(--font-body); background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; cursor: pointer; white-space: nowrap; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.check { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink); text-transform: none; letter-spacing: 0; font-weight: 400; }
+.btn { appearance: none; font: 600 14px/1 var(--font-body); border-radius: 8px; padding: 10px 14px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.result-count { color: var(--muted); font-size: 14px; }
+.result-count b { color: var(--ink); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Elenco */
+.month { margin: 26px 0 10px; display: flex; align-items: baseline; gap: 10px; }
+.month h2 { font: 700 26px/1 var(--font-display); text-transform: uppercase; margin: 0; letter-spacing: .02em; }
+.month span { font: 500 13px/1 var(--font-mono); color: var(--muted); }
+.list { display: grid; gap: 10px; }
+.game { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 0 16px; padding: 14px; align-items: start; }
+.g-side { display: grid; gap: 8px; min-width: 0; }
+.poster { position: relative; width: 100%; aspect-ratio: 2 / 3; border-radius: 8px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); }
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.poster.h img.fill { filter: blur(14px) brightness(.6); transform: scale(1.25); }
+.poster.h img.main { object-fit: contain; }
+.poster.ph { display: grid; place-items: center; background: linear-gradient(160deg, var(--accent-soft), var(--bg)); }
+.poster.ph span { font: 700 26px/1 var(--font-display); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.g-cdate { display: none; font-size: 14px; color: var(--muted); }
+.g-cdate b { color: var(--ink); font-weight: 600; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); gap: 2px; }
+.seg button { appearance: none; border: 0; background: none; color: var(--muted); font: 600 14px/1 var(--font-body); padding: 8px 14px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.seg svg { width: 16px; height: 16px; }
+/* Vista compatta: titolo, immagine, data, preferiti e Google Calendar */
+.compact .game:not(.open) { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 0 14px; padding: 10px 12px; align-items: center; }
+.compact .game:not(.open) .ticket, .compact .game:not(.open) .g-alt, .compact .game:not(.open) .g-meta, .compact .game:not(.open) .tags, .compact .game:not(.open) .note, .compact .game:not(.open) .stores { display: none; }
+.compact .game:not(.open) .g-cdate { display: block; }
+.compact .game:not(.open) .g-main { gap: 4px; }
+.compact .game:not(.open) .g-title { font-size: 19px; }
+.compact .game:not(.open) .g-actions { min-width: 0; grid-auto-flow: column; }
+.compact .game:not(.open) .fav, .compact .game:not(.open) .cal { padding: 8px 10px; font-size: 13px; }
+.compact .list { gap: 8px; }
+.l-short { display: none; }
+/* Vista a griglia: locandine affiancate, tante colonne quante ne stanno nello schermo */
+.grid .list { grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); grid-auto-flow: row dense; gap: 12px; }
+/* Scheda aperta dalla griglia: occupa tutta la riga e mostra tutti i dettagli */
+.grid .game.open { grid-column: 1 / -1; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.grid .poster { cursor: zoom-in; }
+.grid .game.open .poster { cursor: zoom-out; }
+.grid .poster:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* Vista compatta: un clic sulla scheda la apre con tutti i dettagli, un altro la richiude */
+.compact .game { cursor: pointer; }
+.compact .game.open { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.compact .poster:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.grid .game:not(.open) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 10px; padding: 10px; align-items: stretch; }
+.grid .game.is-fav:not(.open) { box-shadow: inset 0 4px 0 var(--hot); }
+.grid .game:not(.open) .ticket, .grid .game:not(.open) .g-alt, .grid .game:not(.open) .g-meta, .grid .game:not(.open) .tags, .grid .game:not(.open) .note, .grid .game:not(.open) .stores, .grid .game:not(.open) .cdl { display: none; }
+.grid .game:not(.open) .g-cdate { display: block; font-size: 13px; }
+.grid .game:not(.open) .g-main { gap: 4px; align-content: start; }
+.grid .game:not(.open) .g-title { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.grid .game:not(.open) .g-cdate { font-size: 14px; text-align: center; }
+.grid .game:not(.open) .g-actions { grid-column: auto; min-width: 0; grid-template-columns: minmax(0, 1fr) auto; grid-auto-flow: row; gap: 6px; }
+.grid .game:not(.open) .fav, .grid .game:not(.open) .cal { padding: 8px 10px; font-size: 13px; }
+.grid .game:not(.open) .l-full { display: none; }
+.grid .game:not(.open) .l-short { display: inline; }
+.grid .game:not(.open) .cal-t { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 600px) {
+  .grid .list { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
+  .grid .game:not(.open) { padding: 8px; }
+}
+.compact .game:not(.open) .l-full { display: none; }
+.compact .game:not(.open) .l-short { display: inline; }
+.game.is-fav { border-color: var(--hot); box-shadow: inset 4px 0 0 var(--hot); }
+.ticket { border: 2px dashed var(--line); border-radius: 8px; text-align: center; padding: 8px 4px; font-family: var(--font-mono); line-height: 1.1; }
+.ticket .wd { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: .08em; }
+.ticket .d { font: 700 34px/1 var(--font-display); display: block; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.ticket .m { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.ticket.tba .d { font-size: 22px; }
+.g-main { min-width: 0; display: grid; gap: 6px; }
+.g-title { font: 700 22px/1.05 var(--font-display); margin: 0; letter-spacing: .01em; text-wrap: balance; }
+.g-alt { font-size: 13px; color: var(--muted); font-style: italic; }
+.g-meta { font-size: 14px; color: var(--muted); }
+.g-meta b { color: var(--ink); font-weight: 500; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 12px; border-radius: 6px; padding: 3px 8px; background: var(--bg); border: 1px solid var(--line); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.tag.genre { background: var(--accent-soft); border-color: transparent; color: var(--ink); }
+.tag.fmt-fd { border-color: var(--ok); color: var(--ok); }
+.note { font-size: 13px; background: var(--warn-bg); color: var(--warn-ink); border-radius: 6px; padding: 5px 9px; }
+.stores { display: flex; flex-wrap: wrap; gap: 6px; }
+.store { font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; color: var(--ink); display: inline-flex; gap: 6px; align-items: center; }
+.store:hover { border-color: var(--accent); color: var(--accent); }
+.store.search { font-weight: 400; color: var(--muted); border-style: dashed; }
+.g-actions { display: grid; gap: 8px; justify-items: stretch; min-width: 168px; }
+.fav { appearance: none; font: 600 14px/1 var(--font-body); border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 9px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; justify-content: center; }
+.fav[aria-pressed="true"] { background: var(--hot); border-color: var(--hot); color: #fff; }
+.fav svg, .cal svg { width: 16px; height: 16px; }
+.cal { appearance: none; font: 600 14px/1 var(--font-body); border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); border-radius: 8px; padding: 9px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; justify-content: center; }
+.cal[disabled] { border-color: var(--line); background: var(--bg); color: var(--muted); cursor: not-allowed; }
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r); padding: 28px; text-align: center; color: var(--muted); }
+.favbar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; margin: 16px 0; display: grid; gap: 10px; }
+.favbar p { margin: 0; color: var(--muted); max-width: 75ch; font-size: 14px; }
+.favbar .row { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Riquadri richiudibili dei preferiti: una riga che si apre con un clic */
+.fold { display: block; padding: 0; margin: 10px 0; }
+.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; font-weight: 600; color: var(--ink); border-radius: var(--r); }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary:hover { background: var(--accent-soft); }
+.fold[open] > summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.fold .chev { width: 22px; height: 22px; flex: none; color: var(--accent); }
+.fold[open] .chev { transform: rotate(180deg); }
+.fold .ss { display: none; }
+/* Etichette corte delle righe dei Preferiti solo dove quelle lunghe non stanno in una riga (misurate col carattere vero) */
+@media (max-width: 410px) { html[lang="it"] .fold .sl { display: none; } html[lang="it"] .fold .ss { display: inline; } }
+@media (max-width: 429px) { html[lang="en"] .fold .sl { display: none; } html[lang="en"] .fold .ss { display: inline; } }
+.fold-body { display: grid; gap: 10px; padding: 4px 16px 16px; }
+@media (prefers-reduced-motion: no-preference) { .fold .chev { transition: transform .15s; } }
+.steps { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 14px; max-width: 75ch; }
+#code-in { flex: 1 1 240px; width: auto; font-family: var(--font-mono); font-size: 14px; }
+#code-out, #ics-text { width: 100%; font: 12px/1.4 var(--font-mono); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; resize: vertical; }
+.status { font-size: 13px; color: var(--ok); min-height: 1.2em; }
+.legend { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+footer { margin: 36px 0 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: grid; gap: 8px; }
+footer p { margin: 0; max-width: 80ch; }
+.loading { padding: 40px 0; color: var(--muted); }
+[hidden] { display: none !important; }
+
+/* Finestra di conferma */
+.modal-bg { position: fixed; inset: 0; background: rgba(8, 12, 22, .55); display: grid; place-items: center; padding: 16px; z-index: 10; }
+.modal { background: var(--surface); color: var(--ink); border-radius: 12px; border: 1px solid var(--line); max-width: 460px; width: 100%; padding: 20px; display: grid; gap: 12px; box-shadow: 0 18px 50px rgba(0,0,0,.25); }
+.modal h3 { font: 700 24px/1.05 var(--font-display); text-transform: uppercase; margin: 0; }
+.modal p { margin: 0; font-size: 14px; }
+.modal dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 14px; }
+.modal dt { color: var(--muted); }
+.modal dd { margin: 0; }
+.modal .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+
+@media (max-width: 760px) {
+  .game { grid-template-columns: 80px minmax(0, 1fr); gap: 10px 12px; }
+  .compact .game:not(.open) { grid-template-columns: 56px minmax(0, 1fr); gap: 8px 12px; }
+  .compact .game:not(.open) .g-actions { grid-column: 1 / -1; grid-auto-flow: row; }
+  .ticket .d { font-size: 28px; }
+  .g-actions { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; min-width: 0; }
+  .g-title { font-size: 20px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fav, .chipbtn, .store, .tab { transition: background-color .15s, color .15s, border-color .15s; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand"><a href="https://gdigest.substack.com/p/calendario-uscite-videogiochi" target="_blank" rel="noopener" data-i18n="brand">Gamer's Digest presenta</a></div>
+    <div class="titlerow">
+      <h1>Gamer's Calendar</h1>
+      <div class="seg lang" role="group" id="lang-switch" data-i18n-attr="aria-label:langAria" aria-label="Lingua">
+        <button type="button" data-lang="it" lang="it" title="Italiano" aria-pressed="true">IT</button>
+        <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <p class="sub" data-i18n="sub">Le date di uscita di PC e console da dicembre 2026 in poi, con piattaforme, store e formato. Cerca un titolo, filtra, salva i tuoi preferiti e aggiungi le date al tuo Google Calendar.</p>
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <a class="promo" href="https://gdigest.substack.com/" target="_blank" rel="noopener">
+      <span data-i18n-html="promo"><b>Gamer's Digest</b> è la newsletter di informazione e divulgazione sui videogiochi scritta da Alessandro Giovannini. <b class="promo-cta">Iscriviti gratis!</b></span>
+      <span class="promo-arrow" aria-hidden="true">→</span>
+    </a>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Sezioni" data-i18n-attr="aria-label:tabsAria">
+    <button class="tab" role="tab" id="tab-uscite" aria-controls="panel" aria-selected="true"><span class="tl" data-i18n="tabAll">Tutte le uscite</span><span class="ts" data-i18n="tabAllShort">Uscite</span></button>
+    <button class="tab" role="tab" id="tab-preferiti" aria-controls="panel" aria-selected="false"><span data-i18n="tabFav">Preferiti</span><span class="count" id="fav-count">0</span></button>
+    <button class="tab" role="tab" id="tab-changelog" aria-controls="panel" aria-selected="false" data-i18n="tabLog">Changelog</button>
+  </div>
+
+  <div id="sticky-sentinel" aria-hidden="true"></div>
+  <div class="stickybar" id="stickybar">
+    <div class="search">
+      <label for="q" class="sr-only" data-i18n="searchLabel">Cerca un titolo</label>
+      <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+      <input type="search" id="q" placeholder="Cerca un titolo (es. Fable, Persona, Metroid…)" autocomplete="off">
+    </div>
+    <div class="viewsw"><span class="lbl" id="view-label" data-i18n="view">Vista</span>
+      <div class="seg" role="group" aria-labelledby="view-label">
+        <button type="button" id="view-exp" aria-pressed="true" data-i18n-attr="title:expanded"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18v7H3zM3 13h18v7H3z"/></svg><span class="seg-t" data-i18n="expanded">Espansa</span></button>
+        <button type="button" id="view-cmp" aria-pressed="false" data-i18n-attr="title:compact"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18v3H3zM3 9h18v3H3zM3 14h18v3H3zM3 19h18v2H3z"/></svg><span class="seg-t" data-i18n="compact">Compatta</span></button>
+        <button type="button" id="view-grid" aria-pressed="false" data-i18n-attr="title:gridView"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span class="seg-t" data-i18n="gridView">Griglia</span></button>
+      </div>
+    </div>
+  </div>
+
+  <section class="controls" id="controls" aria-label="Ricerca e filtri" data-i18n-attr="aria-label:controlsAria">
+    <details class="more" id="more" open>
+    <summary data-i18n="moreSummary">Filtri e ordinamento</summary>
+    <div class="more-body">
+    <div class="field">
+      <span class="lbl" id="pl-label" data-i18n="platforms">Piattaforme</span>
+      <div class="chips" id="pl-chips" role="group" aria-labelledby="pl-label"></div>
+    </div>
+    <div class="filters">
+      <div class="field"><label for="f-month" data-i18n="month">Mese</label><select id="f-month"></select></div>
+      <div class="field"><label for="f-store" data-i18n="pcStore">Store PC</label><select id="f-store"></select></div>
+      <div class="field"><label for="f-genre" data-i18n="genre">Genere</label><select id="f-genre"></select></div>
+      <div class="field"><label for="f-format" data-i18n="format">Formato</label><select id="f-format"></select></div>
+      <div class="field"><label for="f-dev" data-i18n="developer">Sviluppatore</label><select id="f-dev"></select></div>
+      <div class="field"><label for="f-pub" data-i18n="publisher">Publisher</label><select id="f-pub"></select></div>
+    </div>
+    <div class="sortrow">
+      <div class="field"><label for="s1" data-i18n="sortBy">Ordina per</label><select id="s1"></select></div>
+      <button class="dir" id="d1" type="button" aria-label="Inverti ordine" data-i18n-attr="aria-label:invert1">Crescente ↑</button>
+      <div class="field"><label for="s2" data-i18n="thenBy">Poi per</label><select id="s2"></select></div>
+      <button class="dir" id="d2" type="button" aria-label="Inverti ordine secondario" data-i18n-attr="aria-label:invert2">Crescente ↑</button>
+    </div>
+    </div>
+    </details>
+    <div class="toolbar">
+      <label class="check" for="f-past"><input type="checkbox" id="f-past"> <span data-i18n="past">Mostra anche i giochi già usciti</span></label>
+      <div class="result-count" id="result-count" aria-live="polite"></div>
+      <button class="btn" type="button" id="reset" data-i18n="reset">Azzera filtri</button>
+    </div>
+  </section>
+
+  <details class="favbar fold" id="sync" hidden>
+    <summary><span><span class="sl" data-i18n="syncSummary">Importa la lista preferiti in un altro browser</span><span class="ss" data-i18n="syncSummaryShort">Importa su un altro browser</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15.6 5.4 9l1.4-1.4 5.2 5.2 5.2-5.2L18.6 9z"/></svg></summary>
+    <div class="fold-body">
+    <p data-i18n-html="syncText"><b>Porta la tua lista su un altro browser o sul telefono.</b> I preferiti restano salvati solo nel browser che stai usando. Per ritrovarli altrove copia il codice della lista, mandatelo come preferisci (per esempio su WhatsApp o per email) e incollalo qui nell'altro browser: i giochi si aggiungono a quelli già salvati.</p>
+    <div class="row">
+      <button class="btn primary" type="button" id="code-copy" data-i18n="codeCopy">Copia il codice della mia lista</button>
+    </div>
+    <div class="field" id="code-manual" hidden>
+      <label for="code-out" data-i18n="codeManual">Se la copia automatica non funziona, seleziona il codice e copialo a mano</label>
+      <textarea id="code-out" readonly rows="2"></textarea>
+    </div>
+    <div class="field">
+      <label for="code-in" data-i18n="codeIn">Hai un codice? Incollalo qui</label>
+      <div class="row">
+        <input type="text" id="code-in" placeholder="GD-PREFERITI:…" autocomplete="off" spellcheck="false">
+        <button class="btn" type="button" id="code-import" data-i18n="codeImport">Importa i preferiti</button>
+      </div>
+    </div>
+    <div class="status" id="code-status" aria-live="polite"></div>
+    </div>
+  </details>
+
+  <details class="favbar fold" id="favbar" hidden>
+    <summary><span><span class="sl" data-i18n="favbarSummary">Importa la lista preferiti in Google Calendar</span><span class="ss" data-i18n="favbarSummaryShort">Importa su Google Calendar</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15.6 5.4 9l1.4-1.4 5.2 5.2 5.2-5.2L18.6 9z"/></svg></summary>
+    <div class="fold-body">
+    <ol class="steps">
+      <li data-i18n-html="step1">Premi <b>Copia i preferiti per il calendario</b> qui sotto. Vengono copiati solo i giochi con il giorno di uscita già fissato: quelli con una data ancora generica (un mese, un trimestre o solo l'anno) restano fuori.</li>
+      <li data-i18n-html="step2">Apri un editor di testo semplice (Blocco note su Windows; su Mac TextEdit, dopo aver scelto <b>Formato › Converti in testo normale</b>), incolla e salva il file con il nome <b>uscite.ics</b>, con codifica UTF-8.</li>
+      <li data-i18n-html="step3">Apri <b>calendar.google.com</b> dal browser del computer (dall'app per smartphone non si può importare). Consiglio: crea prima un calendario apposito da <b>Altri calendari › + › Crea nuovo calendario</b>, così potrai cancellare tutte le uscite in un colpo solo.</li>
+      <li data-i18n-html="step4">Vai su <b>Impostazioni</b> (l'icona a ingranaggio) › <b>Importa ed esporta</b> › <b>Seleziona il file dal computer</b>, scegli uscite.ics e il calendario di destinazione, poi premi <b>Importa</b>.</li>
+    </ol>
+    <div class="row">
+      <button class="btn primary" type="button" id="ics-copy" data-i18n="icsCopy">Copia i preferiti per il calendario</button>
+      <button class="btn" type="button" id="ics-dl" hidden data-i18n="icsDl">Scarica il file uscite.ics</button>
+    </div>
+    <div class="status" id="ics-status" aria-live="polite"></div>
+    <div class="field" id="ics-manual" hidden>
+      <label for="ics-text" data-i18n="icsManual">Se la copia automatica non funziona, seleziona tutto il testo qui sotto e copialo a mano</label>
+      <textarea id="ics-text" readonly rows="6"></textarea>
+    </div>
+    </div>
+  </details>
+
+  <main id="panel" role="tabpanel" aria-labelledby="tab-uscite">
+    <div class="loading" id="loading" data-i18n="loading">Carico le uscite…</div>
+    <div id="list"></div>
+    <div id="log" hidden></div>
+  </main>
+
+  <footer>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--pc)"></span> PC</span>
+      <span><span class="dot" style="background:var(--ps)"></span> PlayStation</span>
+      <span><span class="dot" style="background:var(--xb)"></span> Xbox</span>
+      <span><span class="dot" style="background:var(--nin)"></span> Nintendo</span>
+      <span data-i18n="legendSearch">Link tratteggiati: ricerca nello store, la pagina del gioco non è ancora collegata.</span>
+    </div>
+    <p data-i18n-html="fmtNote"><b>Formato.</b> «Fisico e digitale» indica i giochi con un'edizione su disco o cartuccia annunciata o abituale per quel publisher; «Digitale, fisico n.d.» i giochi senza un'edizione retail annunciata. Controlla sempre nei negozi prima di comprare.</p>
+    <p><b data-i18n="srcLbl">Fonti.</b> <span id="sources"></span><span data-i18n="srcTail">. Le date possono cambiare: il database viene aggiornato ogni settimana e le discrepanze tra le fonti sono segnalate nelle note.</span></p>
+    <p data-i18n-html="credit">A cura di <a href="https://gdigest.substack.com/" target="_blank" rel="noopener">Gamer's Digest</a>, la newsletter mensile sull'industria dei videogiochi. <a href="https://gdigest.substack.com/subscribe" target="_blank" rel="noopener">Iscriviti gratis</a>.</p>
+  </footer>
+</div>
+
+<div class="modal-bg" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <h3 id="m-title" data-i18n="mTitle">Aggiungi a Google Calendar</h3>
+    <p data-i18n-html="mText">Si apre Google Calendar con l'evento già compilato. Niente viene salvato finché non premi <b>Salva</b> nel tuo calendario.</p>
+    <dl>
+      <dt data-i18n="mGame">Gioco</dt><dd id="m-game"></dd>
+      <dt data-i18n="mDate">Data</dt><dd id="m-date"></dd>
+      <dt data-i18n="mEvent">Evento</dt><dd data-i18n="mAllDay">Tutto il giorno</dd>
+    </dl>
+    <label class="check" for="m-skip"><input type="checkbox" id="m-skip"> <span data-i18n="mSkip">Non chiedermelo più su questo dispositivo</span></label>
+    <div class="row">
+      <button class="btn" type="button" id="m-cancel" data-i18n="mCancel">Annulla</button>
+      <a class="btn primary" id="m-go" href="#" target="_blank" rel="noopener" data-i18n="mGo">Apri Google Calendar</a>
+    </div>
+  </div>
+</div>
+
+<script id="gd-data" type="application/json"></script>
+<script>
+(function () {
+  "use strict";
+  var PLATFORMS = [
+    { code: "PC", label: "PC", fam: "pc" },
+    { code: "PS5", label: "PS5", fam: "ps" },
+    { code: "PS4", label: "PS4", fam: "ps" },
+    { code: "XSX", label: "Xbox Series X|S", fam: "xb" },
+    { code: "XBO", label: "Xbox One", fam: "xb" },
+    { code: "NS2", label: "Switch 2", fam: "nin" },
+    { code: "NS", label: "Switch", fam: "nin" }
+  ];
+  var PL = {}; PLATFORMS.forEach(function (p, i) { p.i = i; PL[p.code] = p; });
+  var FORMAT_ORDER = { fd: 0, dn: 1, d: 2 };
+  var SORTS = ["date", "title", "developer", "publisher", "genre", "platforms", "format"];
+  var FAV_KEY = "gd-uscite-preferiti";
+  var SKIP_KEY = "gd-uscite-cal-noconfirm";
+
+  var games = [], meta = {};
+  var state = {
+    tab: "uscite", q: "", platforms: [], month: "", store: "", genre: "", format: "", dev: "", pub: "",
+    s1: "date", d1: 1, s2: "title", d2: 1, past: false
+  };
+  var memStore = {};
+  function lsGet(k) { try { var v = window.localStorage.getItem(k); return v === null ? memStore[k] : v; } catch (e) { return memStore[k]; } }
+  function lsSet(k, v) { memStore[k] = v; try { window.localStorage.setItem(k, v); } catch (e) { } }
+  var favs = (function () { try { return JSON.parse(lsGet(FAV_KEY) || "[]"); } catch (e) { return []; } })();
+  function isFav(id) { return favs.indexOf(id) !== -1; }
+  function toggleFav(id) {
+    var i = favs.indexOf(id);
+    if (i === -1) favs.push(id); else favs.splice(i, 1);
+    lsSet(FAV_KEY, JSON.stringify(favs));
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- lingua: italiano in Italia, inglese altrove ---------- */
+  var LANG_KEY = "gd-calendar-lang";
+  var TXT = {
+    it: {
+      metaDesc: "Le date di uscita dei videogiochi PC e console da dicembre 2026 in poi, a cura di Gamer's Digest.",
+      langAria: "Lingua",
+      brand: "Gamer's Digest presenta",
+      sub: "Le date di uscita di PC e console da dicembre 2026 in poi, con piattaforme, store e formato. Cerca un titolo, filtra, salva i tuoi preferiti e aggiungi le date al tuo Google Calendar.",
+      promo: "<b>Gamer's Digest</b> è la newsletter di informazione e divulgazione sui videogiochi scritta da Alessandro Giovannini. <b class=\"promo-cta\">Iscriviti gratis!</b>",
+      tabsAria: "Sezioni", tabAll: "Tutte le uscite", tabAllShort: "Uscite", tabFav: "Preferiti", tabLog: "Changelog", logLead: "Le novità della pagina dalla pubblicazione, dalla più recente.", logDate: "Data", logNews: "Novità", logWhat: "Cosa cambia", logEmpty: "Il changelog non è disponibile in questo momento.",
+      controlsAria: "Ricerca e filtri", searchLabel: "Cerca un titolo", searchPh: "Cerca un titolo (es. Fable, Persona, Metroid…)", searchPhShort: "Cerca un titolo", searchPhMid: "Cerca un titolo (es. Fable)", searchPhTiny: "Cerca…",
+      moreSummary: "Filtri e ordinamento", platforms: "Piattaforme", month: "Mese", pcStore: "Store PC", genre: "Genere",
+      format: "Formato", developer: "Sviluppatore", publisher: "Publisher", sortBy: "Ordina per", thenBy: "Poi per",
+      invert1: "Inverti ordine", invert2: "Inverti ordine secondario", asc: "Crescente ↑", desc: "Decrescente ↓",
+      past: "Mostra anche i giochi già usciti", reset: "Azzera filtri",
+      syncSummary: "Importa la lista preferiti in un altro browser", favbarSummary: "Importa la lista preferiti in Google Calendar",
+      syncSummaryShort: "Importa su un altro browser", favbarSummaryShort: "Importa su Google Calendar",
+      syncText: "<b>Porta la tua lista su un altro browser o sul telefono.</b> I preferiti restano salvati solo nel browser che stai usando. Per ritrovarli altrove copia il codice della lista, mandatelo come preferisci (per esempio su WhatsApp o per email) e incollalo qui nell'altro browser: i giochi si aggiungono a quelli già salvati.",
+      codeCopy: "Copia il codice della mia lista", codeManual: "Se la copia automatica non funziona, seleziona il codice e copialo a mano",
+      codeIn: "Hai un codice? Incollalo qui", codeImport: "Importa i preferiti",
+      step1: "Premi <b>Copia i preferiti per il calendario</b> qui sotto. Vengono copiati solo i giochi con il giorno di uscita già fissato: quelli con una data ancora generica (un mese, un trimestre o solo l'anno) restano fuori.",
+      step2: "Apri un editor di testo semplice (Blocco note su Windows; su Mac TextEdit, dopo aver scelto <b>Formato › Converti in testo normale</b>), incolla e salva il file con il nome <b>uscite.ics</b>, con codifica UTF-8.",
+      step3: "Apri <b>calendar.google.com</b> dal browser del computer (dall'app per smartphone non si può importare). Consiglio: crea prima un calendario apposito da <b>Altri calendari › + › Crea nuovo calendario</b>, così potrai cancellare tutte le uscite in un colpo solo.",
+      step4: "Vai su <b>Impostazioni</b> (l'icona a ingranaggio) › <b>Importa ed esporta</b> › <b>Seleziona il file dal computer</b>, scegli uscite.ics e il calendario di destinazione, poi premi <b>Importa</b>.",
+      icsCopy: "Copia i preferiti per il calendario", icsDl: "Scarica il file uscite.ics",
+      icsManual: "Se la copia automatica non funziona, seleziona tutto il testo qui sotto e copialo a mano",
+      view: "Vista", expanded: "Espansa", compact: "Compatta", gridView: "Griglia", showDetails: "Mostra i dettagli di ", hideDetails: "Nascondi i dettagli di ", loading: "Carico le uscite…",
+      legendSearch: "Link tratteggiati: ricerca nello store, la pagina del gioco non è ancora collegata.",
+      fmtNote: "<b>Formato.</b> «Fisico e digitale» indica i giochi con un'edizione su disco o cartuccia annunciata o abituale per quel publisher; «Digitale, fisico n.d.» i giochi senza un'edizione retail annunciata. Controlla sempre nei negozi prima di comprare.",
+      srcLbl: "Fonti.", srcTail: ". Le date possono cambiare: il database viene aggiornato ogni settimana e le discrepanze tra le fonti sono segnalate nelle note.",
+      credit: "A cura di <a href=\"https://gdigest.substack.com/\" target=\"_blank\" rel=\"noopener\">Gamer's Digest</a>, la newsletter mensile sull'industria dei videogiochi. <a href=\"https://gdigest.substack.com/subscribe\" target=\"_blank\" rel=\"noopener\">Iscriviti gratis</a>.",
+      mTitle: "Aggiungi a Google Calendar",
+      mText: "Si apre Google Calendar con l'evento già compilato. Niente viene salvato finché non premi <b>Salva</b> nel tuo calendario.",
+      mGame: "Gioco", mDate: "Data", mEvent: "Evento", mAllDay: "Tutto il giorno", mSkip: "Non chiedermelo più su questo dispositivo",
+      mCancel: "Annulla", mGo: "Apri Google Calendar",
+      formats: { fd: "Fisico e digitale", dn: "Digitale, fisico n.d.", d: "Solo digitale" },
+      months: ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
+      monthsShort: ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"],
+      days: ["dom", "lun", "mar", "mer", "gio", "ven", "sab"],
+      sorts: { date: "Data di uscita", title: "Titolo", developer: "Sviluppatore", publisher: "Publisher", genre: "Genere", platforms: "Piattaforme", format: "Formato" },
+      quarter: function (q, y) { return q + "° trimestre " + y; },
+      yearTba: function (y) { return y + ", data da annunciare"; },
+      monthDayTba: function (m, y) { return m + " " + y + " (giorno da annunciare)"; },
+      yearTbaLong: function (y) { return y + " (data da annunciare)"; },
+      fullDate: function (wd, d, m, y) { return wd + " " + d + " " + m + " " + y; },
+      tkDate: "data", tkTba: "da annunciare", tkDayNd: "giorno n.d.",
+      nd: "n.d.", storeNd: "store n.d.", officialSite: "Sito ufficiale", search: "(cerca)",
+      searchTitle: "Ricerca nello store: pagina del gioco non ancora collegata",
+      out: "Esce:", devBy: "Sviluppo", pubBy: "Publisher", cal: "Google Calendar", calNotFinal: "Data non definitiva",
+      calNotFinalTitle: "Disponibile quando sarà annunciato il giorno di uscita",
+      favOn: "Nei preferiti", favOnShort: "Salvato", favOff: "Aggiungi ai preferiti", favOffShort: "Salva",
+      cover: "Copertina di ", art: "Immagine di ",
+      emptyFav: "Non hai ancora preferiti in questo browser. Premi «Aggiungi ai preferiti» su un gioco, oppure incolla qui sopra il codice della lista che hai salvato su un altro dispositivo.",
+      emptyFilter: "Nessun gioco corrisponde ai filtri. Prova a togliere qualche filtro o premi «Azzera filtri».",
+      games: function (n) { return n === 1 ? "1 gioco" : n + " giochi"; },
+      shown: function (n) { return n === 1 ? "gioco mostrato" : "giochi mostrati"; },
+      statList: "uscite in elenco", statSoon: "nei prossimi 30 giorni", statFav: "nei tuoi preferiti",
+      updated: function (d) { return "Aggiornato il <b>" + d + "</b>"; },
+      allMonths: "Tutti i mesi", allStores: "Tutti", noStore: "Store non indicato", allGenres: "Tutti i generi",
+      allFormats: "Tutti i formati", allDevs: "Tutti gli sviluppatori", allPubs: "Tutti i publisher",
+      evTitle: "Uscita: ", evPlatforms: "Piattaforme: ", evDev: "Sviluppatore: ", evPub: "Publisher: ", evGenre: "Genere: ",
+      evFrom: "Dal calendario uscite di Gamer's Digest: https://gdigest.substack.com/",
+      calName: "Uscite videogiochi (Gamer's Digest)", icsName: "uscite.ics",
+      icsNone: "Nessun preferito con una data precisa da esportare.", icsNoneCopy: "Nessun preferito con una data precisa da copiare.",
+      icsSaved: function (n) { return "File uscite.ics salvato (" + TXT.it.games(n) + "): ora segui il passo 3."; },
+      icsDownloaded: function (n) { return "File uscite.ics scaricato (" + TXT.it.games(n) + "): ora segui il passo 3."; },
+      icsNotSaved: "Il file non è stato salvato. Usa «Copia i preferiti per il calendario».",
+      icsNoDl: "Il download non è disponibile qui: usa «Copia i preferiti per il calendario».",
+      icsCopied: function (n) { return (n === 1 ? "Copiato 1 gioco" : "Copiati " + n + " giochi") + ": ora segui il passo 2."; },
+      icsCopyFail: "La copia automatica non è riuscita: copia a mano il testo qui sotto, poi segui il passo 2.",
+      codeEmpty: "La lista è vuota: aggiungi prima qualche gioco ai preferiti.",
+      codeCopyFail: "La copia automatica non è riuscita: copia a mano il codice qui sotto.",
+      codeCopied: function (n) { return "Codice copiato (" + TXT.it.games(n) + "). Incollalo nella scheda Preferiti dell'altro browser."; },
+      codeBad: function (p) { return "Questo non sembra un codice dei preferiti: deve iniziare con " + p; },
+      codeNone: "Nessun gioco del codice è nel calendario attuale: forse sono già usciti da più di un mese.",
+      codeAdded: function (added, dup, missing) {
+        return "Aggiunti " + TXT.it.games(added) + (dup ? " (" + dup + " erano già nella lista)" : "") +
+          (missing ? "; " + missing + (missing === 1 ? " gioco non è" : " giochi non sono") + " più nel calendario" : "") + ".";
+      },
+      fail: "Non riesco a caricare l'elenco delle uscite. Ricarica la pagina tra qualche istante.",
+      psSearch: "https://store.playstation.com/it-it/search/", xbSearch: "https://www.xbox.com/it-IT/search/results/games?q=",
+      ninSearch: "https://www.nintendo.com/it-it/Cerca/Cerca-299117.html?q="
+    },
+    en: {
+      metaDesc: "Release dates for PC and console video games from December 2026 onwards, curated by Gamer's Digest.",
+      langAria: "Language",
+      brand: "Gamer's Digest presents",
+      sub: "Release dates for PC and console games from December 2026 onwards, with platforms, stores and format. Search for a title, filter, save your favorites and add the dates to your Google Calendar.",
+      promo: "<b>Gamer's Digest</b> is a newsletter about video game news and culture, written in Italian by Alessandro Giovannini. <b class=\"promo-cta\">Subscribe for free!</b>",
+      tabsAria: "Sections", tabAll: "All releases", tabAllShort: "Releases", tabFav: "Favorites", tabLog: "Changelog", logLead: "What's new on this page since launch, most recent first.", logDate: "Date", logNews: "What's new", logWhat: "What changes", logEmpty: "The changelog isn't available right now.",
+      controlsAria: "Search and filters", searchLabel: "Search for a title", searchPh: "Search for a title (e.g. Fable, Persona, Metroid…)", searchPhShort: "Search for a title", searchPhMid: "Search for a title (e.g. Fable)", searchPhTiny: "Search…",
+      moreSummary: "Filters and sorting", platforms: "Platforms", month: "Month", pcStore: "PC store", genre: "Genre",
+      format: "Format", developer: "Developer", publisher: "Publisher", sortBy: "Sort by", thenBy: "Then by",
+      invert1: "Reverse order", invert2: "Reverse secondary order", asc: "Ascending ↑", desc: "Descending ↓",
+      past: "Also show games already released", reset: "Clear filters",
+      syncSummary: "Import your favorites list into another browser", favbarSummary: "Import your favorites list into Google Calendar",
+      syncSummaryShort: "Import to another browser", favbarSummaryShort: "Import to Google Calendar",
+      syncText: "<b>Take your list to another browser or to your phone.</b> Favorites are saved only in the browser you're using. To get them elsewhere, copy your list's code, send it to yourself however you like (WhatsApp or email, for example) and paste it here in the other browser: the games are added to the ones already saved there.",
+      codeCopy: "Copy my list's code", codeManual: "If automatic copying doesn't work, select the code and copy it manually",
+      codeIn: "Got a code? Paste it here", codeImport: "Import favorites",
+      step1: "Press <b>Copy favorites for your calendar</b> below. Only games with a confirmed release day are copied: those with a broader date (a month, a quarter or just the year) are left out.",
+      step2: "Open a plain text editor (Notepad on Windows; TextEdit on Mac, after choosing <b>Format › Make Plain Text</b>), paste, and save the file as <b>releases.ics</b> with UTF-8 encoding.",
+      step3: "Open <b>calendar.google.com</b> in a computer browser (the smartphone app can't import files). Tip: first create a dedicated calendar from <b>Other calendars › + › Create new calendar</b>, so you can delete all the releases in one go.",
+      step4: "Go to <b>Settings</b> (the gear icon) › <b>Import &amp; export</b> › <b>Select file from your computer</b>, choose releases.ics and the destination calendar, then press <b>Import</b>.",
+      icsCopy: "Copy favorites for your calendar", icsDl: "Download the releases.ics file",
+      icsManual: "If automatic copying doesn't work, select all the text below and copy it manually",
+      view: "View", expanded: "Expanded", compact: "Compact", gridView: "Grid", showDetails: "Show details for ", hideDetails: "Hide details for ", loading: "Loading releases…",
+      legendSearch: "Dashed links: store search, the game's page isn't linked yet.",
+      fmtNote: "<b>Format.</b> “Physical and digital” marks games with a disc or cartridge edition that has been announced or is customary for that publisher; “Digital, physical TBA” marks games with no retail edition announced. Always check with retailers before buying.",
+      srcLbl: "Sources.", srcTail: ". Dates may change: the database is updated every week, and discrepancies between sources are flagged in the notes.",
+      credit: "Curated by <a href=\"https://gdigest.substack.com/\" target=\"_blank\" rel=\"noopener\">Gamer's Digest</a>, a monthly newsletter about the video game industry, written in Italian. <a href=\"https://gdigest.substack.com/subscribe\" target=\"_blank\" rel=\"noopener\">Subscribe for free</a>.",
+      mTitle: "Add to Google Calendar",
+      mText: "Google Calendar opens with the event already filled in. Nothing is saved until you press <b>Save</b> in your calendar.",
+      mGame: "Game", mDate: "Date", mEvent: "Event", mAllDay: "All day", mSkip: "Don't ask me again on this device",
+      mCancel: "Cancel", mGo: "Open Google Calendar",
+      formats: { fd: "Physical and digital", dn: "Digital, physical TBA", d: "Digital only" },
+      months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      monthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      sorts: { date: "Release date", title: "Title", developer: "Developer", publisher: "Publisher", genre: "Genre", platforms: "Platforms", format: "Format" },
+      quarter: function (q, y) { return "Q" + q + " " + y; },
+      yearTba: function (y) { return y + ", date TBA"; },
+      monthDayTba: function (m, y) { return m + " " + y + " (day TBA)"; },
+      yearTbaLong: function (y) { return y + " (date TBA)"; },
+      fullDate: function (wd, d, m, y) { return wd + " " + d + " " + m + " " + y; },
+      tkDate: "date", tkTba: "TBA", tkDayNd: "day TBA",
+      nd: "TBA", storeNd: "store TBA", officialSite: "Official website", search: "(search)",
+      searchTitle: "Store search: the game's page isn't linked yet",
+      out: "Out:", devBy: "Developer", pubBy: "Publisher", cal: "Google Calendar", calNotFinal: "Date not final",
+      calNotFinalTitle: "Available once the release day is announced",
+      favOn: "In favorites", favOnShort: "Saved", favOff: "Add to favorites", favOffShort: "Save",
+      cover: "Cover of ", art: "Artwork from ",
+      emptyFav: "You don't have any favorites in this browser yet. Press “Add to favorites” on a game, or paste above the code of a list you saved on another device.",
+      emptyFilter: "No games match your filters. Try removing some filters or press “Clear filters”.",
+      games: function (n) { return n === 1 ? "1 game" : n + " games"; },
+      shown: function (n) { return n === 1 ? "game shown" : "games shown"; },
+      statList: "releases listed", statSoon: "in the next 30 days", statFav: "in your favorites",
+      updated: function (d) { return "Updated <b>" + d + "</b>"; },
+      allMonths: "All months", allStores: "All", noStore: "Store not specified", allGenres: "All genres",
+      allFormats: "All formats", allDevs: "All developers", allPubs: "All publishers",
+      evTitle: "Release: ", evPlatforms: "Platforms: ", evDev: "Developer: ", evPub: "Publisher: ", evGenre: "Genre: ",
+      evFrom: "From Gamer's Calendar by Gamer's Digest: https://gdigest.substack.com/",
+      calName: "Game releases (Gamer's Digest)", icsName: "releases.ics",
+      icsNone: "No favorites with an exact date to export.", icsNoneCopy: "No favorites with an exact date to copy.",
+      icsSaved: function (n) { return "releases.ics saved (" + TXT.en.games(n) + "): now follow step 3."; },
+      icsDownloaded: function (n) { return "releases.ics downloaded (" + TXT.en.games(n) + "): now follow step 3."; },
+      icsNotSaved: "The file wasn't saved. Use “Copy favorites for your calendar”.",
+      icsNoDl: "Downloads aren't available here: use “Copy favorites for your calendar”.",
+      icsCopied: function (n) { return "Copied " + TXT.en.games(n) + ": now follow step 2."; },
+      icsCopyFail: "Automatic copying didn't work: copy the text below manually, then follow step 2.",
+      codeEmpty: "Your list is empty: add some games to your favorites first.",
+      codeCopyFail: "Automatic copying didn't work: copy the code below manually.",
+      codeCopied: function (n) { return "Code copied (" + TXT.en.games(n) + "). Paste it in the Favorites tab of the other browser."; },
+      codeBad: function (p) { return "This doesn't look like a favorites code: it must start with " + p; },
+      codeNone: "None of the games in this code are in the current calendar: they may have come out more than a month ago.",
+      codeAdded: function (added, dup, missing) {
+        return "Added " + TXT.en.games(added) + (dup ? " (" + dup + " already in your list)" : "") +
+          (missing ? "; " + TXT.en.games(missing) + (missing === 1 ? " is" : " are") + " no longer in the calendar" : "") + ".";
+      },
+      fail: "Couldn't load the list of releases. Reload the page in a moment.",
+      psSearch: "https://store.playstation.com/en-gb/search/", xbSearch: "https://www.xbox.com/en-GB/search/results/games?q=",
+      ninSearch: "https://www.nintendo.com/en-gb/Search/Search-299117.html?q="
+    }
+  };
+  var GENRE_EN = {
+    "Avventura": "Adventure", "Azione": "Action", "GDR": "RPG", "GDR tattico": "Tactical RPG", "Mondo aperto": "Open world",
+    "Simulazione di vita": "Life sim", "Simulazione": "Simulation", "Simulazione sociale": "Social sim", "Simulazione di guida": "Driving sim",
+    "Strategia": "Strategy", "Strategia in tempo reale": "Real-time strategy", "Sparatutto": "Shooter", "Sparatutto (FPS)": "Shooter (FPS)",
+    "Picchiaduro": "Fighting", "Picchiaduro a scorrimento": "Beat 'em up", "Gestionale": "Management", "Gioco di carte": "Card game",
+    "Cooperativo": "Co-op", "Sport": "Sports", "Raccolta": "Compilation", "Corse": "Racing", "Avventura grafica": "Point-and-click adventure",
+    "Platform": "Platformer"
+  };
+  var lang = "it", T = TXT.it;
+  function detectLang() {
+    var saved = lsGet(LANG_KEY);
+    if (saved === "it" || saved === "en") return saved;
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { }
+    if (tz) return /^Europe\/(Rome|Vatican|San_Marino)$/.test(tz) ? "it" : "en";
+    var nl = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    return /^it\b/i.test(nl) ? "it" : "en";
+  }
+  function genreName(x) { return lang === "en" ? (GENRE_EN[x] || x) : x; }
+  function nd(x) { return x === "n.d." ? T.nd : x; }
+  function noteText(g) { return lang === "en" ? (g.noteEn || g.note || "") : (g.note || ""); }
+  function applyStatic() {
+    document.documentElement.lang = lang;
+    $("meta-desc").setAttribute("content", T.metaDesc);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) { var k = el.getAttribute("data-i18n"); if (T[k] != null) el.textContent = T[k]; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function (el) { var k = el.getAttribute("data-i18n-html"); if (T[k] != null) el.innerHTML = T[k]; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-attr]"), function (el) {
+      el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) { var kv = pair.split(":"); if (T[kv[1]] != null) el.setAttribute(kv[0], T[kv[1]]); });
+    });
+    setSearchPh();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+  }
+  /* Testo d'esempio della ricerca: il più lungo che sta intero nella casella, misurato con il carattere della pagina */
+  var phCanvas = null;
+  function setSearchPh() {
+    var q = $("q"), opts = [T.searchPh, T.searchPhMid, T.searchPhShort, T.searchPhTiny], pick = opts[opts.length - 1];
+    try {
+      var cs = getComputedStyle(q), avail = q.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4;
+      phCanvas = phCanvas || document.createElement("canvas");
+      var c = phCanvas.getContext("2d"); c.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      for (var i = 0; i < opts.length; i++) { if (c.measureText(opts[i]).width <= avail) { pick = opts[i]; break; } }
+      if (!(avail > 0)) pick = T.searchPhShort;
+    } catch (e) { pick = T.searchPhShort; }
+    q.setAttribute("placeholder", pick);
+  }
+  window.addEventListener("resize", function () { setSearchPh(); });
+  try { document.fonts.ready.then(function () { setSearchPh(); }); } catch (e) { }
+  function setLang(l, remember) {
+    lang = l === "en" ? "en" : "it"; T = TXT[lang];
+    if (remember) lsSet(LANG_KEY, lang);
+    applyStatic();
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  function splitNames(s) { return String(s || "").split(/,\s*/).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+  function prep(g) {
+    var p = g.precision || "day", d = g.date;
+    var y = d.slice(0, 4);
+    if (p === "day") { g.sortKey = d; g.groupKey = d.slice(0, 7); }
+    else if (p === "month") { g.sortKey = d + "-99"; g.groupKey = d; }
+    else if (p === "quarter") { var q = +d.slice(-1); g.sortKey = y + "-" + String(q * 3).padStart(2, "0") + "-99q"; g.groupKey = y + "-Q" + q; }
+    else { g.sortKey = y + "-99"; g.groupKey = y + "-TBA"; }
+    g.devs = splitNames(g.developer); g.pubs = splitNames(g.publisher);
+    g.search = norm(g.title + " " + (g.alt || ""));
+    g.platforms.sort(function (a, b) { return (PL[a] ? PL[a].i : 99) - (PL[b] ? PL[b].i : 99); });
+    return g;
+  }
+  function groupLabel(k) {
+    if (/^\d{4}-\d{2}$/.test(k)) return cap(T.months[+k.slice(5) - 1]) + " " + k.slice(0, 4);
+    if (/-Q\d$/.test(k)) return T.quarter(k.slice(-1), k.slice(0, 4));
+    return T.yearTba(k.slice(0, 4));
+  }
+  function dateLabel(g) {
+    var p = g.precision || "day";
+    if (g.label) return g.label;
+    if (p === "day") { var dt = new Date(g.date + "T12:00:00"); return T.fullDate(T.days[dt.getDay()], dt.getDate(), T.months[dt.getMonth()], dt.getFullYear()); }
+    if (p === "month") return T.monthDayTba(cap(T.months[+g.date.slice(5, 7) - 1]), g.date.slice(0, 4));
+    if (p === "quarter") return T.quarter(g.date.slice(-1), g.date.slice(0, 4));
+    return T.yearTbaLong(g.date.slice(0, 4));
+  }
+  function isPast(g, today) {
+    var p = g.precision || "day";
+    if (p === "day") return g.date < today;
+    if (p === "month") return g.date < today.slice(0, 7);
+    return false;
+  }
+
+  /* ---------- link agli store ---------- */
+  function storeLinks(g) {
+    var out = [], L = g.links || {}, t = encodeURIComponent(g.title);
+    if (L.steam) out.push({ label: "Steam", url: L.steam, fam: "pc" });
+    if (L.epic) out.push({ label: "Epic Games Store", url: L.epic, fam: "pc" });
+    if (L.gog) out.push({ label: "GOG", url: L.gog, fam: "pc" });
+    if (L.ps) out.push({ label: "PlayStation Store", url: L.ps, fam: "ps" });
+    else if (g.platforms.some(function (p) { return PL[p] && PL[p].fam === "ps"; }))
+      out.push({ label: "PlayStation Store", url: T.psSearch + t, fam: "ps", search: true });
+    if (L.xbox) out.push({ label: "Xbox Store", url: L.xbox, fam: "xb" });
+    else if (g.platforms.some(function (p) { return PL[p] && PL[p].fam === "xb"; }))
+      out.push({ label: "Xbox Store", url: T.xbSearch + t, fam: "xb" , search: true });
+    if (L.ns2) out.push({ label: L.ns2b ? "eShop Switch 2 (1)" : "eShop Switch 2", url: L.ns2, fam: "nin" });
+    if (L.ns2b) out.push({ label: "eShop Switch 2 (2)", url: L.ns2b, fam: "nin" });
+    if (L.ns) out.push({ label: "eShop Switch", url: L.ns, fam: "nin" });
+    if (!L.ns2 && !L.ns && g.platforms.some(function (p) { return PL[p] && PL[p].fam === "nin"; }))
+      out.push({ label: "Nintendo eShop", url: T.ninSearch + t, fam: "nin", search: true });
+    if (L.other) out.push({ label: L.otherLabel || T.officialSite, url: L.other, fam: "pc" });
+    return out;
+  }
+
+  /* ---------- calendario ---------- */
+  function ymd(d) { return d.replace(/-/g, ""); }
+  function nextDay(d) { var x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + 1); return x.getFullYear() + String(x.getMonth() + 1).padStart(2, "0") + String(x.getDate()).padStart(2, "0"); }
+  function platformText(g) { return g.platforms.map(function (p) { return PL[p] ? PL[p].label : p; }).join(", "); }
+  function eventDetails(g) {
+    var lines = [T.evPlatforms + platformText(g), T.evDev + nd(g.developer), T.evPub + nd(g.publisher), T.evGenre + g.genres.map(genreName).join(", ")];
+    storeLinks(g).filter(function (s) { return !s.search; }).forEach(function (s) { lines.push(s.label + ": " + s.url); });
+    lines.push("", T.evFrom);
+    return lines.join("\n");
+  }
+  function gcalUrl(g) {
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(T.evTitle + g.title) +
+      "&dates=" + ymd(g.date) + "/" + nextDay(g.date) +
+      "&details=" + encodeURIComponent(eventDetails(g));
+  }
+  function icsEscape(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+  function fold(line) { var out = [], s = line; while (s.length > 70) { out.push(s.slice(0, 70)); s = " " + s.slice(70); } out.push(s); return out.join("\r\n"); }
+  function buildIcs(list) {
+    var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+    var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Gamer's Digest//Gamer's Calendar//" + lang.toUpperCase(), "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:" + T.calName];
+    list.forEach(function (g) {
+      L.push("BEGIN:VEVENT", "UID:" + g.id + "-" + ymd(g.date) + "@gdigest-uscite", "DTSTAMP:" + stamp,
+        "DTSTART;VALUE=DATE:" + ymd(g.date), "DTEND;VALUE=DATE:" + nextDay(g.date),
+        "SUMMARY:" + icsEscape(T.evTitle + g.title), "DESCRIPTION:" + icsEscape(eventDetails(g)), "TRANSP:TRANSPARENT", "END:VEVENT");
+    });
+    L.push("END:VCALENDAR");
+    return L.map(fold).join("\r\n") + "\r\n";
+  }
+
+  /* ---------- filtri e ordinamento ---------- */
+  function cmpStr(a, b) { return a.localeCompare(b, lang, { sensitivity: "base" }); }
+  function cmpBy(key) {
+    switch (key) {
+      case "date": return function (a, b) { return a.sortKey < b.sortKey ? -1 : a.sortKey > b.sortKey ? 1 : 0; };
+      case "title": return function (a, b) { return cmpStr(a.title, b.title); };
+      case "developer": return function (a, b) { return cmpStr(a.developer, b.developer); };
+      case "publisher": return function (a, b) { return cmpStr(a.publisher, b.publisher); };
+      case "genre": return function (a, b) { return cmpStr(genreName(a.genres[0] || ""), genreName(b.genres[0] || "")); };
+      case "platforms": return function (a, b) { return (PL[a.platforms[0]] || {i: 99}).i - (PL[b.platforms[0]] || {i: 99}).i || b.platforms.length - a.platforms.length; };
+      case "format": return function (a, b) { return FORMAT_ORDER[a.format] - FORMAT_ORDER[b.format]; };
+    }
+    return function () { return 0; };
+  }
+  function filtered() {
+    var today = todayStr(), q = norm(state.q).trim();
+    var list = games.filter(function (g) {
+      if (state.tab === "preferiti" && !isFav(g.id)) return false;
+      if (!state.past && isPast(g, today)) return false;
+      if (q && g.search.indexOf(q) === -1) return false;
+      if (state.platforms.length && !state.platforms.some(function (p) { return g.platforms.indexOf(p) !== -1; })) return false;
+      if (state.month && g.groupKey !== state.month) return false;
+      if (state.store) {
+        if (g.platforms.indexOf("PC") === -1) return false;
+        if (state.store === "__none" ? g.pcStores.length : g.pcStores.indexOf(state.store) === -1) return false;
+      }
+      if (state.genre && g.genres.indexOf(state.genre) === -1) return false;
+      if (state.format && g.format !== state.format) return false;
+      if (state.dev && g.devs.indexOf(state.dev) === -1) return false;
+      if (state.pub && g.pubs.indexOf(state.pub) === -1) return false;
+      return true;
+    });
+    var c1 = cmpBy(state.s1), c2 = cmpBy(state.s2), cd = cmpBy("date");
+    list.sort(function (a, b) {
+      return state.d1 * c1(a, b) || state.d2 * c2(a, b) || cd(a, b) || cmpStr(a.title, b.title);
+    });
+    return list;
+  }
+
+  /* ---------- rendering ---------- */
+  var ICON_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+  var ICON_CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v9h14v-9zm-7 2h2v2h2v2h-2v2h-2v-2h-2v-2h2v-2z"/></svg>';
+
+  function ticket(g) {
+    var p = g.precision || "day";
+    if (p === "day") {
+      var dt = new Date(g.date + "T12:00:00");
+      return '<div class="ticket" aria-hidden="true"><span class="wd">' + T.days[dt.getDay()] + '</span><span class="d">' + dt.getDate() + '</span><span class="m">' + T.monthsShort[dt.getMonth()] + " " + String(dt.getFullYear()).slice(2) + "</span></div>";
+    }
+    var top = p === "month" ? T.monthsShort[+g.date.slice(5, 7) - 1] : p === "quarter" ? "Q" + g.date.slice(-1) : T.tkDate;
+    var bottom = p === "year" ? T.tkTba : T.tkDayNd;
+    return '<div class="ticket tba" aria-hidden="true"><span class="wd">' + esc(top) + '</span><span class="d">' + g.date.slice(0, 4) + '</span><span class="m">' + bottom + "</span></div>";
+  }
+  function initials(t) {
+    var w = String(t).replace(/[^A-Za-z0-9À-ÿ ]+/g, " ").split(/\s+/).filter(function (x) { return x && !/^(the|of|and|a|di|e)$/i.test(x); });
+    return (w.slice(0, 2).map(function (x) { return x.charAt(0); }).join("") || "?");
+  }
+  function poster(g) {
+    if (!g.image) return '<div class="poster ph" aria-hidden="true" title="' + esc(g.title) + '"><span>' + esc(initials(g.title)) + "</span></div>";
+    var src = esc(g.image);
+    if (g.imageShape === "h")
+      return '<div class="poster h" title="' + esc(g.title) + '"><img class="fill" src="' + src + '" alt="" loading="lazy"><img class="main" src="' + src + '" alt="' + esc(T.art + g.title) + '" loading="lazy"></div>';
+    return '<div class="poster" title="' + esc(g.title) + '"><img src="' + src + '" alt="' + esc(T.cover + g.title) + '" loading="lazy"></div>';
+  }
+  function card(g) {
+    var fav = isFav(g.id), p = g.precision || "day";
+    var plat = g.platforms.map(function (c) { var x = PL[c] || { label: c, fam: "pc" }; return '<span class="tag"><span class="dot" style="background:var(--' + x.fam + ')"></span>' + esc(x.label) + "</span>"; }).join("");
+    var genres = g.genres.map(function (x) { return '<span class="tag genre">' + esc(genreName(x)) + "</span>"; }).join("");
+    var pcStores = g.platforms.indexOf("PC") !== -1 ? '<span class="tag">PC: ' + esc(g.pcStores.length ? g.pcStores.join(", ") : T.storeNd) + "</span>" : "";
+    var stores = storeLinks(g).map(function (s) {
+      return '<a class="store' + (s.search ? " search" : "") + '" href="' + esc(s.url) + '" target="_blank" rel="noopener"' + (s.search ? ' title="' + esc(T.searchTitle) + '"' : "") + '><span class="dot" style="background:var(--' + s.fam + ')"></span>' + esc(s.label) + (s.search ? " " + T.search : "") + "</a>";
+    }).join("");
+    var calBtn = p === "day"
+      ? '<button class="cal" type="button" data-cal="' + esc(g.id) + '" title="' + esc(T.cal) + '">' + ICON_CAL + '<span class="cal-t">' + esc(T.cal) + "</span></button>"
+      : '<button class="cal" type="button" disabled title="' + esc(T.calNotFinalTitle) + '">' + ICON_CAL + '<span class="cal-t">' + esc(T.calNotFinal) + "</span></button>";
+    return '<article class="game' + (fav ? " is-fav" : "") + (state.view !== "expanded" && g.id === openId ? " open" : "") + '" data-id="' + esc(g.id) + '" aria-label="' + esc(g.title) + '">' +
+      '<div class="g-side">' + ticket(g) + poster(g) + "</div>" +
+      '<div class="g-main">' +
+        '<h3 class="g-title">' + esc(g.title) + "</h3>" +
+        '<div class="g-cdate"><span class="cdl">' + esc(T.out) + ' </span><b>' + esc(dateLabel(g)) + "</b></div>" +
+        (g.alt ? '<div class="g-alt">' + esc(g.alt) + "</div>" : "") +
+        '<div class="g-meta"><time datetime="' + esc(g.date) + '">' + esc(dateLabel(g)) + "</time> · " + esc(T.devBy) + " <b>" + esc(nd(g.developer)) + "</b> · " + esc(T.pubBy) + " <b>" + esc(nd(g.publisher)) + "</b></div>" +
+        '<div class="tags">' + genres + plat + pcStores + '<span class="tag fmt-' + g.format + '">' + esc(T.formats[g.format] || g.format) + "</span></div>" +
+        (noteText(g) ? '<div class="note">' + esc(noteText(g)) + "</div>" : "") +
+        (stores ? '<div class="stores">' + stores + "</div>" : "") +
+      "</div>" +
+      '<div class="g-actions">' +
+        '<button class="fav" type="button" data-fav="' + esc(g.id) + '" aria-pressed="' + fav + '">' + ICON_STAR + (fav ? '<span class="l-full">' + esc(T.favOn) + '</span><span class="l-short">' + esc(T.favOnShort) + "</span>" : '<span class="l-full">' + esc(T.favOff) + '</span><span class="l-short">' + esc(T.favOffShort) + "</span>") + "</button>" +
+        calBtn +
+      "</div>" +
+    "</article>";
+  }
+  function renderLog() {
+    if (!changelog.length) { $("log").innerHTML = '<div class="empty">' + esc(T.logEmpty) + "</div>"; return; }
+    var rows = changelog.map(function (e) {
+      var L = e[lang] || e.it || {}, d = new Date(e.date + "T12:00:00");
+      var label = d.getDate() + " " + T.months[d.getMonth()] + " " + d.getFullYear();
+      return '<tr><th scope="row">' + esc(label) + '</th><td class="log-n" data-l="' + esc(T.logNews) + '"><ul class="log-items">' +
+        (L.items || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></td><td data-l="' + esc(T.logWhat) + '">' + esc(L.text || "") + "</td></tr>";
+    }).join("");
+    $("log").innerHTML = '<p class="log-lead">' + esc(T.logLead) + '</p><div class="log-wrap"><table class="log"><thead><tr><th scope="col">' + esc(T.logDate) +
+      '</th><th scope="col">' + esc(T.logNews) + '</th><th scope="col">' + esc(T.logWhat) + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+  }
+  function render() {
+    var isLog = state.tab === "changelog";
+    $("stickybar").hidden = isLog; $("controls").hidden = isLog; $("list").hidden = isLog; $("log").hidden = !isLog;
+    if (isLog) {
+      renderLog();
+      $("fav-count").textContent = favs.length;
+      $("favbar").hidden = true; $("sync").hidden = true;
+      renderStats();
+      return;
+    }
+    var list = filtered();
+    var html = "";
+    if (!list.length) {
+      html = state.tab === "preferiti" && !favs.length
+        ? '<div class="empty">' + esc(T.emptyFav) + "</div>"
+        : '<div class="empty">' + esc(T.emptyFilter) + "</div>";
+    } else if (state.s1 === "date") {
+      var cur = null, buf = [];
+      var flush = function () { if (cur !== null) html += '<div class="month"><h2>' + esc(groupLabel(cur)) + "</h2><span>" + T.games(buf.length) + '</span></div><div class="list">' + buf.join("") + "</div>"; };
+      list.forEach(function (g) { if (g.groupKey !== cur) { flush(); cur = g.groupKey; buf = []; } buf.push(card(g)); });
+      flush();
+    } else {
+      html = '<div class="list">' + list.map(card).join("") + "</div>";
+    }
+    $("list").innerHTML = html;
+    $("result-count").innerHTML = "<b>" + list.length + "</b> " + T.shown(list.length);
+    $("fav-count").textContent = favs.length;
+    $("favbar").hidden = state.tab !== "preferiti";
+    $("sync").hidden = state.tab !== "preferiti";
+    syncPosters();
+    renderStats();
+  }
+  function renderStats() {
+    var today = todayStr(), lim = new Date(); lim.setDate(lim.getDate() + 30);
+    var limS = lim.toISOString().slice(0, 10);
+    var upcoming = games.filter(function (g) { return !isPast(g, today); });
+    var soon = upcoming.filter(function (g) { return g.precision === "day" && g.date <= limS; }).length;
+    var upd = meta.updated ? new Date(meta.updated + "T12:00:00") : null;
+    $("stats").innerHTML =
+      '<span class="stat"><b>' + upcoming.length + "</b> " + T.statList + "</span>" +
+      '<span class="stat"><b>' + soon + "</b> " + T.statSoon + "</span>" +
+      '<span class="stat"><b>' + favs.length + "</b> " + T.statFav + "</span>" +
+      (upd ? '<span class="stat">' + T.updated(upd.getDate() + " " + T.months[upd.getMonth()] + " " + upd.getFullYear()) + "</span>" : "");
+  }
+
+  /* ---------- controlli ---------- */
+  function fillSelect(id, allLabel, items) {
+    var el = $(id);
+    el.innerHTML = '<option value="">' + esc(allLabel) + "</option>" + items.map(function (it) { return '<option value="' + esc(it[0]) + '">' + esc(it[1]) + "</option>"; }).join("");
+  }
+  function uniq(arr) { return arr.filter(function (x, i) { return arr.indexOf(x) === i; }); }
+  function buildControls() {
+    $("pl-chips").innerHTML = PLATFORMS.map(function (p) {
+      return '<button type="button" class="chipbtn" data-pl="' + p.code + '" aria-pressed="false"><span class="dot" style="background:var(--' + p.fam + ')"></span>' + esc(p.label) + "</button>";
+    }).join("");
+    var months = uniq(games.slice().sort(function (a, b) { return a.sortKey < b.sortKey ? -1 : 1; }).map(function (g) { return g.groupKey; }));
+    fillSelect("f-month", T.allMonths, months.map(function (m) { return [m, groupLabel(m)]; }));
+    var stores = uniq([].concat.apply([], games.map(function (g) { return g.pcStores; }))).sort(cmpStr);
+    fillSelect("f-store", T.allStores, stores.map(function (s) { return [s, s]; }).concat([["__none", T.noStore]]));
+    var genres = uniq([].concat.apply([], games.map(function (g) { return g.genres; }))).sort(function (a, b) { return cmpStr(genreName(a), genreName(b)); });
+    fillSelect("f-genre", T.allGenres, genres.map(function (s) { return [s, genreName(s)]; }));
+    fillSelect("f-format", T.allFormats, [["fd", T.formats.fd], ["dn", T.formats.dn], ["d", T.formats.d]]);
+    var devs = uniq([].concat.apply([], games.map(function (g) { return g.devs; }))).filter(function (x) { return x !== "n.d."; }).sort(cmpStr);
+    fillSelect("f-dev", T.allDevs, devs.map(function (s) { return [s, s]; }));
+    var pubs = uniq([].concat.apply([], games.map(function (g) { return g.pubs; }))).filter(function (x) { return x !== "n.d."; }).sort(cmpStr);
+    fillSelect("f-pub", T.allPubs, pubs.map(function (s) { return [s, s]; }));
+    var sortOpts = SORTS.map(function (k) { return '<option value="' + k + '">' + esc(T.sorts[k]) + "</option>"; }).join("");
+    $("s1").innerHTML = sortOpts; $("s2").innerHTML = sortOpts;
+    syncControls();
+  }
+  function syncControls() {
+    $("q").value = state.q;
+    $("f-month").value = state.month; $("f-store").value = state.store; $("f-genre").value = state.genre;
+    $("f-format").value = state.format; $("f-dev").value = state.dev; $("f-pub").value = state.pub;
+    $("s1").value = state.s1; $("s2").value = state.s2; $("f-past").checked = state.past;
+    $("d1").textContent = state.d1 > 0 ? T.asc : T.desc;
+    $("d2").textContent = state.d2 > 0 ? T.asc : T.desc;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pl]"), function (b) { b.setAttribute("aria-pressed", String(state.platforms.indexOf(b.getAttribute("data-pl")) !== -1)); });
+    $("tab-uscite").setAttribute("aria-selected", String(state.tab === "uscite"));
+    $("tab-preferiti").setAttribute("aria-selected", String(state.tab === "preferiti"));
+    $("tab-changelog").setAttribute("aria-selected", String(state.tab === "changelog"));
+    $("panel").setAttribute("aria-labelledby", "tab-" + state.tab);
+  }
+  /* Vista espansa o compatta: di partenza compatta sugli smartphone, espansa su computer e tablet */
+  function isPhone() {
+    try { return window.matchMedia("(max-width: 767px)").matches; } catch (e) { return false; }
+  }
+  /* Icona dell'app desktop (Installa come app nel desktop di Claude): calendario con un gamepad */
+  function drawAppIcon() {
+    var S = 256, c = document.createElement("canvas"); c.width = c.height = S;
+    var x = c.getContext("2d");
+    function rr(X, Y, W, H, R) { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); }
+    function dot(X, Y, R) { x.beginPath(); x.arc(X, Y, R, 0, Math.PI * 2); x.fill(); }
+    var BLUE = "#2448cc", RED = "#d93a22", INK = "#141a26", WHITE = "#ffffff";
+    rr(8, 8, 240, 240, 54); x.fillStyle = BLUE; x.fill();                         // tessera
+    var cx = 26, cy = 46, cw = 204, ch = 186;
+    x.save(); x.shadowColor = "rgba(0,0,0,.28)"; x.shadowBlur = 10; x.shadowOffsetY = 4;
+    rr(cx, cy, cw, ch, 24); x.fillStyle = WHITE; x.fill(); x.restore();              // foglio del calendario
+    x.save(); rr(cx, cy, cw, ch, 24); x.clip(); x.fillStyle = RED; x.fillRect(cx, cy, cw, 46); x.restore(); // testata
+    x.fillStyle = INK; rr(70, 30, 18, 38, 9); x.fill(); rr(168, 30, 18, 38, 9); x.fill();             // anelli
+    var gw = 172, gh = 82, gx = 128 - gw / 2, gy = 162 - gh / 2, my = gy + gh / 2;
+    rr(gx, gy, gw, gh, 14); x.fillStyle = INK; x.fill();                             // gamepad
+    var dx = gx + 40, L = 46, T = 15; x.fillStyle = WHITE;                           // croce direzionale
+    x.fillRect(dx - L / 2, my - T / 2, L, T); x.fillRect(dx - T / 2, my - L / 2, T, L);
+    x.fillStyle = "#5d6884"; rr(gx + 72, my - 4, 12, 8, 4); x.fill(); rr(gx + 88, my - 4, 12, 8, 4); x.fill(); // select e start
+    var bx = gx + gw - 60, ax = gx + gw - 26; x.fillStyle = RED; dot(bx, my + 6, 14); dot(ax, my - 6, 14);  // tasti B e A
+    x.fillStyle = WHITE; x.font = "800 16px system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillText("B", bx, my + 7); x.fillText("A", ax, my - 5);
+    return c.toDataURL("image/png");
+  }
+  function barBottom() { return $("stickybar").getBoundingClientRect().bottom; }
+  /* Cambiando vista a metà pagina, il gioco che si stava guardando resta allo stesso punto dello schermo */
+  function setView(v, keepPlace) {
+    var anchor = null, target = 0;
+    if (keepPlace && $("panel").getBoundingClientRect().top < barBottom()) {
+      var limit = barBottom(), cards = document.querySelectorAll("#list .game");
+      for (var i = 0; i < cards.length; i++) {
+        var r = cards[i].getBoundingClientRect();
+        if (r.bottom > limit + 4) { anchor = cards[i]; target = Math.max(r.top, limit + 8); break; }
+      }
+    }
+    state.view = v;
+    closeOpen();
+    $("list").classList.toggle("compact", v === "compact");
+    $("list").classList.toggle("grid", v === "grid");
+    $("view-grid").setAttribute("aria-pressed", String(v === "grid"));
+    $("view-exp").setAttribute("aria-pressed", String(v === "expanded"));
+    $("view-cmp").setAttribute("aria-pressed", String(v === "compact"));
+    if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - target);
+    syncPosters();
+  }
+  /* Griglia: un clic sulla locandina apre la scheda con tutti i dettagli, un altro la richiude; ne resta aperta una sola */
+  var openId = null;
+  function closeOpen() {
+    openId = null;
+    Array.prototype.forEach.call(document.querySelectorAll("#list .game.open"), function (c) { c.classList.remove("open"); });
+  }
+  function syncPosters() {
+    var grid = state.view === "grid" || state.view === "compact";
+    Array.prototype.forEach.call(document.querySelectorAll("#list .game"), function (c) {
+      var p = c.querySelector(".poster"); if (!p) return;
+      var g = byId[c.getAttribute("data-id")];
+      if (grid && g) {
+        var open = c.classList.contains("open");
+        p.setAttribute("role", "button"); p.setAttribute("tabindex", "0");
+        p.setAttribute("aria-expanded", String(open));
+        p.setAttribute("aria-label", (open ? T.hideDetails : T.showDetails) + g.title);
+        p.removeAttribute("aria-hidden");
+      } else {
+        p.removeAttribute("role"); p.removeAttribute("tabindex"); p.removeAttribute("aria-expanded"); p.removeAttribute("aria-label");
+        if (p.classList.contains("ph")) p.setAttribute("aria-hidden", "true");
+      }
+    });
+  }
+  function toggleOpen(card) {
+    var id = card.getAttribute("data-id"), wasOpen = card.classList.contains("open");
+    closeOpen();
+    if (!wasOpen) { openId = id; card.classList.add("open"); }
+    syncPosters();
+    var r = card.getBoundingClientRect(), top = barBottom() + 8;
+    if (r.top < top) window.scrollBy(0, r.top - top);
+    else if (r.bottom > window.innerHeight - 8) window.scrollBy(0, Math.min(r.bottom - window.innerHeight + 8, r.top - top));
+  }
+  /* Cercando a metà pagina, l'elenco riparte subito sotto la barra */
+  function listToTop() {
+    var top = $("panel").getBoundingClientRect().top, b = barBottom();
+    if (top < b) window.scrollBy(0, top - b - 8);
+  }
+  function initSticky() {
+    var bar = $("stickybar");
+    var setH = function () { document.documentElement.style.setProperty("--sticky-h", bar.offsetHeight + "px"); };
+    setH(); window.addEventListener("resize", setH);
+    try {
+      new IntersectionObserver(function (es) { bar.classList.toggle("stuck", !es[0].isIntersecting); }).observe($("sticky-sentinel"));
+    } catch (e) { }
+  }
+  function setTab(t) {
+    state.tab = t;
+    try { if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t); } catch (e) { }
+    syncControls(); render();
+  }
+  function bind() {
+    $("q").addEventListener("input", function (e) { state.q = e.target.value; render(); listToTop(); });
+    [["f-month", "month"], ["f-store", "store"], ["f-genre", "genre"], ["f-format", "format"], ["f-dev", "dev"], ["f-pub", "pub"], ["s1", "s1"], ["s2", "s2"]].forEach(function (p) {
+      $(p[0]).addEventListener("change", function (e) { state[p[1]] = e.target.value; render(); });
+    });
+    $("f-past").addEventListener("change", function (e) { state.past = e.target.checked; render(); });
+    $("d1").addEventListener("click", function () { state.d1 *= -1; syncControls(); render(); });
+    $("d2").addEventListener("click", function () { state.d2 *= -1; syncControls(); render(); });
+    $("pl-chips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-pl]"); if (!b) return;
+      var c = b.getAttribute("data-pl"), i = state.platforms.indexOf(c);
+      if (i === -1) state.platforms.push(c); else state.platforms.splice(i, 1);
+      syncControls(); render();
+    });
+    $("reset").addEventListener("click", function () {
+      state.q = ""; state.platforms = []; state.month = state.store = state.genre = state.format = state.dev = state.pub = "";
+      state.s1 = "date"; state.s2 = "title"; state.d1 = state.d2 = 1; state.past = false;
+      syncControls(); render();
+    });
+    $("view-exp").addEventListener("click", function () { setView("expanded", true); });
+    $("view-cmp").addEventListener("click", function () { setView("compact", true); });
+    $("view-grid").addEventListener("click", function () { setView("grid", true); });
+    $("lang-switch").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-lang]"); if (!b || b.getAttribute("data-lang") === lang) return;
+      setLang(b.getAttribute("data-lang"), true);
+      setStatus(""); setCodeStatus("");
+      buildControls(); render();
+    });
+    $("tab-uscite").addEventListener("click", function () { setTab("uscite"); });
+    $("tab-preferiti").addEventListener("click", function () { setTab("preferiti"); });
+    $("tab-changelog").addEventListener("click", function () { setTab("changelog"); });
+    window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if ((h === "preferiti" || h === "uscite" || h === "changelog") && h !== state.tab) setTab(h); });
+    $("list").addEventListener("click", function (e) {
+      var pst = e.target.closest(".poster");
+      if (pst && state.view !== "expanded") { toggleOpen(pst.closest(".game")); return; }
+      var f = e.target.closest("[data-fav]");
+      if (f) { toggleFav(f.getAttribute("data-fav")); render(); return; }
+      var c = e.target.closest("[data-cal]");
+      if (c) { openCal(byId[c.getAttribute("data-cal")]); return; }
+      if (state.view === "compact" && !e.target.closest("a, button, input, select, textarea")) {
+        var sel = window.getSelection ? String(window.getSelection()) : "";
+        var card = e.target.closest(".game");
+        if (card && !sel) toggleOpen(card);
+      }
+    });
+    $("list").addEventListener("keydown", function (e) {
+      if ((e.key === "Enter" || e.key === " ") && state.view !== "expanded" && e.target.classList && e.target.classList.contains("poster")) {
+        e.preventDefault(); toggleOpen(e.target.closest(".game")); e.target.focus();
+      }
+    });
+    $("m-cancel").addEventListener("click", closeCal);
+    $("modal").addEventListener("click", function (e) { if (e.target === $("modal")) closeCal(); });
+    $("m-go").addEventListener("click", function () { if ($("m-skip").checked) lsSet(SKIP_KEY, "1"); setTimeout(closeCal, 50); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("modal").hidden) closeCal(); });
+    $("ics-dl").addEventListener("click", downloadIcs);
+    $("code-copy").addEventListener("click", copyCode);
+    $("code-import").addEventListener("click", importCode);
+    $("code-in").addEventListener("keydown", function (e) { if (e.key === "Enter") importCode(); });
+    $("ics-copy").addEventListener("click", copyIcs);
+  }
+
+  /* ---------- Google Calendar: conferma prima di aprire ---------- */
+  var lastFocus = null;
+  function openCal(g) {
+    if (!g) return;
+    var url = gcalUrl(g);
+    if (lsGet(SKIP_KEY) === "1") {
+      var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener";
+      document.body.appendChild(a); a.click(); a.remove(); return;
+    }
+    lastFocus = document.activeElement;
+    $("m-game").textContent = g.title;
+    $("m-date").textContent = dateLabel(g);
+    $("m-go").href = url;
+    $("m-skip").checked = false;
+    $("modal").hidden = false;
+    $("m-go").focus();
+  }
+  function closeCal() { $("modal").hidden = true; if (lastFocus) lastFocus.focus(); }
+
+  /* ---------- esportazione .ics ---------- */
+  function favDated() { return games.filter(function (g) { return isFav(g.id) && (g.precision || "day") === "day"; }).sort(cmpBy("date")); }
+  function setStatus(t) { $("ics-status").textContent = t; }
+  function downloadIcs() {
+    var list = favDated();
+    if (!list.length) { setStatus(T.icsNone); return; }
+    var text = buildIcs(list), name = T.icsName;
+    var viaBlob = function () {
+      try {
+        var url = URL.createObjectURL(new Blob([text], { type: "text/calendar;charset=utf-8" }));
+        var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        setStatus(T.icsDownloaded(list.length));
+      } catch (e) { setStatus(T.icsNoDl); }
+    };
+    if (downloadsCap) {
+      downloadsCap.save({ filename: name, data: text }).then(function () {
+        setStatus(T.icsSaved(list.length));
+      }, function () { setStatus(T.icsNotSaved); });
+    } else viaBlob();
+  }
+  function copyIcs() {
+    var list = favDated();
+    if (!list.length) { setStatus(T.icsNoneCopy); return; }
+    var text = buildIcs(list);
+    var manual = function () {
+      $("ics-text").value = text; $("ics-manual").hidden = false;
+      setStatus(T.icsCopyFail);
+      $("ics-text").focus(); $("ics-text").select();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        $("ics-manual").hidden = true;
+        setStatus(T.icsCopied(list.length));
+      }, manual);
+    } else manual();
+  }
+  /* Il pulsante di download compare solo dove può funzionare: nella pagina pubblicata su claude.ai
+     solo se il visitatore può scaricare file; altrove (file aperto o ospitato su un sito) sempre. */
+  /* ---------- codice dei preferiti (per portarli su un altro browser) ---------- */
+  var CODE_PREFIX = "GD-PREFERITI:";
+  function setCodeStatus(t) { $("code-status").textContent = t; }
+  function copyCode() {
+    if (!favs.length) { setCodeStatus(T.codeEmpty); return; }
+    var code = CODE_PREFIX + favs.join(",");
+    var n = favs.length;
+    var manual = function () {
+      $("code-out").value = code; $("code-manual").hidden = false;
+      setCodeStatus(T.codeCopyFail);
+      $("code-out").focus(); $("code-out").select();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () {
+        $("code-manual").hidden = true;
+        setCodeStatus(T.codeCopied(n));
+      }, manual);
+    } else manual();
+  }
+  function importCode() {
+    var raw = $("code-in").value.trim();
+    var i = raw.toUpperCase().indexOf(CODE_PREFIX);
+    if (i === -1) { setCodeStatus(T.codeBad(CODE_PREFIX)); return; }
+    var ids = raw.slice(i + CODE_PREFIX.length).split(/[,\s]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
+    var added = 0, known = 0, missing = 0;
+    ids.forEach(function (id) {
+      if (!byId[id]) { missing++; return; }
+      known++;
+      if (favs.indexOf(id) === -1) { favs.push(id); added++; }
+    });
+    if (!known) { setCodeStatus(T.codeNone); return; }
+    lsSet(FAV_KEY, JSON.stringify(favs));
+    $("code-in").value = "";
+    setCodeStatus(T.codeAdded(added, known - added, missing));
+    render();
+  }
+
+  var downloadsCap = null;
+  function showDl(v) { var b = $("ics-dl"); if (b) b.hidden = !v; }
+  try {
+    if (window.claude && typeof window.claude.use === "function") {
+      window.claude.use("downloads").then(function (d) { downloadsCap = d || null; showDl(!!downloadsCap); }, function () { showDl(false); });
+      window.claude.use("desktop").then(function (d) {
+        if (d && d.app && d.app.dock) d.app.dock.setIcon(drawAppIcon()).catch(function () { });
+      }, function () { });
+    } else if (window.self === window.top) {
+      showDl(true);
+    }
+  } catch (e) { }
+
+  /* ---------- avvio ---------- */
+  var byId = {}, changelog = [];
+  function start(data, m, log) {
+    changelog = Array.isArray(log) ? log : [];
+    games = (data || []).map(prep);
+    games.forEach(function (g) { byId[g.id] = g; });
+    meta = m || {};
+    favs = favs.filter(function (id) { return byId[id]; });
+    $("sources").innerHTML = (meta.sources || []).map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>"; }).join(", ");
+    $("loading").hidden = true;
+    var h = location.hash.slice(1);
+    if (h === "preferiti" || h === "changelog") state.tab = h;
+    try { if (window.matchMedia("(max-width: 760px)").matches) $("more").open = false; } catch (e) { }
+    buildControls(); bind(); initSticky(); setView(isPhone() ? "compact" : "expanded"); render();
+  }
+  function fail() { $("loading").textContent = T.fail; }
+  setLang(detectLang(), false);
+  var inline = null;
+  try { var raw = $("gd-data").textContent.trim(); if (raw && raw.charAt(0) === "{") inline = JSON.parse(raw); } catch (e) { inline = null; }
+  if (inline && inline.games) start(inline.games, inline.meta, inline.changelog);
+  else Promise.all([
+    fetch("games.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch("meta.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+    fetch("changelog.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+  ]).then(function (res) { start(res[0], res[1], res[2]); }, fail);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+ "updated": "2026-11-30",
+ "sources": [
+  {
+   "name": "Metacritic",
+   "url": "https://www.metacritic.com/news/major-new-and-upcoming-video-games-ps5-xbox-switch-pc/"
+  },
+  {
+   "name": "GameReleaseCal",
+   "url": "https://gamereleasecal.com/"
+  },
+  {
+   "name": "Releases.com",
+   "url": "https://www.releases.com/calendar/games"
+  },
+  {
+   "name": "GamesRadar+",
+   "url": "https://www.gamesradar.com/video-game-release-dates/"
+  },
+  {
+   "name": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_video_games_released_in_2026"
+  },
+  {
+   "name": "Steam, Epic Games Store, GOG, Xbox Store, Nintendo eShop",
+   "url": "https://store.steampowered.com/"
+  }
+ ],
+ "newsletter": "https://gdigest.substack.com/"
+}
