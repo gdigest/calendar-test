@@ -6,6 +6,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gamer's Calendar</title>
 <meta name="description" id="meta-desc" content="Le date di uscita dei videogiochi PC e console da dicembre 2026 in poi, a cura di Gamer's Digest.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GD Test">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#eceff4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1320" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -1292,6 +1302,13 @@ footer p { margin: 0; max-width: 80ch; }
     setCodeStatus(T.codeAdded(added, known - added, missing));
     render();
   }
+
+  /* App installabile (PWA): il service worker tiene una copia della pagina e dei dati per aprirla anche offline */
+  try {
+    if ("serviceWorker" in navigator && !window.claude && window.self === window.top && /^(https:|http:\/\/localhost)/.test(location.href)) {
+      window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () { }); });
+    }
+  } catch (e) { }
 
   var downloadsCap = null;
   function showDl(v) { var b = $("ics-dl"); if (b) b.hidden = !v; }
