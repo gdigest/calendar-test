@@ -288,6 +288,10 @@ footer p { margin: 0; max-width: 80ch; }
 .cal-choice b { display: block; font-size: 16px; }
 .cal-choice small { display: block; color: var(--muted); font-size: 13px; }
 .m-note { margin: 12px 0 0 !important; font-size: 13px !important; color: var(--muted); }
+.ics-hows { display: grid; gap: 14px; margin-top: 14px; }
+.ics-how h4 { margin: 0 0 6px; font: 700 16px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .03em; color: var(--ink); }
+.ics-how p { margin: 0; color: var(--ink); }
+.ics-how .steps { margin: 0; }
 .calpref { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .cal-choice .arr { margin-left: auto; color: var(--muted); font-size: 18px; }
@@ -401,22 +405,25 @@ footer p { margin: 0; max-width: 80ch; }
   </details>
 
   <details class="favbar fold" id="favbar" hidden>
-    <summary><span><span class="sl" data-i18n="favbarSummary">Importa la lista preferiti in Google Calendar</span><span class="ss" data-i18n="favbarSummaryShort">Importa su Google Calendar</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15.6 5.4 9l1.4-1.4 5.2 5.2 5.2-5.2L18.6 9z"/></svg></summary>
+    <summary><span><span class="sl" data-i18n="favbarSummary">Importa la lista preferiti nel calendario</span><span class="ss" data-i18n="favbarSummaryShort">Importa nel calendario</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15.6 5.4 9l1.4-1.4 5.2 5.2 5.2-5.2L18.6 9z"/></svg></summary>
     <div class="fold-body">
-    <ol class="steps">
-      <li data-i18n-html="step1">Premi <b>Copia i preferiti per il calendario</b> qui sotto. Vengono copiati solo i giochi con il giorno di uscita già fissato: quelli con una data ancora generica (un mese, un trimestre o solo l'anno) restano fuori.</li>
-      <li data-i18n-html="step2">Apri un editor di testo semplice (Blocco note su Windows; su Mac TextEdit, dopo aver scelto <b>Formato › Converti in testo normale</b>), incolla e salva il file con il nome <b>uscite.ics</b>, con codifica UTF-8.</li>
-      <li data-i18n-html="step3">Apri <b>calendar.google.com</b> dal browser del computer (dall'app per smartphone non si può importare). Consiglio: crea prima un calendario apposito da <b>Altri calendari › + › Crea nuovo calendario</b>, così potrai cancellare tutte le uscite in un colpo solo.</li>
-      <li data-i18n-html="step4">Vai su <b>Impostazioni</b> (l'icona a ingranaggio) › <b>Importa ed esporta</b> › <b>Seleziona il file dal computer</b>, scegli uscite.ics e il calendario di destinazione, poi premi <b>Importa</b>.</li>
-    </ol>
+    <p data-i18n-html="icsIntro">Aggiungi al tuo calendario tutti i preferiti in una volta. Entrano solo i giochi con il giorno di uscita già fissato: quelli con una data ancora generica (un mese, un trimestre o solo l'anno) restano fuori.</p>
     <div class="row">
-      <button class="btn primary" type="button" id="ics-copy" data-i18n="icsCopy">Copia i preferiti per il calendario</button>
-      <button class="btn" type="button" id="ics-dl" hidden data-i18n="icsDl">Scarica il file uscite.ics</button>
+      <button class="btn primary" type="button" id="ics-dl" data-i18n="icsDl">Scarica i preferiti per il calendario</button>
     </div>
     <div class="status" id="ics-status" aria-live="polite"></div>
-    <div class="field" id="ics-manual" hidden>
-      <label for="ics-text" data-i18n="icsManual">Se la copia automatica non funziona, seleziona tutto il testo qui sotto e copialo a mano</label>
-      <textarea id="ics-text" readonly rows="6"></textarea>
+    <div class="ics-hows" id="ics-hows">
+      <div class="ics-how" id="ics-how-a">
+        <h4 data-i18n="howAppleT">Calendario Apple · iPhone, iPad e Mac</h4>
+        <p data-i18n-html="howApple">Su iPhone e iPad si apre l'elenco delle uscite: premi <b>Aggiungi tutti</b> e scegli il calendario. Sul Mac si apre l'app Calendario: scegli il calendario e premi <b>OK</b>. Se il file finisce invece tra i download, aprilo da lì.</p>
+      </div>
+      <div class="ics-how" id="ics-how-g">
+        <h4 data-i18n="howGoogleT">Google Calendar · dal computer</h4>
+        <ol class="steps">
+          <li data-i18n-html="gStep1">Apri <b>calendar.google.com</b> dal browser del computer: dall'app per smartphone non si può importare. Consiglio: crea prima un calendario apposito da <b>Altri calendari › + › Crea nuovo calendario</b>, così potrai cancellare tutte le uscite in un colpo solo.</li>
+          <li data-i18n-html="gStep2">Vai su <b>Impostazioni</b> (l'icona a ingranaggio) › <b>Importa ed esporta</b> › <b>Seleziona il file dal computer</b>, scegli il file <b>uscite.ics</b> che hai scaricato e il calendario di destinazione, poi premi <b>Importa</b>.</li>
+        </ol>
+      </div>
     </div>
     </div>
   </details>
@@ -519,16 +526,17 @@ footer p { margin: 0; max-width: 80ch; }
       format: "Formato", developer: "Sviluppatore", publisher: "Publisher", sortBy: "Ordina per", thenBy: "Poi per",
       invert1: "Inverti ordine", invert2: "Inverti ordine secondario", asc: "Crescente ↑", desc: "Decrescente ↓",
       past: "Mostra anche i giochi già usciti", reset: "Azzera filtri",
-      syncSummary: "Importa la lista preferiti in un altro browser", favbarSummary: "Importa la lista preferiti in Google Calendar",
-      syncSummaryShort: "Importa su un altro browser", favbarSummaryShort: "Importa su Google Calendar",
+      syncSummary: "Importa la lista preferiti in un altro browser", favbarSummary: "Importa la lista preferiti nel calendario",
+      syncSummaryShort: "Importa su un altro browser", favbarSummaryShort: "Importa nel calendario",
       syncText: "<b>Porta la tua lista su un altro browser o sul telefono.</b> I preferiti restano salvati solo nel browser che stai usando. Per ritrovarli altrove copia il codice della lista, mandatelo come preferisci (per esempio su WhatsApp o per email) e incollalo qui nell'altro browser: i giochi si aggiungono a quelli già salvati.",
       codeCopy: "Copia il codice della mia lista", codeManual: "Se la copia automatica non funziona, seleziona il codice e copialo a mano",
       codeIn: "Hai un codice? Incollalo qui", codeImport: "Importa i preferiti",
-      step1: "Premi <b>Copia i preferiti per il calendario</b> qui sotto. Vengono copiati solo i giochi con il giorno di uscita già fissato: quelli con una data ancora generica (un mese, un trimestre o solo l'anno) restano fuori.",
-      step2: "Apri un editor di testo semplice (Blocco note su Windows; su Mac TextEdit, dopo aver scelto <b>Formato › Converti in testo normale</b>), incolla e salva il file con il nome <b>uscite.ics</b>, con codifica UTF-8.",
-      step3: "Apri <b>calendar.google.com</b> dal browser del computer (dall'app per smartphone non si può importare). Consiglio: crea prima un calendario apposito da <b>Altri calendari › + › Crea nuovo calendario</b>, così potrai cancellare tutte le uscite in un colpo solo.",
-      step4: "Vai su <b>Impostazioni</b> (l'icona a ingranaggio) › <b>Importa ed esporta</b> › <b>Seleziona il file dal computer</b>, scegli uscite.ics e il calendario di destinazione, poi premi <b>Importa</b>.",
-      icsCopy: "Copia i preferiti per il calendario", icsDl: "Scarica il file uscite.ics",
+      icsIntro: "Aggiungi al tuo calendario tutti i preferiti in una volta. Entrano solo i giochi con il giorno di uscita già fissato: quelli con una data ancora generica (un mese, un trimestre o solo l'anno) restano fuori.",
+      howAppleT: "Calendario Apple · iPhone, iPad e Mac", howGoogleT: "Google Calendar · dal computer",
+      howApple: "Su iPhone e iPad si apre l'elenco delle uscite: premi <b>Aggiungi tutti</b> e scegli il calendario. Sul Mac si apre l'app Calendario: scegli il calendario e premi <b>OK</b>. Se il file finisce invece tra i download, aprilo da lì.",
+      gStep1: "Apri <b>calendar.google.com</b> dal browser del computer: dall'app per smartphone non si può importare. Consiglio: crea prima un calendario apposito da <b>Altri calendari › + › Crea nuovo calendario</b>, così potrai cancellare tutte le uscite in un colpo solo.",
+      gStep2: "Vai su <b>Impostazioni</b> (l'icona a ingranaggio) › <b>Importa ed esporta</b> › <b>Seleziona il file dal computer</b>, scegli il file <b>uscite.ics</b> che hai scaricato e il calendario di destinazione, poi premi <b>Importa</b>.",
+      icsDl: "Scarica i preferiti per il calendario",
       icsManual: "Se la copia automatica non funziona, seleziona tutto il testo qui sotto e copialo a mano",
       view: "Vista", expanded: "Espansa", compact: "Compatta", gridView: "Griglia", showDetails: "Mostra i dettagli di ", hideDetails: "Nascondi i dettagli di ", loading: "Carico le uscite…",
       legendSearch: "Link tratteggiati: ricerca nello store, la pagina del gioco non è ancora collegata.",
@@ -571,13 +579,12 @@ footer p { margin: 0; max-width: 80ch; }
       evTitle: "Uscita: ", evPlatforms: "Piattaforme: ", evDev: "Sviluppatore: ", evPub: "Publisher: ", evGenre: "Genere: ",
       evFrom: "Dal calendario uscite di Gamer's Digest: https://gdigest.substack.com/",
       calName: "Uscite videogiochi (Gamer's Digest)", icsName: "uscite.ics",
-      icsNone: "Nessun preferito con una data precisa da esportare.", icsNoneCopy: "Nessun preferito con una data precisa da copiare.",
-      icsSaved: function (n) { return "File uscite.ics salvato (" + TXT.it.games(n) + "): ora segui il passo 3."; },
-      icsDownloaded: function (n) { return "File uscite.ics scaricato (" + TXT.it.games(n) + "): ora segui il passo 3."; },
-      icsNotSaved: "Il file non è stato salvato. Usa «Copia i preferiti per il calendario».",
-      icsNoDl: "Il download non è disponibile qui: usa «Copia i preferiti per il calendario».",
-      icsCopied: function (n) { return (n === 1 ? "Copiato 1 gioco" : "Copiati " + n + " giochi") + ": ora segui il passo 2."; },
-      icsCopyFail: "La copia automatica non è riuscita: copia a mano il testo qui sotto, poi segui il passo 2.",
+      icsNone: "Nessun preferito con una data precisa da aggiungere al calendario.",
+      icsSaved: function (n) { return "File uscite.ics salvato (" + TXT.it.games(n) + "): ora segui le istruzioni qui sotto."; },
+      icsDownloaded: function (n) { return "File uscite.ics scaricato (" + TXT.it.games(n) + "): ora segui le istruzioni qui sotto."; },
+      icsOpened: function (n) { return "Apro il calendario con " + TXT.it.games(n) + "."; },
+      icsNotSaved: "Il file non è stato salvato: riprova.",
+      icsNoDl: "Il download non è riuscito: riprova da un altro browser.",
       codeEmpty: "La lista è vuota: aggiungi prima qualche gioco ai preferiti.",
       codeCopyFail: "La copia automatica non è riuscita: copia a mano il codice qui sotto.",
       codeCopied: function (n) { return "Codice copiato (" + TXT.it.games(n) + "). Incollalo nella scheda Preferiti dell'altro browser."; },
@@ -603,16 +610,17 @@ footer p { margin: 0; max-width: 80ch; }
       format: "Format", developer: "Developer", publisher: "Publisher", sortBy: "Sort by", thenBy: "Then by",
       invert1: "Reverse order", invert2: "Reverse secondary order", asc: "Ascending ↑", desc: "Descending ↓",
       past: "Also show games already released", reset: "Clear filters",
-      syncSummary: "Import your favorites list into another browser", favbarSummary: "Import your favorites list into Google Calendar",
-      syncSummaryShort: "Import to another browser", favbarSummaryShort: "Import to Google Calendar",
+      syncSummary: "Import your favorites list into another browser", favbarSummary: "Import your favorites list into your calendar",
+      syncSummaryShort: "Import to another browser", favbarSummaryShort: "Import to your calendar",
       syncText: "<b>Take your list to another browser or to your phone.</b> Favorites are saved only in the browser you're using. To get them elsewhere, copy your list's code, send it to yourself however you like (WhatsApp or email, for example) and paste it here in the other browser: the games are added to the ones already saved there.",
       codeCopy: "Copy my list's code", codeManual: "If automatic copying doesn't work, select the code and copy it manually",
       codeIn: "Got a code? Paste it here", codeImport: "Import favorites",
-      step1: "Press <b>Copy favorites for your calendar</b> below. Only games with a confirmed release day are copied: those with a broader date (a month, a quarter or just the year) are left out.",
-      step2: "Open a plain text editor (Notepad on Windows; TextEdit on Mac, after choosing <b>Format › Make Plain Text</b>), paste, and save the file as <b>releases.ics</b> with UTF-8 encoding.",
-      step3: "Open <b>calendar.google.com</b> in a computer browser (the smartphone app can't import files). Tip: first create a dedicated calendar from <b>Other calendars › + › Create new calendar</b>, so you can delete all the releases in one go.",
-      step4: "Go to <b>Settings</b> (the gear icon) › <b>Import &amp; export</b> › <b>Select file from your computer</b>, choose releases.ics and the destination calendar, then press <b>Import</b>.",
-      icsCopy: "Copy favorites for your calendar", icsDl: "Download the releases.ics file",
+      icsIntro: "Add all your favorites to your calendar in one go. Only games with a confirmed release day are included: those with a broader date (a month, a quarter or just the year) are left out.",
+      howAppleT: "Apple Calendar · iPhone, iPad and Mac", howGoogleT: "Google Calendar · from a computer",
+      howApple: "On iPhone and iPad the list of releases opens: press <b>Add All</b> and pick a calendar. On a Mac the Calendar app opens: pick a calendar and press <b>OK</b>. If the file lands in your downloads instead, open it from there.",
+      gStep1: "Open <b>calendar.google.com</b> in a computer browser (the smartphone app can't import files). Tip: first create a dedicated calendar from <b>Other calendars › + › Create new calendar</b>, so you can delete all the releases in one go.",
+      gStep2: "Go to <b>Settings</b> (the gear icon) › <b>Import &amp; export</b> › <b>Select file from your computer</b>, choose the <b>releases.ics</b> file you downloaded and the destination calendar, then press <b>Import</b>.",
+      icsDl: "Download favorites for your calendar",
       icsManual: "If automatic copying doesn't work, select all the text below and copy it manually",
       view: "View", expanded: "Expanded", compact: "Compact", gridView: "Grid", showDetails: "Show details for ", hideDetails: "Hide details for ", loading: "Loading releases…",
       legendSearch: "Dashed links: store search, the game's page isn't linked yet.",
@@ -655,13 +663,12 @@ footer p { margin: 0; max-width: 80ch; }
       evTitle: "Release: ", evPlatforms: "Platforms: ", evDev: "Developer: ", evPub: "Publisher: ", evGenre: "Genre: ",
       evFrom: "From Gamer's Calendar by Gamer's Digest: https://gdigest.substack.com/",
       calName: "Game releases (Gamer's Digest)", icsName: "releases.ics",
-      icsNone: "No favorites with an exact date to export.", icsNoneCopy: "No favorites with an exact date to copy.",
-      icsSaved: function (n) { return "releases.ics saved (" + TXT.en.games(n) + "): now follow step 3."; },
-      icsDownloaded: function (n) { return "releases.ics downloaded (" + TXT.en.games(n) + "): now follow step 3."; },
-      icsNotSaved: "The file wasn't saved. Use “Copy favorites for your calendar”.",
-      icsNoDl: "Downloads aren't available here: use “Copy favorites for your calendar”.",
-      icsCopied: function (n) { return "Copied " + TXT.en.games(n) + ": now follow step 2."; },
-      icsCopyFail: "Automatic copying didn't work: copy the text below manually, then follow step 2.",
+      icsNone: "No favorites with an exact date to add to your calendar.",
+      icsSaved: function (n) { return "releases.ics saved (" + TXT.en.games(n) + "): now follow the instructions below."; },
+      icsDownloaded: function (n) { return "releases.ics downloaded (" + TXT.en.games(n) + "): now follow the instructions below."; },
+      icsOpened: function (n) { return "Opening your calendar with " + TXT.en.games(n) + "."; },
+      icsNotSaved: "The file wasn't saved: please try again.",
+      icsNoDl: "The download didn't work: try another browser.",
       codeEmpty: "Your list is empty: add some games to your favorites first.",
       codeCopyFail: "Automatic copying didn't work: copy the code below manually.",
       codeCopied: function (n) { return "Code copied (" + TXT.en.games(n) + "). Paste it in the Favorites tab of the other browser."; },
@@ -1165,7 +1172,6 @@ footer p { margin: 0; max-width: 80ch; }
     $("code-copy").addEventListener("click", copyCode);
     $("code-import").addEventListener("click", importCode);
     $("code-in").addEventListener("keydown", function (e) { if (e.key === "Enter") importCode(); });
-    $("ics-copy").addEventListener("click", copyIcs);
   }
 
   /* ---------- Calendario: Google o Apple, scelta ricordata ---------- */
@@ -1217,6 +1223,7 @@ footer p { margin: 0; max-width: 80ch; }
   function updateCalPref() {
     var pref = calPref();
     $("calpref-row").hidden = !pref || state.tab === "changelog";
+    updateIcsHows();
     if (pref) $("calpref-name").textContent = pref === "apple" ? T.calPrefApple : T.calPrefGoogle;
   }
   function initCalPref() {
@@ -1230,6 +1237,26 @@ footer p { margin: 0; max-width: 80ch; }
   /* ---------- esportazione .ics ---------- */
   function favDated() { return games.filter(function (g) { return isFav(g.id) && (g.precision || "day") === "day"; }).sort(cmpBy("date")); }
   function setStatus(t) { $("ics-status").textContent = t; }
+  /* Sui dispositivi Apple il file passa dal service worker: Safari lo riceve come pagina text/calendar
+     e apre subito l'elenco con «Aggiungi tutti». Altrove (o senza service worker) si scarica il file. */
+  function openIcsViaSw(text, name) {
+    try {
+      if (!window.caches || !navigator.serviceWorker || !navigator.serviceWorker.controller) return Promise.resolve(false);
+      return navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (!reg) return false;
+        var cacheName = "gd-favs-" + reg.scope;
+        return caches.open(cacheName).then(function (c) {
+          return c.match(new URL("preferiti/.ok", reg.scope).href).then(function (ok) {
+            if (!ok) return false; // service worker ancora vecchio
+            var url = new URL("preferiti/" + name, reg.scope).href;
+            return c.put(url, new Response(text, { headers: { "Content-Type": "text/calendar; charset=utf-8" } })).then(function () {
+              location.href = url + "?t=" + Date.now(); return true;
+            });
+          });
+        });
+      }).catch(function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
   function downloadIcs() {
     var list = favDated();
     if (!list.length) { setStatus(T.icsNone); return; }
@@ -1246,23 +1273,15 @@ footer p { margin: 0; max-width: 80ch; }
       downloadsCap.save({ filename: name, data: text }).then(function () {
         setStatus(T.icsSaved(list.length));
       }, function () { setStatus(T.icsNotSaved); });
+    } else if (IS_APPLE && calPref() !== "google") {
+      openIcsViaSw(text, name).then(function (done) { if (done) setStatus(T.icsOpened(list.length)); else viaBlob(); });
     } else viaBlob();
   }
-  function copyIcs() {
-    var list = favDated();
-    if (!list.length) { setStatus(T.icsNoneCopy); return; }
-    var text = buildIcs(list);
-    var manual = function () {
-      $("ics-text").value = text; $("ics-manual").hidden = false;
-      setStatus(T.icsCopyFail);
-      $("ics-text").focus(); $("ics-text").select();
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        $("ics-manual").hidden = true;
-        setStatus(T.icsCopied(list.length));
-      }, manual);
-    } else manual();
+  /* Istruzioni del box: solo quelle del calendario scelto; prima della scelta entrambe, Apple in cima sui dispositivi Apple */
+  function updateIcsHows() {
+    var pref = calPref(), a = $("ics-how-a"), g = $("ics-how-g");
+    a.hidden = pref === "google"; g.hidden = pref === "apple";
+    if (IS_APPLE) a.parentNode.insertBefore(a, g); else g.parentNode.insertBefore(g, a);
   }
   /* Il pulsante di download compare solo dove può funzionare: nella pagina pubblicata su claude.ai
      solo se il visitatore può scaricare file; altrove (file aperto o ospitato su un sito) sempre. */
