@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:petal-runner-20270308@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Release: Petal Runner
+DESCRIPTION:Platforms: PC\, Switch 2\nDeveloper: Nano Park Studios\nPublish
+ er: iam8bit Presents\nGenre: Adventure\, RPG\n\nFrom Gamer's Calendar by G
+ amer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

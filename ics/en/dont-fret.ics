@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:dont-fret-20261208@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Release: Don't Fret
+DESCRIPTION:Platforms: PC\, PS5\, Xbox Series X|S\nDeveloper: Scary Kid Stu
+ dios\nPublisher: Digital Pajamas\, Behaviour Interactive\nGenre: Horror\, 
+ Adventure\n\nFrom Gamer's Calendar by Gamer's Digest: https://gdigest.gith
+ ub.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

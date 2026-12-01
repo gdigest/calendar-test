@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:mh-wilds-ns2-20261204@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Uscita: Monster Hunter Wilds – Nintendo Switch 2
+DESCRIPTION:Piattaforme: Switch 2\nSviluppatore: Capcom\nPublisher: Capcom\
+ nGenere: Action RPG\n\nDa Gamer's Calendar di Gamer's Digest: https://gdig
+ est.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

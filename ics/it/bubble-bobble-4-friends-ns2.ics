@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:bubble-bobble-4-friends-ns2-20270225@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:Uscita: Bubble Bobble 4 Friends: The Baron is Back! – Nintendo Sw
+ itch 2 Edition + Stardrop Mountain
+DESCRIPTION:Piattaforme: Switch 2\nSviluppatore: Taito\nPublisher: ININ Gam
+ es\nGenere: Azione\, Puzzle\n\nDa Gamer's Calendar di Gamer's Digest: http
+ s://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

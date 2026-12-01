@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:metro-2039-20270204@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Uscita: Metro 2039
+DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\nSviluppatore: 4A Games
+ \nPublisher: Deep Silver\nGenere: Sparatutto (FPS)\n\nDa Gamer's Calendar 
+ di Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

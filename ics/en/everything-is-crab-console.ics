@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:everything-is-crab-console-20270126@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Release: Everything is Crab
+DESCRIPTION:Platforms: PS5\, Xbox Series X|S\, Switch 2\, Switch\nDeveloper
+ : Odd Dreams Digital\nPublisher: Secret Mode\nGenre: Roguelite\, Action\n\
+ nFrom Gamer's Calendar by Gamer's Digest: https://gdigest.github.io/calend
+ ar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

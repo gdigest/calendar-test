@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:aeruta-console-20261210@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Release: Aeruta
+DESCRIPTION:Platforms: PS5\, PS4\, Switch\nDeveloper: FromDawn Games\nPubli
+ sher: Gravity Game Arise\nGenre: Action RPG\, Life sim\n\nFrom Gamer's Cal
+ endar by Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

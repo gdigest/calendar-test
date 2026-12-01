@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:wolf-among-us-remastered-ns-20261203@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Uscita: The Wolf Among Us Remastered
+DESCRIPTION:Piattaforme: Switch\nSviluppatore: Telltale\nPublisher: Telltal
+ e\, PM Studios\nGenere: Avventura grafica\n\nDa Gamer's Calendar di Gamer'
+ s Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

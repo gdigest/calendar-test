@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:arizona-sunshine-20270121@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Release: Arizona Sunshine
+DESCRIPTION:Platforms: PC\, PS5\, Xbox Series X|S\, Switch 2\nDeveloper: Ve
+ rtigo Games\nPublisher: Vertigo Games\nGenre: Shooter\n\nFrom Gamer's Cale
+ ndar by Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:hela-20261201@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Uscita: Hela: Of Mice & Magic
+DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\, Switch 2\nSviluppator
+ e: Windup Games\nPublisher: Knights Peak\nGenere: Avventura\, Mondo aperto
+ \n\nDa Gamer's Calendar di Gamer's Digest: https://gdigest.github.io/calen
+ dar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

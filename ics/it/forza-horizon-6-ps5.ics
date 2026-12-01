@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:forza-horizon-6-ps5-20270126@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Uscita: Forza Horizon 6 – PS5
+DESCRIPTION:Piattaforme: PS5\nSviluppatore: Playground Games\nPublisher: Xb
+ ox Game Studios\nGenere: Corse\, Mondo aperto\n\nDa Gamer's Calendar di Ga
+ mer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:lucky-luke-lonesome-cowboy-collection-20270113@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Uscita: Lucky Luke: The Lonesome Cowboy Collection
+DESCRIPTION:Piattaforme: PC\, PS5\, PS4\, Xbox Series X|S\, Xbox One\, Swit
+ ch 2\, Switch\nSviluppatore: Graphite Lab\, Implicit Conversions\nPublishe
+ r: Atari\nGenere: Raccolta\, Platform\n\nDa Gamer's Calendar di Gamer's Di
+ gest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

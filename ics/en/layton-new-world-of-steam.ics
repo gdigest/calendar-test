@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:layton-new-world-of-steam-20261209@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Release: Professor Layton and the New World of Steam
+DESCRIPTION:Platforms: PC\, PS5\, Switch 2\, Switch\nDeveloper: Level-5\nPu
+ blisher: Level-5\nGenre: Puzzle\, Adventure\n\nFrom Gamer's Calendar by Ga
+ mer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

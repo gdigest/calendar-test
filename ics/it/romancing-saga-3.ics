@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:romancing-saga-3-20270204@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Uscita: Romancing SaGa 3: Destinies United
+DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\, Switch 2\, Switch\nSv
+ iluppatore: Square Enix\, xeen\nPublisher: Square Enix\nGenere: GDR\n\nDa 
+ Gamer's Calendar di Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

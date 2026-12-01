@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:my-arms-are-longer-now-20270311@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:Release: My Arms Are Longer Now
+DESCRIPTION:Platforms: PC\, PS5\, Xbox Series X|S\, Switch 2\, Switch\nDeve
+ loper: Toot Games\nPublisher: Jackbox Games\nGenre: Adventure\, Party game
+ \n\nFrom Gamer's Calendar by Gamer's Digest: https://gdigest.github.io/cal
+ endar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

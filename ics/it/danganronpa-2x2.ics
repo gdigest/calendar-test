@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:danganronpa-2x2-20270114@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Uscita: Danganronpa 2x2
+DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\, Switch 2\, Switch\nSv
+ iluppatore: Spike Chunsoft\nPublisher: Spike Chunsoft\nGenere: Visual nove
+ l\, Avventura\n\nDa Gamer's Calendar di Gamer's Digest: https://gdigest.gi
+ thub.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

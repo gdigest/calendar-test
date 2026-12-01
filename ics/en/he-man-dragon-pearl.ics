@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:he-man-dragon-pearl-20270204@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Release: He-Man and the Masters of the Universe: Dragon Pearl of De
+ struction
+DESCRIPTION:Platforms: PC\, PS5\, PS4\, Xbox Series X|S\, Xbox One\, Switch
+ \nDeveloper: Bitmap Bureau\nPublisher: Clear River Games\nGenre: Beat 'em 
+ up\n\nFrom Gamer's Calendar by Gamer's Digest: https://gdigest.github.io/c
+ alendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

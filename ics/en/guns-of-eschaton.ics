@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:guns-of-eschaton-20261208@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Release: Guns of Eschaton
+DESCRIPTION:Platforms: PC\, PS5\, Xbox Series X|S\nDeveloper: Eschatology E
+ ntertainment\nPublisher: 4Divinity\nGenre: Shooter (FPS)\, Soulslike\n\nFr
+ om Gamer's Calendar by Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

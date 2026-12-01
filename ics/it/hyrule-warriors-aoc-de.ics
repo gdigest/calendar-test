@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:hyrule-warriors-aoc-de-20270225@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:Uscita: Hyrule Warriors: Age of Calamity – Definitive Edition
+DESCRIPTION:Piattaforme: Switch 2\nSviluppatore: Koei Tecmo (Omega Force)\n
+ Publisher: Nintendo\nGenere: Azione\, Hack and slash\n\nDa Gamer's Calenda
+ r di Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

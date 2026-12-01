@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:trine-6-20270304@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Uscita: Trine 6: Together in Time
+DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\, Switch 2\, Switch\nSv
+ iluppatore: Frozenbyte\nPublisher: Cooldown Games\nGenere: Puzzle\, Platfo
+ rm\n\nDa Gamer's Calendar di Gamer's Digest: https://gdigest.github.io/cal
+ endar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

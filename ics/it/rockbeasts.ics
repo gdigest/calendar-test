@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:rockbeasts-20270129@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Uscita: Rockbeasts
+DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\, Switch\nSviluppatore:
+  Lichthund\nPublisher: Lichthund\, Critical Role\nGenere: GDR\, Avventura\
+ n\nDa Gamer's Calendar di Gamer's Digest: https://gdigest.github.io/calend
+ ar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

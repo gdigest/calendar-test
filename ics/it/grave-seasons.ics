@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:grave-seasons-20270309@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:Uscita: Grave Seasons
+DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\, Switch\nSviluppatore:
+  Perfect Garbage\nPublisher: Blumhouse Games\nGenere: Simulazione\, Horror
+ \n\nDa Gamer's Calendar di Gamer's Digest: https://gdigest.github.io/calen
+ dar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

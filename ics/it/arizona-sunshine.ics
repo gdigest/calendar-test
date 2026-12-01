@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:arizona-sunshine-20270121@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Uscita: Arizona Sunshine
+DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\, Switch 2\nSviluppator
+ e: Vertigo Games\nPublisher: Vertigo Games\nGenere: Sparatutto\n\nDa Gamer
+ 's Calendar di Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

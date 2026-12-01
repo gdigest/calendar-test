@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:tomb-raider-legacy-of-atlantis-20270212@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Release: Tomb Raider: Legacy of Atlantis
+DESCRIPTION:Platforms: PC\, PS5\, Xbox Series X|S\, Switch 2\nDeveloper: Cr
+ ystal Dynamics\, Flying Wild Hog\nPublisher: Amazon Game Studios\nGenre: A
+ ction\, Adventure\n\nFrom Gamer's Calendar by Gamer's Digest: https://gdig
+ est.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

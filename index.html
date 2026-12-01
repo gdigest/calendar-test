@@ -270,6 +270,14 @@ footer p { margin: 0; max-width: 80ch; }
 .modal dt { color: var(--muted); }
 .modal dd { margin: 0; }
 .modal .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+/* Scelta del calendario: Google o Apple */
+.cal-choices { display: grid; gap: 8px; }
+.cal-choice { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); color: var(--ink); text-decoration: none; }
+.cal-choice:hover { border-color: var(--accent); background: var(--accent-soft); }
+.cal-choice svg { width: 28px; height: 28px; flex: none; color: var(--accent); }
+.cal-choice b { display: block; font-size: 16px; }
+.cal-choice small { display: block; color: var(--muted); font-size: 13px; }
+.cal-choice .arr { margin-left: auto; color: var(--muted); font-size: 18px; }
 
 @media (max-width: 760px) {
   .game { grid-template-columns: 80px minmax(0, 1fr); gap: 10px 12px; }
@@ -422,17 +430,25 @@ footer p { margin: 0; max-width: 80ch; }
 
 <div class="modal-bg" id="modal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
-    <h3 id="m-title" data-i18n="mTitle">Aggiungi a Google Calendar</h3>
-    <p data-i18n-html="mText">Si apre Google Calendar con l'evento già compilato. Niente viene salvato finché non premi <b>Salva</b> nel tuo calendario.</p>
+    <h3 id="m-title" data-i18n="mTitle">Aggiungi al calendario</h3>
+    <p data-i18n-html="mText">Scegli il tuo calendario: l'evento arriva già compilato e niente viene salvato finché non confermi.</p>
     <dl>
       <dt data-i18n="mGame">Gioco</dt><dd id="m-game"></dd>
       <dt data-i18n="mDate">Data</dt><dd id="m-date"></dd>
       <dt data-i18n="mEvent">Evento</dt><dd data-i18n="mAllDay">Tutto il giorno</dd>
     </dl>
-    <label class="check" for="m-skip"><input type="checkbox" id="m-skip"> <span data-i18n="mSkip">Non chiedermelo più su questo dispositivo</span></label>
+    <div class="cal-choices">
+      <a class="cal-choice" id="m-go" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zm-2 7v10h14V9zm3 2h3v3H8z"/></svg>
+        <span><b>Google Calendar</b><small data-i18n="mGoSub">Su qualsiasi dispositivo, con un account Google</small></span><span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a class="cal-choice" id="m-apple" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.8zM14.2 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>
+        <span><b data-i18n="mApple">Calendario Apple</b><small data-i18n="mAppleSub">iPhone, iPad e Mac</small></span><span class="arr" aria-hidden="true">→</span>
+      </a>
+    </div>
     <div class="row">
       <button class="btn" type="button" id="m-cancel" data-i18n="mCancel">Annulla</button>
-      <a class="btn primary" id="m-go" href="#" target="_blank" rel="noopener" data-i18n="mGo">Apri Google Calendar</a>
     </div>
   </div>
 </div>
@@ -454,7 +470,6 @@ footer p { margin: 0; max-width: 80ch; }
   var FORMAT_ORDER = { fd: 0, dn: 1, d: 2 };
   var SORTS = ["date", "title", "developer", "publisher", "genre", "platforms", "format"];
   var FAV_KEY = "gd-uscite-preferiti";
-  var SKIP_KEY = "gd-uscite-cal-noconfirm";
 
   var games = [], meta = {};
   var state = {
@@ -505,10 +520,11 @@ footer p { margin: 0; max-width: 80ch; }
       fmtNote: "<b>Formato.</b> «Fisico e digitale» indica i giochi con un'edizione su disco o cartuccia annunciata o abituale per quel publisher; «Digitale, fisico n.d.» i giochi senza un'edizione retail annunciata. Controlla sempre nei negozi prima di comprare.",
       srcLbl: "Fonti.", srcTail: ". Le date possono cambiare: il database viene aggiornato ogni settimana e le discrepanze tra le fonti sono segnalate nelle note.",
       credit: "A cura di <a href=\"https://gdigest.substack.com/\" target=\"_blank\" rel=\"noopener\">Gamer's Digest</a>, la newsletter mensile sull'industria dei videogiochi. <a href=\"https://gdigest.substack.com/subscribe\" target=\"_blank\" rel=\"noopener\">Iscriviti gratis</a>.",
-      mTitle: "Aggiungi a Google Calendar",
-      mText: "Si apre Google Calendar con l'evento già compilato. Niente viene salvato finché non premi <b>Salva</b> nel tuo calendario.",
-      mGame: "Gioco", mDate: "Data", mEvent: "Evento", mAllDay: "Tutto il giorno", mSkip: "Non chiedermelo più su questo dispositivo",
-      mCancel: "Annulla", mGo: "Apri Google Calendar",
+      mTitle: "Aggiungi al calendario",
+      mText: "Scegli il tuo calendario: l'evento arriva già compilato e niente viene salvato finché non confermi.",
+      mGoSub: "Su qualsiasi dispositivo, con un account Google", mApple: "Calendario Apple", mAppleSub: "iPhone, iPad e Mac",
+      mGame: "Gioco", mDate: "Data", mEvent: "Evento", mAllDay: "Tutto il giorno",
+      mCancel: "Annulla",
       formats: { fd: "Fisico e digitale", dn: "Digitale, fisico n.d.", d: "Solo digitale" },
       months: ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
       monthsShort: ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"],
@@ -522,7 +538,7 @@ footer p { margin: 0; max-width: 80ch; }
       tkDate: "data", tkTba: "da annunciare", tkDayNd: "giorno n.d.",
       nd: "n.d.", storeNd: "store n.d.", officialSite: "Sito ufficiale", search: "(cerca)",
       searchTitle: "Ricerca nello store: pagina del gioco non ancora collegata",
-      out: "Esce:", devBy: "Sviluppo", pubBy: "Publisher", cal: "Google Calendar", calNotFinal: "Data non definitiva",
+      out: "Esce:", devBy: "Sviluppo", pubBy: "Publisher", cal: "Calendario", calNotFinal: "Data non definitiva",
       calNotFinalTitle: "Disponibile quando sarà annunciato il giorno di uscita",
       favOn: "Nei preferiti", favOnShort: "Salvato", favOff: "Aggiungi ai preferiti", favOffShort: "Salva",
       cover: "Copertina di ", art: "Immagine di ",
@@ -585,10 +601,11 @@ footer p { margin: 0; max-width: 80ch; }
       fmtNote: "<b>Format.</b> “Physical and digital” marks games with a disc or cartridge edition that has been announced or is customary for that publisher; “Digital, physical TBA” marks games with no retail edition announced. Always check with retailers before buying.",
       srcLbl: "Sources.", srcTail: ". Dates may change: the database is updated every week, and discrepancies between sources are flagged in the notes.",
       credit: "Curated by <a href=\"https://gdigest.substack.com/\" target=\"_blank\" rel=\"noopener\">Gamer's Digest</a>, a monthly newsletter about the video game industry, written in Italian. <a href=\"https://gdigest.substack.com/subscribe\" target=\"_blank\" rel=\"noopener\">Subscribe for free</a>.",
-      mTitle: "Add to Google Calendar",
-      mText: "Google Calendar opens with the event already filled in. Nothing is saved until you press <b>Save</b> in your calendar.",
-      mGame: "Game", mDate: "Date", mEvent: "Event", mAllDay: "All day", mSkip: "Don't ask me again on this device",
-      mCancel: "Cancel", mGo: "Open Google Calendar",
+      mTitle: "Add to calendar",
+      mText: "Pick your calendar: the event comes already filled in, and nothing is saved until you confirm.",
+      mGoSub: "On any device, with a Google account", mApple: "Apple Calendar", mAppleSub: "iPhone, iPad and Mac",
+      mGame: "Game", mDate: "Date", mEvent: "Event", mAllDay: "All day",
+      mCancel: "Cancel",
       formats: { fd: "Physical and digital", dn: "Digital, physical TBA", d: "Digital only" },
       months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
       monthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -602,7 +619,7 @@ footer p { margin: 0; max-width: 80ch; }
       tkDate: "date", tkTba: "TBA", tkDayNd: "day TBA",
       nd: "TBA", storeNd: "store TBA", officialSite: "Official website", search: "(search)",
       searchTitle: "Store search: the game's page isn't linked yet",
-      out: "Out:", devBy: "Developer", pubBy: "Publisher", cal: "Google Calendar", calNotFinal: "Date not final",
+      out: "Out:", devBy: "Developer", pubBy: "Publisher", cal: "Calendar", calNotFinal: "Date not final",
       calNotFinalTitle: "Available once the release day is announced",
       favOn: "In favorites", favOnShort: "Saved", favOff: "Add to favorites", favOffShort: "Save",
       cover: "Cover of ", art: "Artwork from ",
@@ -1117,7 +1134,8 @@ footer p { margin: 0; max-width: 80ch; }
     });
     $("m-cancel").addEventListener("click", closeCal);
     $("modal").addEventListener("click", function (e) { if (e.target === $("modal")) closeCal(); });
-    $("m-go").addEventListener("click", function () { if ($("m-skip").checked) lsSet(SKIP_KEY, "1"); setTimeout(closeCal, 50); });
+    $("m-go").addEventListener("click", function () { setTimeout(closeCal, 50); });
+    $("m-apple").addEventListener("click", function () { setTimeout(closeCal, 300); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("modal").hidden) closeCal(); });
     $("ics-dl").addEventListener("click", downloadIcs);
     $("code-copy").addEventListener("click", copyCode);
@@ -1130,16 +1148,11 @@ footer p { margin: 0; max-width: 80ch; }
   var lastFocus = null;
   function openCal(g) {
     if (!g) return;
-    var url = gcalUrl(g);
-    if (lsGet(SKIP_KEY) === "1") {
-      var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener";
-      document.body.appendChild(a); a.click(); a.remove(); return;
-    }
     lastFocus = document.activeElement;
     $("m-game").textContent = g.title;
     $("m-date").textContent = dateLabel(g);
-    $("m-go").href = url;
-    $("m-skip").checked = false;
+    $("m-go").href = gcalUrl(g);
+    $("m-apple").href = "ics/" + lang + "/" + encodeURIComponent(g.id) + ".ics";
     $("modal").hidden = false;
     $("m-go").focus();
   }

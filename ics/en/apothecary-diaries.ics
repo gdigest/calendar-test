@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:apothecary-diaries-20270318@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Release: The Apothecary Diaries: The False Imperial Brother
+DESCRIPTION:Platforms: PC\, PS5\, Switch 2\, Switch\nDeveloper: Koei Tecmo\
+ nPublisher: Koei Tecmo\nGenre: Adventure\n\nFrom Gamer's Calendar by Gamer
+ 's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

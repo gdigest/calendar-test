@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:dqm-withered-world-20261203@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Release: Dragon Quest Monsters: The Withered World
+DESCRIPTION:Platforms: PC\, PS5\, Xbox Series X|S\, Switch 2\, Switch\nDeve
+ loper: Tose\nPublisher: Square Enix\nGenre: RPG\n\nFrom Gamer's Calendar b
+ y Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

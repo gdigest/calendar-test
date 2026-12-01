@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:riders-republic-ns2-20261209@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Uscita: Riders Republic – Nintendo Switch 2
+DESCRIPTION:Piattaforme: Switch 2\nSviluppatore: Ubisoft Annecy\nPublisher:
+  Ubisoft\nGenere: Sport\, Mondo aperto\n\nDa Gamer's Calendar di Gamer's D
+ igest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

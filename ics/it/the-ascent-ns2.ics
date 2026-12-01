@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:the-ascent-ns2-20261203@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Uscita: The Ascent: Ultimate Edition
+DESCRIPTION:Piattaforme: Switch 2\nSviluppatore: Neon Giant\nPublisher: Kra
+ fton\nGenere: Action RPG\, Sparatutto\n\nDa Gamer's Calendar di Gamer's Di
+ gest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

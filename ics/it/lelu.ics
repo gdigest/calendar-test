@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:lelu-20270121@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Uscita: Lelu
+DESCRIPTION:Piattaforme: PC\, Xbox Series X|S\, Switch 2\nSviluppatore: jam
+ ierowan\nPublisher: Super Rare Originals\, Electronic Sheep Games\nGenere:
+  Metroidvania\n\nDa Gamer's Calendar di Gamer's Digest: https://gdigest.gi
+ thub.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

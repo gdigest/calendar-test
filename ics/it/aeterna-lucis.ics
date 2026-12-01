@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:aeterna-lucis-20261203@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Uscita: Aeterna Lucis
+DESCRIPTION:Piattaforme: PC\, PS5\, PS4\, Xbox Series X|S\, Xbox One\, Swit
+ ch 2\nSviluppatore: Aeternum Game Studios\nPublisher: Aeternum Game Studio
+ s\nGenere: Metroidvania\n\nDa Gamer's Calendar di Gamer's Digest: https://
+ gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

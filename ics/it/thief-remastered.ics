@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:thief-remastered-20261203@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Uscita: Thief: The Dark Project Remastered
+DESCRIPTION:Piattaforme: PC\, PS5\, PS4\, Xbox Series X|S\, Switch 2\, Swit
+ ch\nSviluppatore: Nightdive Studios\, Eidos-Montréal\nPublisher: Atari\nG
+ enere: Stealth\n\nDa Gamer's Calendar di Gamer's Digest: https://gdigest.g
+ ithub.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

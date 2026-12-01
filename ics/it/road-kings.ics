@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:road-kings-20270311@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:Uscita: Road Kings
+DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\nSviluppatore: Saber In
+ teractive\nPublisher: Focus Entertainment\nGenere: Simulazione di guida\n\
+ nDa Gamer's Calendar di Gamer's Digest: https://gdigest.github.io/calendar
+ /
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:xenoblade-3-ns2-20261203@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Uscita: Xenoblade Chronicles 3 – Nintendo Switch 2 Edition
+DESCRIPTION:Piattaforme: Switch 2\nSviluppatore: Monolith Soft\nPublisher: 
+ Nintendo\nGenere: Action RPG\n\nDa Gamer's Calendar di Gamer's Digest: htt
+ ps://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

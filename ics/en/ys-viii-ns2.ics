@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:ys-viii-ns2-20270225@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:Release: Ys VIII: Lacrimosa of DANA
+DESCRIPTION:Platforms: Switch 2\nDeveloper: Nihon Falcom\nPublisher: NIS Am
+ erica\nGenre: Action RPG\n\nFrom Gamer's Calendar by Gamer's Digest: https
+ ://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

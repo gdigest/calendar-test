@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:road-of-dust-and-sorrow-20261203@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Uscita: The Road of Dust and Sorrow
+DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\, Switch 2\, Switch\nSv
+ iluppatore: Painted Black Games\nPublisher: Silver Lining Interactive\nGen
+ ere: Avventura\, Survival horror\n\nDa Gamer's Calendar di Gamer's Digest:
+  https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:sunsoft-is-back-2-20261217@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Release: SUNSOFT is Back! Retro Game Selection 2
+DESCRIPTION:Platforms: PC\, PS5\, Switch\nDeveloper: Sunsoft\nPublisher: Su
+ nsoft\nGenre: Compilation\n\nFrom Gamer's Calendar by Gamer's Digest: http
+ s://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

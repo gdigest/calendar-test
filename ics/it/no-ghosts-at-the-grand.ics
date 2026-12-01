@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:no-ghosts-at-the-grand-20261216@gdigest.github.io
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Uscita: There Are No Ghosts at the Grand
+DESCRIPTION:Piattaforme: PC\, Xbox Series X|S\nSviluppatore: Friday Sundae\
+ nPublisher: Friday Sundae\nGenere: Simulazione\, Avventura\n\nDa Gamer's C
+ alendar di Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
