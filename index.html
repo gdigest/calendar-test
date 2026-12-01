@@ -277,6 +277,8 @@ footer p { margin: 0; max-width: 80ch; }
 .cal-choice svg { width: 28px; height: 28px; flex: none; color: var(--accent); }
 .cal-choice b { display: block; font-size: 16px; }
 .cal-choice small { display: block; color: var(--muted); font-size: 13px; }
+.m-note { margin: 12px 0 0 !important; font-size: 13px !important; color: var(--muted); }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .cal-choice .arr { margin-left: auto; color: var(--muted); font-size: 18px; }
 
 @media (max-width: 760px) {
@@ -424,15 +426,16 @@ footer p { margin: 0; max-width: 80ch; }
     </div>
     <p data-i18n-html="fmtNote"><b>Formato.</b> «Fisico e digitale» indica i giochi con un'edizione su disco o cartuccia annunciata o abituale per quel publisher; «Digitale, fisico n.d.» i giochi senza un'edizione retail annunciata. Controlla sempre nei negozi prima di comprare.</p>
     <p><b data-i18n="srcLbl">Fonti.</b> <span id="sources"></span><span data-i18n="srcTail">. Le date possono cambiare: il database viene aggiornato ogni settimana e le discrepanze tra le fonti sono segnalate nelle note.</span></p>
+    <p id="calpref-row" hidden><b data-i18n="calPrefLbl">Calendario.</b> <span id="calpref-name"></span> · <button class="linkbtn" type="button" id="calpref-change" data-i18n="calPrefChange">Cambia calendario</button></p>
     <p data-i18n-html="credit">A cura di <a href="https://gdigest.substack.com/" target="_blank" rel="noopener">Gamer's Digest</a>, la newsletter mensile sull'industria dei videogiochi. <a href="https://gdigest.substack.com/subscribe" target="_blank" rel="noopener">Iscriviti gratis</a>.</p>
   </footer>
 </div>
 
 <div class="modal-bg" id="modal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
-    <h3 id="m-title" data-i18n="mTitle">Aggiungi al calendario</h3>
-    <p data-i18n-html="mText">Scegli il tuo calendario: l'evento arriva già compilato e niente viene salvato finché non confermi.</p>
-    <dl>
+    <h3 id="m-title">Aggiungi al calendario</h3>
+    <p id="m-text">Scegli il tuo calendario.</p>
+    <dl id="m-dl">
       <dt data-i18n="mGame">Gioco</dt><dd id="m-game"></dd>
       <dt data-i18n="mDate">Data</dt><dd id="m-date"></dd>
       <dt data-i18n="mEvent">Evento</dt><dd data-i18n="mAllDay">Tutto il giorno</dd>
@@ -447,6 +450,7 @@ footer p { margin: 0; max-width: 80ch; }
         <span><b data-i18n="mApple">Calendario Apple</b><small data-i18n="mAppleSub">iPhone, iPad e Mac</small></span><span class="arr" aria-hidden="true">→</span>
       </a>
     </div>
+    <p class="m-note" id="m-note"></p>
     <div class="row">
       <button class="btn" type="button" id="m-cancel" data-i18n="mCancel">Annulla</button>
     </div>
@@ -523,6 +527,9 @@ footer p { margin: 0; max-width: 80ch; }
       mTitle: "Aggiungi al calendario",
       mText: "Scegli il tuo calendario: l'evento arriva già compilato e niente viene salvato finché non confermi.",
       mGoSub: "Su qualsiasi dispositivo, con un account Google", mApple: "Calendario Apple", mAppleSub: "iPhone, iPad e Mac",
+      mNote: "La scelta resta salvata su questo dispositivo: dalla prossima volta il tasto Calendario apre subito quello scelto. Puoi cambiarlo in fondo alla pagina.",
+      mTitlePref: "Scegli il calendario", mTextPref: "Il tasto Calendario di ogni gioco aprirà direttamente quello che scegli qui.",
+      calPrefLbl: "Calendario.", calPrefChange: "Cambia calendario", calPrefGoogle: "Le uscite vengono aggiunte a Google Calendar", calPrefApple: "Le uscite vengono aggiunte al Calendario Apple",
       mGame: "Gioco", mDate: "Data", mEvent: "Evento", mAllDay: "Tutto il giorno",
       mCancel: "Annulla",
       formats: { fd: "Fisico e digitale", dn: "Digitale, fisico n.d.", d: "Solo digitale" },
@@ -604,6 +611,9 @@ footer p { margin: 0; max-width: 80ch; }
       mTitle: "Add to calendar",
       mText: "Pick your calendar: the event comes already filled in, and nothing is saved until you confirm.",
       mGoSub: "On any device, with a Google account", mApple: "Apple Calendar", mAppleSub: "iPhone, iPad and Mac",
+      mNote: "Your choice is saved on this device: from next time, the Calendar button opens it straight away. You can change it at the bottom of the page.",
+      mTitlePref: "Choose your calendar", mTextPref: "The Calendar button on every game will open the one you pick here.",
+      calPrefLbl: "Calendar.", calPrefChange: "Change calendar", calPrefGoogle: "Releases are added to Google Calendar", calPrefApple: "Releases are added to Apple Calendar",
       mGame: "Game", mDate: "Date", mEvent: "Event", mAllDay: "All day",
       mCancel: "Cancel",
       formats: { fd: "Physical and digital", dn: "Digital, physical TBA", d: "Digital only" },
@@ -706,6 +716,7 @@ footer p { margin: 0; max-width: 80ch; }
     lang = l === "en" ? "en" : "it"; T = TXT[lang];
     if (remember) lsSet(LANG_KEY, lang);
     applyStatic();
+    updateCalPref();
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
@@ -1134,8 +1145,9 @@ footer p { margin: 0; max-width: 80ch; }
     });
     $("m-cancel").addEventListener("click", closeCal);
     $("modal").addEventListener("click", function (e) { if (e.target === $("modal")) closeCal(); });
-    $("m-go").addEventListener("click", function () { setTimeout(closeCal, 50); });
-    $("m-apple").addEventListener("click", function () { setTimeout(closeCal, 300); });
+    $("m-go").addEventListener("click", function (e) { pickCal("google", e); });
+    $("m-apple").addEventListener("click", function (e) { pickCal("apple", e); });
+    $("calpref-change").addEventListener("click", openCalPrefs);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("modal").hidden) closeCal(); });
     $("ics-dl").addEventListener("click", downloadIcs);
     $("code-copy").addEventListener("click", copyCode);
@@ -1144,17 +1156,62 @@ footer p { margin: 0; max-width: 80ch; }
     $("ics-copy").addEventListener("click", copyIcs);
   }
 
-  /* ---------- Google Calendar: conferma prima di aprire ---------- */
-  var lastFocus = null;
+  /* ---------- Calendario: Google o Apple, scelta ricordata ---------- */
+  var CAL_PREF_KEY = "gd-calendar-pref";
+  var IS_APPLE = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent || "");
+  var lastFocus = null, calMode = "event";
+  function calPref() { var v = lsGet(CAL_PREF_KEY); return v === "google" || v === "apple" ? v : null; }
+  function icsUrl(g) { return "ics/" + lang + "/" + encodeURIComponent(g.id) + ".ics"; }
+  function launch(href, newTab) {
+    var a = document.createElement("a"); a.href = href;
+    if (newTab) { a.target = "_blank"; a.rel = "noopener"; }
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function firstChoice() { return IS_APPLE ? $("m-apple") : $("m-go"); }
+  function showCalModal(mode) {
+    calMode = mode;
+    var ev = mode === "event";
+    $("m-title").textContent = ev ? T.mTitle : T.mTitlePref;
+    $("m-text").textContent = ev ? T.mText : T.mTextPref;
+    $("m-dl").hidden = !ev;
+    $("m-note").textContent = T.mNote;
+    $("m-note").hidden = !ev;
+    $("modal").hidden = false;
+    firstChoice().focus();
+  }
   function openCal(g) {
     if (!g) return;
+    var pref = calPref();
+    if (pref === "google") { launch(gcalUrl(g), true); return; }
+    if (pref === "apple") { launch(icsUrl(g), false); return; }
     lastFocus = document.activeElement;
     $("m-game").textContent = g.title;
     $("m-date").textContent = dateLabel(g);
     $("m-go").href = gcalUrl(g);
-    $("m-apple").href = "ics/" + lang + "/" + encodeURIComponent(g.id) + ".ics";
-    $("modal").hidden = false;
-    $("m-go").focus();
+    $("m-apple").href = icsUrl(g);
+    showCalModal("event");
+  }
+  function openCalPrefs() {
+    lastFocus = document.activeElement;
+    $("m-go").href = "#"; $("m-apple").href = "#";
+    showCalModal("pref");
+  }
+  function pickCal(which, e) {
+    lsSet(CAL_PREF_KEY, which);
+    updateCalPref();
+    if (calMode === "pref") { e.preventDefault(); closeCal(); return; }
+    setTimeout(closeCal, which === "apple" ? 300 : 50);
+  }
+  function updateCalPref() {
+    var pref = calPref();
+    $("calpref-row").hidden = !pref;
+    if (pref) $("calpref-name").textContent = pref === "apple" ? T.calPrefApple : T.calPrefGoogle;
+  }
+  function initCalPref() {
+    // chi aveva scelto "Non chiedermelo più" con la vecchia finestra usava già Google Calendar
+    if (!calPref() && lsGet("gd-uscite-cal-noconfirm") === "1") lsSet(CAL_PREF_KEY, "google");
+    if (IS_APPLE) $("m-apple").parentNode.insertBefore($("m-apple"), $("m-go"));
+    updateCalPref();
   }
   function closeCal() { $("modal").hidden = true; if (lastFocus) lastFocus.focus(); }
 
@@ -1261,6 +1318,7 @@ footer p { margin: 0; max-width: 80ch; }
     if (h === "preferiti" || h === "changelog") state.tab = h;
     try { if (window.matchMedia("(max-width: 760px)").matches) $("more").open = false; } catch (e) { }
     importFromUrl();
+    initCalPref();
     buildControls(); bind(); initSticky(); setView(isPhone() ? "compact" : "expanded"); render();
   }
   /* Preferiti portati dalla vecchia pagina su claude.ai: ?preferiti=id1,id2,… */
