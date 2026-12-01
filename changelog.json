@@ -4,16 +4,18 @@
     "it": {
       "items": [
         "Calendario Apple per iPhone, iPad e Mac",
-        "Il calendario scelto viene ricordato"
+        "Il calendario scelto viene ricordato",
+        "App installabile con l'icona del calendario"
       ],
-      "text": "Il tasto Calendario ora permette di scegliere tra Google Calendar e il Calendario Apple di iPhone, iPad e Mac, che riceve l'evento già compilato. Sui dispositivi Apple il Calendario Apple è proposto per primo. La scelta viene ricordata: dalla volta successiva il tasto apre subito il calendario scelto, e si può cambiare con «Cambia calendario», sopra l'elenco delle uscite."
+      "text": "Il tasto Calendario ora permette di scegliere tra Google Calendar e il Calendario Apple di iPhone, iPad e Mac, che riceve l'evento già compilato. Sui dispositivi Apple il Calendario Apple è proposto per primo. La scelta viene ricordata: dalla volta successiva il tasto apre subito il calendario scelto, e si può cambiare con «Cambia calendario», sopra l'elenco delle uscite. Il Calendario si può installare come app su telefono, tablet e computer (Android, Windows, iPhone, iPad e Mac), con la sua icona: un calendario con dentro un gamepad. L'app si apre in una finestra sua e mostra gli ultimi dati visti anche senza connessione."
     },
     "en": {
       "items": [
         "Apple Calendar for iPhone, iPad and Mac",
-        "Your calendar choice is remembered"
+        "Your calendar choice is remembered",
+        "Installable app with the calendar icon"
       ],
-      "text": "The Calendar button now lets you choose between Google Calendar and Apple Calendar on iPhone, iPad and Mac, which gets the event already filled in. On Apple devices, Apple Calendar is offered first. Your choice is remembered: from then on the button opens your calendar straight away, and you can switch with “Change calendar”, just above the list of releases."
+      "text": "The Calendar button now lets you choose between Google Calendar and Apple Calendar on iPhone, iPad and Mac, which gets the event already filled in. On Apple devices, Apple Calendar is offered first. Your choice is remembered: from then on the button opens your calendar straight away, and you can switch with “Change calendar”, just above the list of releases. The Calendar can be installed as an app on phones, tablets and computers (Android, Windows, iPhone, iPad and Mac), with its own icon: a calendar with a gamepad inside. The app opens in its own window and shows the latest data it saw even when offline."
     }
   },
   {
