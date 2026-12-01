@@ -278,6 +278,7 @@ footer p { margin: 0; max-width: 80ch; }
 .cal-choice b { display: block; font-size: 16px; }
 .cal-choice small { display: block; color: var(--muted); font-size: 13px; }
 .m-note { margin: 12px 0 0 !important; font-size: 13px !important; color: var(--muted); }
+.calpref { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .cal-choice .arr { margin-left: auto; color: var(--muted); font-size: 18px; }
 
@@ -305,7 +306,7 @@ footer p { margin: 0; max-width: 80ch; }
         <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
       </div>
     </div>
-    <p class="sub" data-i18n="sub">Le date di uscita di PC e console da dicembre 2026 in poi, con piattaforme, store e formato. Cerca un titolo, filtra, salva i tuoi preferiti e aggiungi le date al tuo Google Calendar.</p>
+    <p class="sub" data-i18n="sub">Le date di uscita di PC e console da dicembre 2026 in poi, con piattaforme, store e formato. Cerca un titolo, filtra, salva i tuoi preferiti e aggiungi le date al tuo calendario, Google o Apple.</p>
     <div class="stats" id="stats" aria-live="polite"></div>
     <div class="moved" id="moved" hidden role="status"><span id="moved-text"></span><button type="button" id="moved-x" aria-label="Chiudi" data-i18n-attr="aria-label:close">×</button></div>
     <a class="promo" href="https://gdigest.substack.com/" target="_blank" rel="noopener">
@@ -412,6 +413,7 @@ footer p { margin: 0; max-width: 80ch; }
 
   <main id="panel" role="tabpanel" aria-labelledby="tab-uscite">
     <div class="loading" id="loading" data-i18n="loading">Carico le uscite…</div>
+    <p class="calpref" id="calpref-row" hidden><span id="calpref-name"></span> · <button class="linkbtn" type="button" id="calpref-change" data-i18n="calPrefChange">Cambia calendario</button></p>
     <div id="list"></div>
     <div id="log" hidden></div>
   </main>
@@ -426,7 +428,6 @@ footer p { margin: 0; max-width: 80ch; }
     </div>
     <p data-i18n-html="fmtNote"><b>Formato.</b> «Fisico e digitale» indica i giochi con un'edizione su disco o cartuccia annunciata o abituale per quel publisher; «Digitale, fisico n.d.» i giochi senza un'edizione retail annunciata. Controlla sempre nei negozi prima di comprare.</p>
     <p><b data-i18n="srcLbl">Fonti.</b> <span id="sources"></span><span data-i18n="srcTail">. Le date possono cambiare: il database viene aggiornato ogni settimana e le discrepanze tra le fonti sono segnalate nelle note.</span></p>
-    <p id="calpref-row" hidden><b data-i18n="calPrefLbl">Calendario.</b> <span id="calpref-name"></span> · <button class="linkbtn" type="button" id="calpref-change" data-i18n="calPrefChange">Cambia calendario</button></p>
     <p data-i18n-html="credit">A cura di <a href="https://gdigest.substack.com/" target="_blank" rel="noopener">Gamer's Digest</a>, la newsletter mensile sull'industria dei videogiochi. <a href="https://gdigest.substack.com/subscribe" target="_blank" rel="noopener">Iscriviti gratis</a>.</p>
   </footer>
 </div>
@@ -500,7 +501,7 @@ footer p { margin: 0; max-width: 80ch; }
       metaDesc: "Le date di uscita dei videogiochi PC e console da dicembre 2026 in poi, a cura di Gamer's Digest.",
       langAria: "Lingua",
       brand: "Gamer's Digest presenta",
-      sub: "Le date di uscita di PC e console da dicembre 2026 in poi, con piattaforme, store e formato. Cerca un titolo, filtra, salva i tuoi preferiti e aggiungi le date al tuo Google Calendar.",
+      sub: "Le date di uscita di PC e console da dicembre 2026 in poi, con piattaforme, store e formato. Cerca un titolo, filtra, salva i tuoi preferiti e aggiungi le date al tuo calendario, Google o Apple.",
       promo: "<b>Gamer's Digest</b> è la newsletter di informazione e divulgazione sui videogiochi scritta da Alessandro Giovannini. <b class=\"promo-cta\">Iscriviti gratis!</b>",
       tabsAria: "Sezioni", tabAll: "Tutte le uscite", tabAllShort: "Uscite", tabFav: "Preferiti", close: "Chiudi", movedFavs: function (n) { return (n === 1 ? "1 gioco trasferito" : n + " giochi trasferiti") + " dai preferiti della vecchia pagina: li trovi nella scheda Preferiti."; }, tabLog: "Changelog", logLead: "Le novità della pagina dalla pubblicazione, dalla più recente.", logDate: "Data", logNews: "Novità", logWhat: "Cosa cambia", logEmpty: "Il changelog non è disponibile in questo momento.",
       controlsAria: "Ricerca e filtri", searchLabel: "Cerca un titolo", searchPh: "Cerca un titolo (es. Fable, Persona, Metroid…)", searchPhShort: "Cerca un titolo", searchPhMid: "Cerca un titolo (es. Fable)", searchPhTiny: "Cerca…",
@@ -584,7 +585,7 @@ footer p { margin: 0; max-width: 80ch; }
       metaDesc: "Release dates for PC and console video games from December 2026 onwards, curated by Gamer's Digest.",
       langAria: "Language",
       brand: "Gamer's Digest presents",
-      sub: "Release dates for PC and console games from December 2026 onwards, with platforms, stores and format. Search for a title, filter, save your favorites and add the dates to your Google Calendar.",
+      sub: "Release dates for PC and console games from December 2026 onwards, with platforms, stores and format. Search for a title, filter, save your favorites and add the dates to your Google or Apple calendar.",
       promo: "<b>Gamer's Digest</b> is a newsletter about video game news and culture, written in Italian by Alessandro Giovannini. <b class=\"promo-cta\">Subscribe for free!</b>",
       tabsAria: "Sections", tabAll: "All releases", tabAllShort: "Releases", tabFav: "Favorites", close: "Close", movedFavs: function (n) { return "Moved " + (n === 1 ? "1 game" : n + " games") + " from your favorites on the old page: you'll find them in the Favorites tab."; }, tabLog: "Changelog", logLead: "What's new on this page since launch, most recent first.", logDate: "Date", logNews: "What's new", logWhat: "What changes", logEmpty: "The changelog isn't available right now.",
       controlsAria: "Search and filters", searchLabel: "Search for a title", searchPh: "Search for a title (e.g. Fable, Persona, Metroid…)", searchPhShort: "Search for a title", searchPhMid: "Search for a title (e.g. Fable)", searchPhTiny: "Search…",
@@ -914,6 +915,7 @@ footer p { margin: 0; max-width: 80ch; }
   function render() {
     var isLog = state.tab === "changelog";
     $("stickybar").hidden = isLog; $("controls").hidden = isLog; $("list").hidden = isLog; $("log").hidden = !isLog;
+    updateCalPref();
     if (isLog) {
       renderLog();
       $("fav-count").textContent = favs.length;
@@ -1204,7 +1206,7 @@ footer p { margin: 0; max-width: 80ch; }
   }
   function updateCalPref() {
     var pref = calPref();
-    $("calpref-row").hidden = !pref;
+    $("calpref-row").hidden = !pref || state.tab === "changelog";
     if (pref) $("calpref-name").textContent = pref === "apple" ? T.calPrefApple : T.calPrefGoogle;
   }
   function initCalPref() {
