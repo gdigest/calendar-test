@@ -1,9 +1,156 @@
 [
-{"date": "2026-12-01", "it": {"items": ["Nuovo indirizzo: gdigest.github.io/calendar", "Download diretto dei preferiti", "Preferiti trasferiti dalla vecchia pagina"], "text": "Gamer's Calendar si sposta su GitHub Pages, all'indirizzo gdigest.github.io/calendar, e la vecchia pagina su claude.ai rimanda qui. Il file dei preferiti per il calendario ora si scarica con un tocco, senza copia e incolla. Chi apre il nuovo indirizzo dal pulsante della vecchia pagina ritrova i suoi preferiti già salvati."}, "en": {"items": ["New address: gdigest.github.io/calendar", "Direct download of favorites", "Favorites moved from the old page"], "text": "Gamer's Calendar moves to GitHub Pages at gdigest.github.io/calendar, and the old page on claude.ai now points here. The favorites file for your calendar now downloads with one tap, no copy and paste. Opening the new address from the button on the old page brings your favorites along."}},
-{"date": "2026-11-28", "it": {"items": ["Schede apribili nella vista Compatta", "Scheda aperta sempre visibile", "Scheda Changelog", "Schede più grandi sul telefono", "Testi completi sul telefono"], "text": "Un clic o tocco in qualunque punto di una scheda compatta la apre con tutti i dettagli; un altro clic la ricompatta, e ne resta aperta una sola alla volta. Aprendo una scheda in Griglia o in Compatta, la pagina scorre quanto basta a mostrarla intera, senza nasconderla sotto la barra fissa. Accanto a Preferiti c'è la scheda Changelog, con le novità della pagina giorno per giorno. Sul telefono le schede in alto hanno la stessa dimensione del computer, con «Uscite» al posto di «Tutte le uscite», e si rimpiccioliscono solo sugli schermi più stretti. Le righe dei Preferiti mostrano le etichette lunghe dove ci stanno, il testo d'esempio della ricerca si adatta allo spazio e la stellina di «Salva» torna nella griglia."}, "en": {"items": ["Expandable cards in Compact view", "Opened card always in view", "Changelog tab", "Bigger tabs on phones", "Full labels on phones"], "text": "A click or tap anywhere on a compact card opens it with all the details; another click collapses it again, and only one stays open at a time. When a card opens in Grid or Compact view, the page scrolls just enough to show it whole, without hiding it under the fixed bar. Next to Favorites there is a Changelog tab, with what's new on the page day by day. On phones the tabs at the top are as big as on a computer, with “Releases” instead of “All releases”, and shrink only on the narrowest screens. The Favorites rows show their full labels where they fit, the search hint adapts to the space available and the star on “Save” is back in the grid."}},
-{"date": "2026-11-27", "it": {"items": ["Schede apribili nella vista Griglia"], "text": "Un clic o tocco sulla locandina apre la scheda a tutta riga con tutti i dettagli; un altro clic la richiude. Funziona anche da tastiera."}, "en": {"items": ["Expandable cards in Grid view"], "text": "A click or tap on the cover opens the card across the whole row with all the details; another click closes it. Works with the keyboard too."}},
-{"date": "2026-11-26", "it": {"items": ["Vista Griglia", "Correzione della larghezza della pagina"], "text": "Terzo pulsante del selettore: solo locandina, data e pulsanti, con un numero di colonne adattato allo schermo (da 5 su computer a 2 sul telefono). La linea sotto la barra fissa non rende più la pagina più larga dello schermo: sul telefono non si può più trascinarla di lato."}, "en": {"items": ["Grid view", "Page width fix"], "text": "A third button in the view switch: just cover, date and buttons, with the number of columns fitted to the screen (from 5 on a computer to 2 on a phone). The line under the fixed bar no longer makes the page wider than the screen: on phones it can no longer be dragged sideways."}},
-{"date": "2026-11-25", "it": {"items": ["Righe richiudibili nei Preferiti", "Barra fissa", "Icona dell'app"], "text": "Le funzioni per importare la lista in un altro browser e in Google Calendar diventano due righe richiudibili, con etichette corte sul telefono e una nota sui giochi senza giorno di uscita fissato. Ricerca per titolo e selettore della vista restano in cima allo schermo durante lo scorrimento. Installata come app dall'app desktop di Claude, la pagina mostra la sua icona: un calendario con dentro un gamepad."}, "en": {"items": ["Collapsible rows in Favorites", "Fixed bar", "App icon"], "text": "The tools to import your list into another browser and into Google Calendar become two collapsible rows, with short labels on phones and a note on games without a confirmed release day. Title search and the view switch stay at the top of the screen while scrolling. When installed as an app from the Claude desktop app, the page shows its own icon: a calendar with a gamepad inside."}},
-{"date": "2026-11-24", "it": {"items": ["Nuovo nome", "Vista compatta", "Copertine", "Italiano e inglese"], "text": "La pagina si chiama Gamer's Calendar e la scritta in alto «Gamer's Digest presenta» porta al post di presentazione. Selettore Espansa | Compatta, con la compatta di partenza sul telefono. Una locandina per ognuno dei 116 giochi. Selettore IT | EN accanto al titolo: italiano con il fuso orario italiano, inglese negli altri casi, con note e generi tradotti."}, "en": {"items": ["New name", "Compact view", "Covers", "Italian and English"], "text": "The page is now called Gamer's Calendar, and the “Gamer's Digest presents” line at the top links to the launch post. Expanded | Compact switch, with Compact as the starting view on phones. A cover for each of the 116 games. IT | EN switch next to the title: Italian with an Italian time zone, English otherwise, with notes and genres translated."}},
-{"date": "2026-11-23", "it": {"items": ["Pubblicazione", "Epic Games Store e GOG", "Istruzioni per Google Calendar", "Preferiti su altri browser", "Box newsletter"], "text": "Database delle uscite PC e console da dicembre 2026 con ricerca per titolo, filtri combinabili, ordinamento a due livelli, preferiti, aggiunta a Google Calendar e aggiornamento automatico ogni lunedì. Link diretti anche a Epic Games Store e GOG. Istruzioni passo passo per importare i preferiti in Google Calendar, senza il pulsante di download dove non funziona. Codice della lista per ritrovare i preferiti in un altro browser o sul telefono. Box sotto l'intestazione con il link alla newsletter, scritta da Alessandro Giovannini, e l'invito a iscriversi gratis."}, "en": {"items": ["Launch", "Epic Games Store and GOG", "Google Calendar instructions", "Favorites on other browsers", "Newsletter box"], "text": "A database of PC and console releases from December 2026, with title search, combinable filters, two-level sorting, favorites, adding to Google Calendar and automatic updates every Monday. Direct links to Epic Games Store and GOG too. Step-by-step instructions to import favorites into Google Calendar, without the download button where it can't work. A list code to get your favorites back on another browser or on your phone. A box under the header linking to the newsletter, written by Alessandro Giovannini, with an invitation to subscribe for free."}}
+  {
+    "date": "2026-12-02",
+    "it": {
+      "items": [
+        "Calendario Apple per iPhone, iPad e Mac",
+        "Il calendario scelto viene ricordato"
+      ],
+      "text": "Il tasto Calendario ora permette di scegliere tra Google Calendar e il Calendario Apple di iPhone, iPad e Mac, che riceve l'evento già compilato. Sui dispositivi Apple il Calendario Apple è proposto per primo. La scelta viene ricordata: dalla volta successiva il tasto apre subito il calendario scelto, e si può cambiare con «Cambia calendario», sopra l'elenco delle uscite."
+    },
+    "en": {
+      "items": [
+        "Apple Calendar for iPhone, iPad and Mac",
+        "Your calendar choice is remembered"
+      ],
+      "text": "The Calendar button now lets you choose between Google Calendar and Apple Calendar on iPhone, iPad and Mac, which gets the event already filled in. On Apple devices, Apple Calendar is offered first. Your choice is remembered: from then on the button opens your calendar straight away, and you can switch with “Change calendar”, just above the list of releases."
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "it": {
+      "items": [
+        "Nuovo indirizzo: gdigest.github.io/calendar",
+        "Download diretto dei preferiti",
+        "Preferiti trasferiti dalla vecchia pagina"
+      ],
+      "text": "Gamer's Calendar si sposta su GitHub Pages, all'indirizzo gdigest.github.io/calendar, e la vecchia pagina su claude.ai rimanda qui. Il file dei preferiti per il calendario ora si scarica con un tocco, senza copia e incolla. Chi apre il nuovo indirizzo dal pulsante della vecchia pagina ritrova i suoi preferiti già salvati."
+    },
+    "en": {
+      "items": [
+        "New address: gdigest.github.io/calendar",
+        "Direct download of favorites",
+        "Favorites moved from the old page"
+      ],
+      "text": "Gamer's Calendar moves to GitHub Pages at gdigest.github.io/calendar, and the old page on claude.ai now points here. The favorites file for your calendar now downloads with one tap, no copy and paste. Opening the new address from the button on the old page brings your favorites along."
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "it": {
+      "items": [
+        "Schede apribili nella vista Compatta",
+        "Scheda aperta sempre visibile",
+        "Scheda Changelog",
+        "Schede più grandi sul telefono",
+        "Testi completi sul telefono"
+      ],
+      "text": "Un clic o tocco in qualunque punto di una scheda compatta la apre con tutti i dettagli; un altro clic la ricompatta, e ne resta aperta una sola alla volta. Aprendo una scheda in Griglia o in Compatta, la pagina scorre quanto basta a mostrarla intera, senza nasconderla sotto la barra fissa. Accanto a Preferiti c'è la scheda Changelog, con le novità della pagina giorno per giorno. Sul telefono le schede in alto hanno la stessa dimensione del computer, con «Uscite» al posto di «Tutte le uscite», e si rimpiccioliscono solo sugli schermi più stretti. Le righe dei Preferiti mostrano le etichette lunghe dove ci stanno, il testo d'esempio della ricerca si adatta allo spazio e la stellina di «Salva» torna nella griglia."
+    },
+    "en": {
+      "items": [
+        "Expandable cards in Compact view",
+        "Opened card always in view",
+        "Changelog tab",
+        "Bigger tabs on phones",
+        "Full labels on phones"
+      ],
+      "text": "A click or tap anywhere on a compact card opens it with all the details; another click collapses it again, and only one stays open at a time. When a card opens in Grid or Compact view, the page scrolls just enough to show it whole, without hiding it under the fixed bar. Next to Favorites there is a Changelog tab, with what's new on the page day by day. On phones the tabs at the top are as big as on a computer, with “Releases” instead of “All releases”, and shrink only on the narrowest screens. The Favorites rows show their full labels where they fit, the search hint adapts to the space available and the star on “Save” is back in the grid."
+    }
+  },
+  {
+    "date": "2026-11-27",
+    "it": {
+      "items": [
+        "Schede apribili nella vista Griglia"
+      ],
+      "text": "Un clic o tocco sulla locandina apre la scheda a tutta riga con tutti i dettagli; un altro clic la richiude. Funziona anche da tastiera."
+    },
+    "en": {
+      "items": [
+        "Expandable cards in Grid view"
+      ],
+      "text": "A click or tap on the cover opens the card across the whole row with all the details; another click closes it. Works with the keyboard too."
+    }
+  },
+  {
+    "date": "2026-11-26",
+    "it": {
+      "items": [
+        "Vista Griglia",
+        "Correzione della larghezza della pagina"
+      ],
+      "text": "Terzo pulsante del selettore: solo locandina, data e pulsanti, con un numero di colonne adattato allo schermo (da 5 su computer a 2 sul telefono). La linea sotto la barra fissa non rende più la pagina più larga dello schermo: sul telefono non si può più trascinarla di lato."
+    },
+    "en": {
+      "items": [
+        "Grid view",
+        "Page width fix"
+      ],
+      "text": "A third button in the view switch: just cover, date and buttons, with the number of columns fitted to the screen (from 5 on a computer to 2 on a phone). The line under the fixed bar no longer makes the page wider than the screen: on phones it can no longer be dragged sideways."
+    }
+  },
+  {
+    "date": "2026-11-25",
+    "it": {
+      "items": [
+        "Righe richiudibili nei Preferiti",
+        "Barra fissa",
+        "Icona dell'app"
+      ],
+      "text": "Le funzioni per importare la lista in un altro browser e in Google Calendar diventano due righe richiudibili, con etichette corte sul telefono e una nota sui giochi senza giorno di uscita fissato. Ricerca per titolo e selettore della vista restano in cima allo schermo durante lo scorrimento. Installata come app dall'app desktop di Claude, la pagina mostra la sua icona: un calendario con dentro un gamepad."
+    },
+    "en": {
+      "items": [
+        "Collapsible rows in Favorites",
+        "Fixed bar",
+        "App icon"
+      ],
+      "text": "The tools to import your list into another browser and into Google Calendar become two collapsible rows, with short labels on phones and a note on games without a confirmed release day. Title search and the view switch stay at the top of the screen while scrolling. When installed as an app from the Claude desktop app, the page shows its own icon: a calendar with a gamepad inside."
+    }
+  },
+  {
+    "date": "2026-11-24",
+    "it": {
+      "items": [
+        "Nuovo nome",
+        "Vista compatta",
+        "Copertine",
+        "Italiano e inglese"
+      ],
+      "text": "La pagina si chiama Gamer's Calendar e la scritta in alto «Gamer's Digest presenta» porta al post di presentazione. Selettore Espansa | Compatta, con la compatta di partenza sul telefono. Una locandina per ognuno dei 116 giochi. Selettore IT | EN accanto al titolo: italiano con il fuso orario italiano, inglese negli altri casi, con note e generi tradotti."
+    },
+    "en": {
+      "items": [
+        "New name",
+        "Compact view",
+        "Covers",
+        "Italian and English"
+      ],
+      "text": "The page is now called Gamer's Calendar, and the “Gamer's Digest presents” line at the top links to the launch post. Expanded | Compact switch, with Compact as the starting view on phones. A cover for each of the 116 games. IT | EN switch next to the title: Italian with an Italian time zone, English otherwise, with notes and genres translated."
+    }
+  },
+  {
+    "date": "2026-11-23",
+    "it": {
+      "items": [
+        "Pubblicazione",
+        "Epic Games Store e GOG",
+        "Istruzioni per Google Calendar",
+        "Preferiti su altri browser",
+        "Box newsletter"
+      ],
+      "text": "Database delle uscite PC e console da dicembre 2026 con ricerca per titolo, filtri combinabili, ordinamento a due livelli, preferiti, aggiunta a Google Calendar e aggiornamento automatico ogni lunedì. Link diretti anche a Epic Games Store e GOG. Istruzioni passo passo per importare i preferiti in Google Calendar, senza il pulsante di download dove non funziona. Codice della lista per ritrovare i preferiti in un altro browser o sul telefono. Box sotto l'intestazione con il link alla newsletter, scritta da Alessandro Giovannini, e l'invito a iscriversi gratis."
+    },
+    "en": {
+      "items": [
+        "Launch",
+        "Epic Games Store and GOG",
+        "Google Calendar instructions",
+        "Favorites on other browsers",
+        "Newsletter box"
+      ],
+      "text": "A database of PC and console releases from December 2026, with title search, combinable filters, two-level sorting, favorites, adding to Google Calendar and automatic updates every Monday. Direct links to Epic Games Store and GOG too. Step-by-step instructions to import favorites into Google Calendar, without the download button where it can't work. A list code to get your favorites back on another browser or on your phone. A box under the header linking to the newsletter, written by Alessandro Giovannini, with an invitation to subscribe for free."
+    }
+  }
 ]
