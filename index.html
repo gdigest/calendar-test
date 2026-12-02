@@ -313,6 +313,15 @@ footer p { margin: 0; max-width: 80ch; }
 .sc-poster .p-day { font: 700 64px/.85 var(--font-display); }
 .sc-poster .p-mon { font: 700 20px/1 var(--font-display); text-transform: uppercase; letter-spacing: .06em; margin-top: 6px; }
 .sc-poster .p-org { font: 500 12px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; opacity: .85; margin-top: 8px; }
+.sc-poster.playing { padding: 0; background: #000; }
+.sc-poster.playing::after, .sc-poster.can-watch .play { display: none; }
+.sc-poster iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2; }
+.sc-live { position: absolute; right: 12px; bottom: 12px; z-index: 3; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.sc-live button { display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 999px; padding: 9px 14px; font: 600 14px/1 var(--font-body); color: #fff; background: rgba(8, 12, 22, .78); cursor: pointer; }
+.sc-live button.on { background: #d92b2b; }
+.sc-live button:hover { filter: brightness(1.12); }
+.sc-live button svg { width: 14px; height: 14px; }
+.sc-close { position: absolute; top: 8px; right: 8px; z-index: 4; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(8, 12, 22, .8); color: #fff; font: 600 20px/1 var(--font-body); cursor: pointer; }
 .sc-badge { position: absolute; top: 10px; left: 10px; z-index: 2; font: 600 12px/1 var(--font-body); padding: 6px 9px; border-radius: 999px; background: rgba(8, 12, 22, .6); color: #fff; display: inline-flex; align-items: center; gap: 6px; }
 .sc-badge.live { background: #d92b2b; }
 .sc-badge.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
@@ -626,6 +635,7 @@ footer p { margin: 0; max-width: 80ch; }
       scWatch: "Dove guardarlo:", scSite: "Sito ufficiale", scSource: "Annuncio", scMonth: function (n) { return n + " showcase"; },
       evShow: "Showcase: ", evOrg: "Organizzazione: ", evWatch: "Dove guardarlo: ", evSite: "Sito ufficiale: ",
       favScHead: "Showcase", favGamesHead: "Giochi",
+      scWatchLive: "Guarda la diretta", scWatchReplay: "Guarda la replica", scOn: function (p) { return "Su " + p; }, scClose: "Chiudi il video",
       out: "Esce:", devBy: "Sviluppo", pubBy: "Publisher", cal: "Calendario", calNotFinal: "Data non definitiva",
       calNotFinalTitle: "Disponibile quando sarà annunciato il giorno di uscita",
       favOn: "Nei preferiti", favOnShort: "Salvato", favOff: "Aggiungi ai preferiti", favOffShort: "Salva",
@@ -718,6 +728,7 @@ footer p { margin: 0; max-width: 80ch; }
       scWatch: "Where to watch:", scSite: "Official site", scSource: "Announcement", scMonth: function (n) { return n + (n === 1 ? " showcase" : " showcases"); },
       evShow: "Showcase: ", evOrg: "Organizer: ", evWatch: "Where to watch: ", evSite: "Official site: ",
       favScHead: "Showcase", favGamesHead: "Games",
+      scWatchLive: "Watch live", scWatchReplay: "Watch the replay", scOn: function (p) { return "On " + p; }, scClose: "Close video",
       out: "Out:", devBy: "Developer", pubBy: "Publisher", cal: "Calendar", calNotFinal: "Date not final",
       calNotFinalTitle: "Available once the release day is announced",
       favOn: "In favorites", favOnShort: "Saved", favOff: "Add to favorites", favOffShort: "Save",
@@ -972,13 +983,55 @@ footer p { margin: 0; max-width: 80ch; }
       return "<li><span>" + esc(name) + "</span>" + p.hh + ":" + p.mm + esc(day) + "</li>";
     }).join("");
   }
+  /* Diretta dentro la locandina: da 30 minuti prima dell'inizio alla fine (YouTube e Twitch), poi la replica (solo YouTube).
+     Il lettore parte solo quando si tocca il pulsante. */
+  var playing = null; // { id, src }
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg>';
+  function scWatchOptions(s) {
+    if (s.t0 === null) return null;
+    var now = Date.now(), opts = [];
+    if (now >= s.t0 - 30 * 60000 && now < s.t1) {
+      if (s.youtube) opts.push({ p: "YouTube", src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(s.youtube) + "?autoplay=1&playsinline=1&rel=0" });
+      else if (s.ytChannel) opts.push({ p: "YouTube", src: "https://www.youtube.com/embed/live_stream?channel=" + encodeURIComponent(s.ytChannel) + "&autoplay=1&playsinline=1" });
+      if (s.twitch) opts.push({ p: "Twitch", src: "https://player.twitch.tv/?channel=" + encodeURIComponent(s.twitch) + "&parent=" + encodeURIComponent(location.hostname || "localhost") + "&autoplay=true" });
+      return opts.length ? { kind: "live", opts: opts } : null;
+    }
+    if (now >= s.t1 && s.youtube) return { kind: "replay", opts: [{ p: "YouTube", src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(s.youtube) + "?autoplay=1&playsinline=1&rel=0" }] };
+    return null;
+  }
+  function scWatchKey(s) { var w = scWatchOptions(s); return w ? w.kind + w.opts.length : ""; }
+  function scPlayer(s) {
+    return '<iframe src="' + esc(playing.src) + '" title="' + esc(s.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+      '<button class="sc-close" type="button" data-scstop="' + esc(s.id) + '" aria-label="' + esc(T.scClose) + '" title="' + esc(T.scClose) + '">×</button>';
+  }
+  function swapPoster(id) {
+    var s = scById[id]; if (!s) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.sc[data-sc="' + id + '"] .sc-poster'), function (el) { el.outerHTML = scPoster(s, scStatus(s)); });
+  }
+  function playShow(id, i) {
+    var s = scById[id], w = s && scWatchOptions(s); if (!w || !w.opts[i]) return;
+    var prev = playing && playing.id;
+    playing = { id: id, src: w.opts[i].src };
+    if (prev && prev !== id) swapPoster(prev);
+    swapPoster(id);
+  }
+  function stopShow() { var prev = playing && playing.id; playing = null; if (prev) swapPoster(prev); }
   function scPoster(s, st) {
+    if (playing && playing.id === s.id) return '<div class="sc-poster playing" style="--h:' + s.hue + '" data-w="' + scWatchKey(s) + '">' + scPlayer(s) + "</div>";
+    var w = scWatchOptions(s), live = "";
+    if (w) {
+      var one = w.opts.length === 1;
+      live = '<div class="sc-live">' + w.opts.map(function (o, i) {
+        var label = one ? (w.kind === "live" ? T.scWatchLive : T.scWatchReplay) : (i === 0 ? T.scWatchLive + " · " + o.p : o.p);
+        return '<button type="button" class="' + (w.kind === "live" ? "on" : "") + '" data-scplay="' + esc(s.id) + '" data-i="' + i + '" aria-label="' + esc((w.kind === "live" ? T.scWatchLive : T.scWatchReplay) + " – " + T.scOn(o.p)) + '">' + ICON_PLAY + esc(label) + "</button>";
+      }).join("") + "</div>";
+    }
     var d = s.t0 !== null ? new Date(s.t0) : new Date(s.date + "T12:00:00");
     var img = s.image || (s.youtube ? "https://i.ytimg.com/vi/" + encodeURIComponent(s.youtube) + "/maxresdefault.jpg" : "");
     var inner = img
       ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.src.indexOf(\'maxresdefault\')>-1){this.src=this.src.replace(\'maxresdefault\',\'hqdefault\')}else{this.remove()}">'
       : '<span class="play" aria-hidden="true"></span><span class="p-date" aria-hidden="true"><span class="p-day">' + d.getDate() + '</span><span class="p-mon">' + esc(T.months[d.getMonth()].slice(0, 3) + " " + d.getFullYear()) + '</span><span class="p-org">' + esc(s.org()) + "</span></span>";
-    return '<div class="sc-poster" style="--h:' + s.hue + '">' + inner + '<span class="sc-badge ' + st.k + '" data-scb="' + esc(s.id) + '">' + esc(st.t) + "</span></div>";
+    return '<div class="sc-poster' + (w ? " can-watch" : "") + '" style="--h:' + s.hue + '" data-w="' + scWatchKey(s) + '">' + inner + '<span class="sc-badge ' + st.k + '" data-scb="' + esc(s.id) + '">' + esc(st.t) + "</span>" + live + "</div>";
   }
   function scCard(s) {
     var st = scStatus(s), fav = isScFav(s.id), note = lang === "en" ? (s.noteEn || "") : (s.note || "");
@@ -1027,7 +1080,10 @@ footer p { margin: 0; max-width: 80ch; }
       var s = scById[b.getAttribute("data-scb")]; if (!s) return;
       var st = scStatus(s); b.className = "sc-badge " + st.k; b.textContent = st.t;
       var card = b.closest(".sc"); if (card) card.classList.toggle("ended", st.k === "ended");
+      var poster = b.closest(".sc-poster");
+      if (poster && poster.getAttribute("data-w") !== scWatchKey(s)) swapPoster(s.id);
     });
+    if (playing) { var ps = scById[playing.id]; if (ps && !scWatchOptions(ps)) stopShow(); }
   }
   function scDetails(s) {
     var lines = [T.evOrg + s.org(), T.evWatch + (s.watch || []).join(", ")];
@@ -1354,6 +1410,7 @@ footer p { margin: 0; max-width: 80ch; }
     } catch (e) { }
   }
   function setTab(t) {
+    if (playing) stopShow(); // chiude il video quando si cambia scheda
     state.tab = t;
     try { if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t); } catch (e) { }
     syncControls(); render();
@@ -1393,8 +1450,20 @@ footer p { margin: 0; max-width: 80ch; }
     $("tab-changelog").addEventListener("click", function () { setTab("changelog"); });
     window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if ((h === "preferiti" || h === "uscite" || h === "changelog" || h === "showcase") && h !== state.tab) setTab(h); });
     var scClick = function (e) {
+      var pl = e.target.closest("[data-scplay]");
+      if (pl) { playShow(pl.getAttribute("data-scplay"), +pl.getAttribute("data-i") || 0); return true; }
+      if (e.target.closest("[data-scstop]")) { stopShow(); return true; }
       var f = e.target.closest("[data-scfav]");
-      if (f) { toggleScFav(f.getAttribute("data-scfav")); render(); return true; }
+      if (f) {
+        var fid = f.getAttribute("data-scfav");
+        toggleScFav(fid);
+        if (state.tab === "showcase") { // aggiorna solo il pulsante, così un video aperto non si interrompe
+          var on = isScFav(fid);
+          Array.prototype.forEach.call(document.querySelectorAll('[data-scfav="' + fid + '"]'), function (b) { b.setAttribute("aria-pressed", String(on)); b.innerHTML = ICON_STAR + esc(on ? T.favOnShort : T.favOffShort); });
+          $("fav-count").textContent = favTotal(); fitTabs();
+        } else render();
+        return true;
+      }
       var c = e.target.closest("[data-sccal]");
       if (c) { openCal(scById[c.getAttribute("data-sccal")]); return true; }
       return false;
