@@ -308,7 +308,7 @@ footer p { margin: 0; max-width: 80ch; }
 .sc-poster::after { content: ""; position: absolute; right: -6%; top: 50%; width: 46%; aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%;
   background: rgba(255,255,255,.08); box-shadow: 0 0 0 18px rgba(255,255,255,.05), 0 0 0 40px rgba(255,255,255,.03); }
 .sc-poster .play { position: absolute; right: 13%; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-style: solid; border-width: 22px 0 22px 36px; border-color: transparent transparent transparent rgba(255,255,255,.75); z-index: 1; }
-.sc-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sc-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
 .sc-poster .p-date { position: relative; z-index: 1; display: grid; line-height: 1; width: 64%; }
 .sc-poster .p-day { font: 700 64px/.85 var(--font-display); }
 .sc-poster .p-mon { font: 700 20px/1 var(--font-display); text-transform: uppercase; letter-spacing: .06em; margin-top: 6px; }
@@ -1069,9 +1069,9 @@ html.sc-fs-on, html.sc-fs-on body { overflow: hidden; }
     }
     var d = s.t0 !== null ? new Date(s.t0) : new Date(s.date + "T12:00:00");
     var img = s.image || (s.youtube ? "https://i.ytimg.com/vi/" + encodeURIComponent(s.youtube) + "/maxresdefault.jpg" : "");
-    var inner = img
-      ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.src.indexOf(\'maxresdefault\')>-1){this.src=this.src.replace(\'maxresdefault\',\'hqdefault\')}else{this.remove()}">'
-      : '<span class="play" aria-hidden="true"></span><span class="p-date" aria-hidden="true"><span class="p-day">' + d.getDate() + '</span><span class="p-mon">' + esc(T.months[d.getMonth()].slice(0, 3) + " " + d.getFullYear()) + '</span><span class="p-org">' + esc(s.org()) + "</span></span>";
+    // Segnaposto sempre presente sotto: se l'immagine ufficiale non si carica, resta visibile
+    var inner = '<span class="play" aria-hidden="true"></span><span class="p-date" aria-hidden="true"><span class="p-day">' + d.getDate() + '</span><span class="p-mon">' + esc(T.months[d.getMonth()].slice(0, 3) + " " + d.getFullYear()) + '</span><span class="p-org">' + esc(s.org()) + "</span></span>" +
+      (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.src.indexOf(\'maxresdefault\')>-1){this.src=this.src.replace(\'maxresdefault\',\'hqdefault\')}else{this.remove()}">' : "");
     return '<div class="sc-poster' + (w ? " can-watch" : "") + '" style="--h:' + s.hue + '" data-w="' + scWatchKey(s) + '">' + inner + '<span class="sc-badge ' + st.k + '" data-scb="' + esc(s.id) + '">' + esc(st.t) + "</span>" + live + "</div>";
   }
   function scCard(s) {

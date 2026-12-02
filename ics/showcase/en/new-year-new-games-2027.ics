@@ -6,15 +6,18 @@ METHOD:PUBLISH
 X-WR-CALNAME:Gamer's Calendar
 BEGIN:VEVENT
 DTSTAMP:20261130T000000Z
-UID:sc-new-year-new-games-2027-20270114@gdigest.github.io
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270115
-TRANSP:TRANSPARENT
+UID:sc-new-year-new-games-2027-20270114T2000@gdigest.github.io
+DTSTART:20270114T200000Z
+DTEND:20270114T213000Z
 SUMMARY:Showcase: New Year\, New Games 2027
 DESCRIPTION:Organizer: Insider Gaming\nWhere to watch: YouTube\n\nGames com
- ing in 2027\, over 60-90 minutes. Start time not announced yet.\n\nFrom Ga
- mer's Calendar by Gamer's Digest: https://gdigest.github.io/calendar/#show
- case
+ ing in 2027\, over 60–90 minutes.\n\nFrom Gamer's Calendar by Gamer's Di
+ gest: https://gdigest.github.io/calendar/#showcase
 URL:https://gdigest.github.io/calendar/#showcase
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:In 15 minutes: New Year\, New Games 2027
+END:VALARM
 END:VEVENT
 END:VCALENDAR
