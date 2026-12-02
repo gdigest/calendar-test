@@ -133,6 +133,8 @@ table.log { width: 100%; border-collapse: collapse; }
   .log td.log-n { width: auto; margin: 8px 0; }
   .log td::before { content: attr(data-l); display: block; font: 700 11px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 4px; }
 }
+.tab .tab-star { display: none; width: 1.05em; height: 1.05em; vertical-align: -.13em; }
+@media (max-width: 600px) { .tab .tl-fav { display: none; } .tab .tab-star { display: inline-block; } }
 .tab .count { font: 500 13px/1 var(--font-mono); background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 3px 7px; margin-left: 6px; vertical-align: 2px; }
 
 /* Controlli */
@@ -371,7 +373,7 @@ footer p { margin: 0; max-width: 80ch; }
   <div class="tabs" role="tablist" aria-label="Sezioni" data-i18n-attr="aria-label:tabsAria">
     <button class="tab" role="tab" id="tab-uscite" aria-controls="panel" aria-selected="true"><span class="tl" data-i18n="tabAll">Tutte le uscite</span><span class="ts" data-i18n="tabAllShort">Uscite</span></button>
     <button class="tab" role="tab" id="tab-showcase" aria-controls="panel" aria-selected="false" data-i18n="tabShow">Showcase</button>
-    <button class="tab" role="tab" id="tab-preferiti" aria-controls="panel" aria-selected="false"><span data-i18n="tabFav">Preferiti</span><span class="count" id="fav-count">0</span></button>
+    <button class="tab" role="tab" id="tab-preferiti" aria-controls="panel" aria-selected="false" data-i18n-attr="aria-label:tabFav"><span class="tl-fav" data-i18n="tabFav">Preferiti</span><svg class="tab-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><span class="count" id="fav-count">0</span></button>
     <button class="tab" role="tab" id="tab-changelog" aria-controls="panel" aria-selected="false" data-i18n="tabLog">Changelog</button>
   </div>
 
@@ -972,8 +974,9 @@ footer p { margin: 0; max-width: 80ch; }
   }
   function scPoster(s, st) {
     var d = s.t0 !== null ? new Date(s.t0) : new Date(s.date + "T12:00:00");
-    var inner = s.image
-      ? '<img src="' + esc(s.image) + '" alt="" loading="lazy">'
+    var img = s.image || (s.youtube ? "https://i.ytimg.com/vi/" + encodeURIComponent(s.youtube) + "/maxresdefault.jpg" : "");
+    var inner = img
+      ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.src.indexOf(\'maxresdefault\')>-1){this.src=this.src.replace(\'maxresdefault\',\'hqdefault\')}else{this.remove()}">'
       : '<span class="play" aria-hidden="true"></span><span class="p-date" aria-hidden="true"><span class="p-day">' + d.getDate() + '</span><span class="p-mon">' + esc(T.months[d.getMonth()].slice(0, 3) + " " + d.getFullYear()) + '</span><span class="p-org">' + esc(s.org()) + "</span></span>";
     return '<div class="sc-poster" style="--h:' + s.hue + '">' + inner + '<span class="sc-badge ' + st.k + '" data-scb="' + esc(s.id) + '">' + esc(st.t) + "</span></div>";
   }
