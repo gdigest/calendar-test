@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+DTSTAMP:20261130T000000Z
+UID:sc-gamescom-onl-2027-20270824@gdigest.github.io
+DTSTART;VALUE=DATE:20270824
+DTEND;VALUE=DATE:20270825
+TRANSP:TRANSPARENT
+SUMMARY:Showcase: gamescom Opening Night Live 2027
+DESCRIPTION:Organizer: gamescom and Geoff Keighley\nWhere to watch: YouTube
+ \, Twitch\nOfficial site: https://www.gamescom.global/\n\nOpens gamescom 2
+ 027 in Cologne (25–29 August). Start time not announced yet.\n\nFrom Gam
+ er's Calendar by Gamer's Digest: https://gdigest.github.io/calendar/#showc
+ ase
+URL:https://www.gamescom.global/
+END:VEVENT
+END:VCALENDAR

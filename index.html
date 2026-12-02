@@ -292,6 +292,45 @@ footer p { margin: 0; max-width: 80ch; }
 .ics-how h4 { margin: 0 0 6px; font: 700 16px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .03em; color: var(--ink); }
 .ics-how p { margin: 0; color: var(--ink); }
 .ics-how .steps { margin: 0; }
+/* Showcase */
+.stickybar.sc-mode .viewsw { display: none; }
+.sc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 4px 0 2px; }
+.sc-head .sc-n { font: 500 13px/1 var(--font-mono); color: var(--muted); }
+.sc-head .sc-n b { color: var(--ink); }
+.sc-lead { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
+.sc-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.sc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.sc.ended .sc-poster { filter: grayscale(.85); }
+.sc-poster { position: relative; aspect-ratio: 16 / 9; color: #fff; overflow: hidden; display: flex; align-items: flex-end; padding: 14px 16px;
+  background: radial-gradient(120% 90% at 85% 15%, hsl(var(--h) 85% 62% / .55), transparent 55%), linear-gradient(135deg, hsl(var(--h) 62% 36%), hsl(calc(var(--h) + 45) 70% 18%)); }
+.sc-poster::after { content: ""; position: absolute; right: -6%; top: 50%; width: 46%; aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%;
+  background: rgba(255,255,255,.08); box-shadow: 0 0 0 18px rgba(255,255,255,.05), 0 0 0 40px rgba(255,255,255,.03); }
+.sc-poster .play { position: absolute; right: 13%; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-style: solid; border-width: 22px 0 22px 36px; border-color: transparent transparent transparent rgba(255,255,255,.75); z-index: 1; }
+.sc-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sc-poster .p-date { position: relative; z-index: 1; display: grid; line-height: 1; width: 64%; }
+.sc-poster .p-day { font: 700 64px/.85 var(--font-display); }
+.sc-poster .p-mon { font: 700 20px/1 var(--font-display); text-transform: uppercase; letter-spacing: .06em; margin-top: 6px; }
+.sc-poster .p-org { font: 500 12px/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; opacity: .85; margin-top: 8px; }
+.sc-badge { position: absolute; top: 10px; left: 10px; z-index: 2; font: 600 12px/1 var(--font-body); padding: 6px 9px; border-radius: 999px; background: rgba(8, 12, 22, .6); color: #fff; display: inline-flex; align-items: center; gap: 6px; }
+.sc-badge.live { background: #d92b2b; }
+.sc-badge.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+.sc-badge.today { background: var(--hot); }
+.sc-body { padding: 14px 16px 16px; display: grid; gap: 8px; flex: 1; align-content: start; }
+.sc-body h3 { font: 700 22px/1.05 var(--font-display); text-transform: uppercase; margin: 0; letter-spacing: .01em; }
+.sc-by { margin: 0; color: var(--muted); font-size: 14px; }
+.sc-when { margin: 0; font-size: 15px; }
+.sc-when b { font-weight: 700; }
+.sc-when small { color: var(--muted); font-size: 13px; }
+.sc-tz { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sc-tz li { font: 500 12px/1 var(--font-mono); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; white-space: nowrap; }
+.sc-tz li span { color: var(--muted); margin-right: 5px; }
+.sc-watch { margin: 0; font-size: 13px; color: var(--muted); }
+.sc-watch a { color: var(--accent); }
+.sc-body .note { margin: 0; }
+.sc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 4px; }
+.fav-sec { margin: 22px 0 10px; display: flex; align-items: baseline; gap: 10px; }
+.fav-sec h2 { font: 700 26px/1 var(--font-display); text-transform: uppercase; margin: 0; letter-spacing: .02em; }
+.fav-sec span { font: 500 13px/1 var(--font-mono); color: var(--muted); }
 .calpref { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .cal-choice .arr { margin-left: auto; color: var(--muted); font-size: 18px; }
@@ -331,6 +370,7 @@ footer p { margin: 0; max-width: 80ch; }
 
   <div class="tabs" role="tablist" aria-label="Sezioni" data-i18n-attr="aria-label:tabsAria">
     <button class="tab" role="tab" id="tab-uscite" aria-controls="panel" aria-selected="true"><span class="tl" data-i18n="tabAll">Tutte le uscite</span><span class="ts" data-i18n="tabAllShort">Uscite</span></button>
+    <button class="tab" role="tab" id="tab-showcase" aria-controls="panel" aria-selected="false" data-i18n="tabShow">Showcase</button>
     <button class="tab" role="tab" id="tab-preferiti" aria-controls="panel" aria-selected="false"><span data-i18n="tabFav">Preferiti</span><span class="count" id="fav-count">0</span></button>
     <button class="tab" role="tab" id="tab-changelog" aria-controls="panel" aria-selected="false" data-i18n="tabLog">Changelog</button>
   </div>
@@ -433,6 +473,7 @@ footer p { margin: 0; max-width: 80ch; }
     <p class="calpref" id="calpref-row" hidden><span id="calpref-name"></span> · <button class="linkbtn" type="button" id="calpref-change" data-i18n="calPrefChange">Cambia calendario</button></p>
     <div id="list"></div>
     <div id="log" hidden></div>
+    <div id="sc" hidden></div>
   </main>
 
   <footer>
@@ -496,7 +537,7 @@ footer p { margin: 0; max-width: 80ch; }
   var games = [], meta = {};
   var state = {
     tab: "uscite", q: "", platforms: [], month: "", store: "", genre: "", format: "", dev: "", pub: "",
-    s1: "date", d1: 1, s2: "title", d2: 1, past: false
+    s1: "date", d1: 1, s2: "title", d2: 1, past: false, scPast: false
   };
   var memStore = {};
   function lsGet(k) { try { var v = window.localStorage.getItem(k); return v === null ? memStore[k] : v; } catch (e) { return memStore[k]; } }
@@ -509,6 +550,17 @@ footer p { margin: 0; max-width: 80ch; }
     lsSet(FAV_KEY, JSON.stringify(favs));
   }
 
+  /* Preferiti degli showcase, salvati a parte */
+  var SC_FAV_KEY = "gd-showcase-preferiti";
+  var scFavs = (function () { try { return JSON.parse(lsGet(SC_FAV_KEY) || "[]"); } catch (e) { return []; } })();
+  function isScFav(id) { return scFavs.indexOf(id) !== -1; }
+  function toggleScFav(id) {
+    var i = scFavs.indexOf(id);
+    if (i === -1) scFavs.push(id); else scFavs.splice(i, 1);
+    lsSet(SC_FAV_KEY, JSON.stringify(scFavs));
+  }
+  function favTotal() { return favs.length + scFavs.length; }
+
   function $(id) { return document.getElementById(id); }
 
   /* ---------- lingua: italiano in Italia, inglese altrove ---------- */
@@ -520,7 +572,7 @@ footer p { margin: 0; max-width: 80ch; }
       brand: "Gamer's Digest presenta",
       sub: "Le date di uscita di PC e console da dicembre 2026 in poi, con piattaforme, store e formato. Cerca un titolo, filtra, salva i tuoi preferiti e aggiungi le date al tuo calendario, Google o Apple.",
       promo: "<b>Gamer's Digest</b> è la newsletter di informazione e divulgazione sui videogiochi scritta da Alessandro Giovannini. <b class=\"promo-cta\">Iscriviti gratis!</b>",
-      tabsAria: "Sezioni", tabAll: "Tutte le uscite", tabAllShort: "Uscite", tabFav: "Preferiti", close: "Chiudi", movedFavs: function (n) { return (n === 1 ? "1 gioco trasferito" : n + " giochi trasferiti") + " dai preferiti della vecchia pagina: li trovi nella scheda Preferiti."; }, tabLog: "Changelog", logLead: "Le novità della pagina dalla pubblicazione, dalla più recente.", logDate: "Data", logNews: "Novità", logWhat: "Cosa cambia", logEmpty: "Il changelog non è disponibile in questo momento.",
+      tabsAria: "Sezioni", tabAll: "Tutte le uscite", tabAllShort: "Uscite", tabFav: "Preferiti", tabShow: "Showcase", close: "Chiudi", movedFavs: function (n) { return (n === 1 ? "1 gioco trasferito" : n + " giochi trasferiti") + " dai preferiti della vecchia pagina: li trovi nella scheda Preferiti."; }, tabLog: "Changelog", logLead: "Le novità della pagina dalla pubblicazione, dalla più recente.", logDate: "Data", logNews: "Novità", logWhat: "Cosa cambia", logEmpty: "Il changelog non è disponibile in questo momento.",
       controlsAria: "Ricerca e filtri", searchLabel: "Cerca un titolo", searchPh: "Cerca un titolo (es. Fable, Persona, Metroid…)", searchPhShort: "Cerca un titolo", searchPhMid: "Cerca un titolo (es. Fable)", searchPhTiny: "Cerca…",
       moreSummary: "Filtri e ordinamento", platforms: "Piattaforme", month: "Mese", pcStore: "Store PC", genre: "Genere",
       format: "Formato", developer: "Sviluppatore", publisher: "Publisher", sortBy: "Ordina per", thenBy: "Poi per",
@@ -564,6 +616,14 @@ footer p { margin: 0; max-width: 80ch; }
       tkDate: "data", tkTba: "da annunciare", tkDayNd: "giorno n.d.",
       nd: "n.d.", storeNd: "store n.d.", officialSite: "Sito ufficiale", search: "(cerca)",
       searchTitle: "Ricerca nello store: pagina del gioco non ancora collegata",
+      scLead: "Gli showcase digitali di sviluppatori e publisher, con l'orario nel tuo fuso e in quelli principali.",
+      scPast: "Mostra anche quelli conclusi", scCount: function (n) { return "<b>" + n + "</b> showcase"; },
+      scSearchPh: "Cerca uno showcase o chi lo organizza", scSearchPhShort: "Cerca uno showcase", scEmpty: "Nessuno showcase in programma con questi criteri.", scYourTime: "il tuo orario", scTba: "orario da annunciare",
+      scLive: "In diretta", scEnded: "Concluso", scToday: "Oggi", scTomorrow: "Domani",
+      scIn: function (n, u) { return "Tra " + n + " " + (u === "m" ? (n === 1 ? "minuto" : "minuti") : u === "h" ? (n === 1 ? "ora" : "ore") : (n === 1 ? "giorno" : "giorni")); },
+      scWatch: "Dove guardarlo:", scSite: "Sito ufficiale", scSource: "Annuncio", scMonth: function (n) { return n + " showcase"; },
+      evShow: "Showcase: ", evOrg: "Organizzazione: ", evWatch: "Dove guardarlo: ", evSite: "Sito ufficiale: ",
+      favScHead: "Showcase", favGamesHead: "Giochi",
       out: "Esce:", devBy: "Sviluppo", pubBy: "Publisher", cal: "Calendario", calNotFinal: "Data non definitiva",
       calNotFinalTitle: "Disponibile quando sarà annunciato il giorno di uscita",
       favOn: "Nei preferiti", favOnShort: "Salvato", favOff: "Aggiungi ai preferiti", favOffShort: "Salva",
@@ -604,7 +664,7 @@ footer p { margin: 0; max-width: 80ch; }
       brand: "Gamer's Digest presents",
       sub: "Release dates for PC and console games from December 2026 onwards, with platforms, stores and format. Search for a title, filter, save your favorites and add the dates to your Google or Apple calendar.",
       promo: "<b>Gamer's Digest</b> is a newsletter about video game news and culture, written in Italian by Alessandro Giovannini. <b class=\"promo-cta\">Subscribe for free!</b>",
-      tabsAria: "Sections", tabAll: "All releases", tabAllShort: "Releases", tabFav: "Favorites", close: "Close", movedFavs: function (n) { return "Moved " + (n === 1 ? "1 game" : n + " games") + " from your favorites on the old page: you'll find them in the Favorites tab."; }, tabLog: "Changelog", logLead: "What's new on this page since launch, most recent first.", logDate: "Date", logNews: "What's new", logWhat: "What changes", logEmpty: "The changelog isn't available right now.",
+      tabsAria: "Sections", tabAll: "All releases", tabAllShort: "Releases", tabFav: "Favorites", tabShow: "Showcase", close: "Close", movedFavs: function (n) { return "Moved " + (n === 1 ? "1 game" : n + " games") + " from your favorites on the old page: you'll find them in the Favorites tab."; }, tabLog: "Changelog", logLead: "What's new on this page since launch, most recent first.", logDate: "Date", logNews: "What's new", logWhat: "What changes", logEmpty: "The changelog isn't available right now.",
       controlsAria: "Search and filters", searchLabel: "Search for a title", searchPh: "Search for a title (e.g. Fable, Persona, Metroid…)", searchPhShort: "Search for a title", searchPhMid: "Search for a title (e.g. Fable)", searchPhTiny: "Search…",
       moreSummary: "Filters and sorting", platforms: "Platforms", month: "Month", pcStore: "PC store", genre: "Genre",
       format: "Format", developer: "Developer", publisher: "Publisher", sortBy: "Sort by", thenBy: "Then by",
@@ -648,6 +708,14 @@ footer p { margin: 0; max-width: 80ch; }
       tkDate: "date", tkTba: "TBA", tkDayNd: "day TBA",
       nd: "TBA", storeNd: "store TBA", officialSite: "Official website", search: "(search)",
       searchTitle: "Store search: the game's page isn't linked yet",
+      scLead: "Digital showcases from developers and publishers, with start times in your time zone and the main ones.",
+      scPast: "Show past showcases too", scCount: function (n) { return "<b>" + n + "</b> " + (n === 1 ? "showcase" : "showcases"); },
+      scSearchPh: "Search showcases or organizers", scSearchPhShort: "Search showcases", scEmpty: "No upcoming showcases match these criteria.", scYourTime: "your time", scTba: "time TBA",
+      scLive: "Live now", scEnded: "Ended", scToday: "Today", scTomorrow: "Tomorrow",
+      scIn: function (n, u) { return "In " + n + " " + (u === "m" ? (n === 1 ? "minute" : "minutes") : u === "h" ? (n === 1 ? "hour" : "hours") : (n === 1 ? "day" : "days")); },
+      scWatch: "Where to watch:", scSite: "Official site", scSource: "Announcement", scMonth: function (n) { return n + (n === 1 ? " showcase" : " showcases"); },
+      evShow: "Showcase: ", evOrg: "Organizer: ", evWatch: "Where to watch: ", evSite: "Official site: ",
+      favScHead: "Showcase", favGamesHead: "Games",
       out: "Out:", devBy: "Developer", pubBy: "Publisher", cal: "Calendar", calNotFinal: "Date not final",
       calNotFinalTitle: "Available once the release day is announced",
       favOn: "In favorites", favOnShort: "Saved", favOff: "Add to favorites", favOffShort: "Save",
@@ -718,7 +786,7 @@ footer p { margin: 0; max-width: 80ch; }
   /* Testo d'esempio della ricerca: il più lungo che sta intero nella casella, misurato con il carattere della pagina */
   var phCanvas = null;
   function setSearchPh() {
-    var q = $("q"), opts = [T.searchPh, T.searchPhMid, T.searchPhShort, T.searchPhTiny], pick = opts[opts.length - 1];
+    var q = $("q"), opts = state.tab === "showcase" ? [T.scSearchPh, T.scSearchPhShort, T.searchPhTiny] : [T.searchPh, T.searchPhMid, T.searchPhShort, T.searchPhTiny], pick = opts[opts.length - 1];
     try {
       var cs = getComputedStyle(q), avail = q.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4;
       phCanvas = phCanvas || document.createElement("canvas");
@@ -735,6 +803,7 @@ footer p { margin: 0; max-width: 80ch; }
     if (remember) lsSet(LANG_KEY, lang);
     applyStatic();
     updateCalPref();
+    fitTabs();
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
@@ -761,6 +830,7 @@ footer p { margin: 0; max-width: 80ch; }
     return T.yearTba(k.slice(0, 4));
   }
   function dateLabel(g) {
+    if (g.kind === "sc") return scDateLabel(g);
     var p = g.precision || "day";
     if (g.label) return g.label;
     if (p === "day") { var dt = new Date(g.date + "T12:00:00"); return T.fullDate(T.days[dt.getDay()], dt.getDate(), T.months[dt.getMonth()], dt.getFullYear()); }
@@ -807,6 +877,7 @@ footer p { margin: 0; max-width: 80ch; }
     return lines.join("\n");
   }
   function gcalUrl(g) {
+    if (g.kind === "sc") return scGcalUrl(g);
     return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
       "&text=" + encodeURIComponent(T.evTitle + g.title) +
       "&dates=" + ymd(g.date) + "/" + nextDay(g.date) +
@@ -818,12 +889,163 @@ footer p { margin: 0; max-width: 80ch; }
     var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
     var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Gamer's Digest//Gamer's Calendar//" + lang.toUpperCase(), "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:" + T.calName];
     list.forEach(function (g) {
+      if (g.kind === "sc") { L.push.apply(L, scIcsLines(g, stamp)); return; }
       L.push("BEGIN:VEVENT", "UID:" + g.id + "-" + ymd(g.date) + "@gdigest-uscite", "DTSTAMP:" + stamp,
         "DTSTART;VALUE=DATE:" + ymd(g.date), "DTEND;VALUE=DATE:" + nextDay(g.date),
         "SUMMARY:" + icsEscape(T.evTitle + g.title), "DESCRIPTION:" + icsEscape(eventDetails(g)), "TRANSP:TRANSPARENT", "END:VEVENT");
     });
     L.push("END:VCALENDAR");
     return L.map(fold).join("\r\n") + "\r\n";
+  }
+
+  /* ---------- showcase ---------- */
+  var showcases = [], scById = {};
+  var SC_ZONES = [
+    ["Europe/Rome", { 60: "CET", 120: "CEST" }, "CET"],
+    ["America/Los_Angeles", { "-480": "PST", "-420": "PDT" }, "PT"],
+    ["Europe/London", { 0: "GMT", 60: "BST" }, "GMT"],
+    ["Asia/Tokyo", { 540: "JST" }, "JST"]
+  ];
+  function tzParts(d, tz) {
+    var o = {};
+    try {
+      new Intl.DateTimeFormat("en-GB", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+        .formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
+    } catch (e) { return null; }
+    return { y: +o.year, m: +o.month, d: +o.day, hh: o.hour === "24" ? "00" : o.hour, mm: o.minute };
+  }
+  function tzOffset(d, tz) { // minuti rispetto a UTC
+    var p = tzParts(d, tz); if (!p) return null;
+    return Math.round((Date.UTC(p.y, p.m - 1, p.d, +p.hh, +p.mm) - Math.floor(d.getTime() / 60000) * 60000) / 60000);
+  }
+  function offLabel(min) { var s = min < 0 ? "−" : "+", a = Math.abs(min); return "GMT" + (min ? s + Math.floor(a / 60) + (a % 60 ? ":" + String(a % 60).padStart(2, "0") : "") : ""); }
+  function localZoneName(d) {
+    var loc = localTz(), off = -d.getTimezoneOffset();
+    for (var i = 0; i < SC_ZONES.length; i++) if (SC_ZONES[i][0] === loc && SC_ZONES[i][1][off]) return SC_ZONES[i][1][off];
+    return offLabel(off);
+  }
+  function localTz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } }
+  function scPrep(s) {
+    s.kind = "sc";
+    s.t0 = s.start ? Date.parse(s.start) : null;
+    s.t1 = s.t0 !== null ? s.t0 + (s.duration || 60) * 60000 : null;
+    if (s.t0 !== null) { var dd = new Date(s.t0); s.localDay = dd.getFullYear() + "-" + String(dd.getMonth() + 1).padStart(2, "0") + "-" + String(dd.getDate()).padStart(2, "0"); }
+    else s.localDay = s.date;
+    s.sortT = s.t0 !== null ? s.t0 : Date.parse(s.date + "T12:00:00Z");
+    s.org = function () { return lang === "en" && s.organizerEn ? s.organizerEn : s.organizer; };
+    var h = 0; for (var i = 0; i < s.id.length; i++) h = (h * 31 + s.id.charCodeAt(i)) % 360;
+    s.hue = h;
+    return s;
+  }
+  function scStatus(s) {
+    var now = Date.now();
+    if (s.t0 !== null) {
+      if (now >= s.t1) return { k: "ended", t: T.scEnded };
+      if (now >= s.t0) return { k: "live", t: T.scLive };
+      var min = Math.ceil((s.t0 - now) / 60000);
+      if (min < 60) return { k: "soon", t: T.scIn(min, "m") };
+      if (min < 24 * 60) return { k: "today", t: T.scIn(Math.round(min / 60), "h") };
+      var days = Math.round((new Date(s.localDay + "T00:00:00") - new Date(todayStr() + "T00:00:00")) / 86400000);
+      return { k: "soon", t: days === 1 ? T.scTomorrow : T.scIn(days, "d") };
+    }
+    var today = todayStr();
+    if (s.date < today) return { k: "ended", t: T.scEnded };
+    if (s.date === today) return { k: "today", t: T.scToday };
+    var n = Math.round((new Date(s.date + "T00:00:00") - new Date(today + "T00:00:00")) / 86400000);
+    return { k: "soon", t: n === 1 ? T.scTomorrow : T.scIn(n, "d") };
+  }
+  function hm(d) { return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  function scDateLabel(s) {
+    if (s.t0 !== null) { var d = new Date(s.t0); return T.fullDate(T.days[d.getDay()], d.getDate(), T.months[d.getMonth()], d.getFullYear()) + ", " + hm(d); }
+    var x = new Date(s.date + "T12:00:00");
+    return T.fullDate(T.days[x.getDay()], x.getDate(), T.months[x.getMonth()], x.getFullYear()) + " · " + T.scTba;
+  }
+  function scZones(s) {
+    var d = new Date(s.t0), loc = localTz();
+    return SC_ZONES.filter(function (z) { return z[0] !== loc; }).map(function (z) {
+      var p = tzParts(d, z[0]); if (!p) return "";
+      var off = tzOffset(d, z[0]), name = z[1][off] || z[2];
+      var key = p.y + "-" + String(p.m).padStart(2, "0") + "-" + String(p.d).padStart(2, "0");
+      var day = key !== s.localDay ? " · " + p.d + " " + T.months[p.m - 1].slice(0, 3) : "";
+      return "<li><span>" + esc(name) + "</span>" + p.hh + ":" + p.mm + esc(day) + "</li>";
+    }).join("");
+  }
+  function scPoster(s, st) {
+    var d = s.t0 !== null ? new Date(s.t0) : new Date(s.date + "T12:00:00");
+    var inner = s.image
+      ? '<img src="' + esc(s.image) + '" alt="" loading="lazy">'
+      : '<span class="play" aria-hidden="true"></span><span class="p-date" aria-hidden="true"><span class="p-day">' + d.getDate() + '</span><span class="p-mon">' + esc(T.months[d.getMonth()].slice(0, 3) + " " + d.getFullYear()) + '</span><span class="p-org">' + esc(s.org()) + "</span></span>";
+    return '<div class="sc-poster" style="--h:' + s.hue + '">' + inner + '<span class="sc-badge ' + st.k + '" data-scb="' + esc(s.id) + '">' + esc(st.t) + "</span></div>";
+  }
+  function scCard(s) {
+    var st = scStatus(s), fav = isScFav(s.id), note = lang === "en" ? (s.noteEn || "") : (s.note || "");
+    var when;
+    if (s.t0 !== null) {
+      when = '<p class="sc-when"><b>' + esc(scDateLabel(s)) + "</b> <small>· " + esc(T.scYourTime) + " (" + esc(localZoneName(new Date(s.t0))) + ")</small></p>" +
+        '<ul class="sc-tz">' + scZones(s) + "</ul>";
+    } else when = '<p class="sc-when"><b>' + esc(scDateLabel(s)) + "</b></p>";
+    var links = [];
+    if (s.site) links.push('<a href="' + esc(s.site) + '" target="_blank" rel="noopener">' + esc(T.scSite) + "</a>");
+    if (s.source) links.push('<a href="' + esc(s.source) + '" target="_blank" rel="noopener">' + esc(T.scSource) + "</a>");
+    var canCal = s.precision === "time" || s.precision === "day";
+    return '<article class="sc' + (st.k === "ended" ? " ended" : "") + '" data-sc="' + esc(s.id) + '">' + scPoster(s, st) +
+      '<div class="sc-body"><h3>' + esc(s.title) + '</h3><p class="sc-by">' + esc(s.org()) + "</p>" + when +
+      '<p class="sc-watch">' + esc(T.scWatch) + " " + esc((s.watch || []).join(", ")) + (links.length ? " · " + links.join(" · ") : "") + "</p>" +
+      (note ? '<div class="note">' + esc(note) + "</div>" : "") +
+      '<div class="sc-actions">' +
+        '<button class="fav" type="button" data-scfav="' + esc(s.id) + '" aria-pressed="' + fav + '">' + ICON_STAR + esc(fav ? T.favOnShort : T.favOffShort) + "</button>" +
+        (canCal ? '<button class="cal" type="button" data-sccal="' + esc(s.id) + '">' + ICON_CAL + '<span class="cal-t">' + esc(T.cal) + "</span></button>"
+                : '<button class="cal" type="button" disabled>' + ICON_CAL + '<span class="cal-t">' + esc(T.calNotFinal) + "</span></button>") +
+      "</div></div></article>";
+  }
+  function scMatches(s) {
+    if (!state.q) return true;
+    var q = state.q.toLowerCase();
+    return (s.title + " " + s.organizer + " " + (s.organizerEn || "")).toLowerCase().indexOf(q) !== -1;
+  }
+  function renderShowcases() {
+    var list = showcases.filter(function (s) { return scMatches(s) && (state.scPast || scStatus(s).k !== "ended"); })
+      .sort(function (a, b) { return a.sortT - b.sortT; });
+    var html = '<p class="sc-lead">' + esc(T.scLead) + '</p><div class="sc-head"><label class="check" for="sc-past"><input type="checkbox" id="sc-past"' + (state.scPast ? " checked" : "") + "> <span>" + esc(T.scPast) + '</span></label><span class="sc-n">' + T.scCount(list.length) + "</span></div>";
+    if (!list.length) html += '<div class="empty">' + esc(T.scEmpty) + "</div>";
+    var cur = null, buf = [];
+    var flush = function () { if (cur) html += '<div class="month"><h2>' + esc(groupLabel(cur)) + "</h2><span>" + esc(T.scMonth(buf.length)) + '</span></div><div class="sc-grid">' + buf.join("") + "</div>"; };
+    list.forEach(function (s) { var k = s.localDay.slice(0, 7); if (k !== cur) { flush(); cur = k; buf = []; } buf.push(scCard(s)); });
+    flush();
+    $("sc").innerHTML = html;
+  }
+  function scFavCards() {
+    var list = scFavs.map(function (id) { return scById[id]; }).filter(function (s) { return s && scMatches(s); })
+      .sort(function (a, b) { return a.sortT - b.sortT; });
+    return list;
+  }
+  function updateScBadges() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-scb]"), function (b) {
+      var s = scById[b.getAttribute("data-scb")]; if (!s) return;
+      var st = scStatus(s); b.className = "sc-badge " + st.k; b.textContent = st.t;
+      var card = b.closest(".sc"); if (card) card.classList.toggle("ended", st.k === "ended");
+    });
+  }
+  function scDetails(s) {
+    var lines = [T.evOrg + s.org(), T.evWatch + (s.watch || []).join(", ")];
+    if (s.site) lines.push(T.evSite + s.site);
+    var note = lang === "en" ? s.noteEn : s.note;
+    if (note) lines.push("", note);
+    lines.push("", T.evFrom);
+    return lines.join("\n");
+  }
+  function utcStamp(t) { return new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z"); }
+  function scGcalUrl(s) {
+    var dates = s.t0 !== null ? utcStamp(s.t0) + "/" + utcStamp(s.t1) : ymd(s.date) + "/" + nextDay(s.date);
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(T.evShow + s.title) +
+      "&dates=" + dates + "&details=" + encodeURIComponent(scDetails(s));
+  }
+  function scIcsLines(s, stamp) {
+    var L = ["BEGIN:VEVENT", "DTSTAMP:" + stamp];
+    if (s.t0 !== null) L.push("UID:sc-" + s.id + "-" + utcStamp(s.t0).slice(0, 13) + "@gdigest.github.io", "DTSTART:" + utcStamp(s.t0), "DTEND:" + utcStamp(s.t1));
+    else L.push("UID:sc-" + s.id + "-" + ymd(s.date) + "@gdigest.github.io", "DTSTART;VALUE=DATE:" + ymd(s.date), "DTEND;VALUE=DATE:" + nextDay(s.date), "TRANSP:TRANSPARENT");
+    L.push("SUMMARY:" + icsEscape(T.evShow + s.title), "DESCRIPTION:" + icsEscape(scDetails(s)), "END:VEVENT");
+    return L;
   }
 
   /* ---------- filtri e ordinamento ---------- */
@@ -930,20 +1152,27 @@ footer p { margin: 0; max-width: 80ch; }
       '</th><th scope="col">' + esc(T.logNews) + '</th><th scope="col">' + esc(T.logWhat) + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
   }
   function render() {
-    var isLog = state.tab === "changelog";
-    $("stickybar").hidden = isLog; $("controls").hidden = isLog; $("list").hidden = isLog; $("log").hidden = !isLog;
+    var isLog = state.tab === "changelog", isSc = state.tab === "showcase";
+    $("stickybar").hidden = isLog; $("controls").hidden = isLog || isSc; $("list").hidden = isLog || isSc; $("log").hidden = !isLog;
+    $("sc").hidden = !isSc; $("stickybar").classList.toggle("sc-mode", isSc);
+    setSearchPh();
     updateCalPref();
-    if (isLog) {
-      renderLog();
-      $("fav-count").textContent = favs.length;
+    if (isLog || isSc) {
+      if (isLog) renderLog(); else renderShowcases();
+      $("fav-count").textContent = favTotal();
+      fitTabs();
       $("favbar").hidden = true; $("sync").hidden = true;
       renderStats();
       return;
     }
     var list = filtered();
-    var html = "";
+    var html = "", scList = state.tab === "preferiti" ? scFavCards() : [];
+    if (scList.length) {
+      html += '<div class="fav-sec"><h2>' + esc(T.favScHead) + "</h2><span>" + esc(T.scMonth(scList.length)) + '</span></div><div class="sc-grid">' + scList.map(scCard).join("") + "</div>";
+      if (list.length) html += '<div class="fav-sec"><h2>' + esc(T.favGamesHead) + "</h2><span>" + T.games(list.length) + "</span></div>";
+    }
     if (!list.length) {
-      html = state.tab === "preferiti" && !favs.length
+      if (!scList.length) html = state.tab === "preferiti" && !favTotal()
         ? '<div class="empty">' + esc(T.emptyFav) + "</div>"
         : '<div class="empty">' + esc(T.emptyFilter) + "</div>";
     } else if (state.s1 === "date") {
@@ -952,11 +1181,12 @@ footer p { margin: 0; max-width: 80ch; }
       list.forEach(function (g) { if (g.groupKey !== cur) { flush(); cur = g.groupKey; buf = []; } buf.push(card(g)); });
       flush();
     } else {
-      html = '<div class="list">' + list.map(card).join("") + "</div>";
+      html += '<div class="list">' + list.map(card).join("") + "</div>";
     }
     $("list").innerHTML = html;
     $("result-count").innerHTML = "<b>" + list.length + "</b> " + T.shown(list.length);
-    $("fav-count").textContent = favs.length;
+    $("fav-count").textContent = favTotal();
+    fitTabs();
     $("favbar").hidden = state.tab !== "preferiti";
     $("sync").hidden = state.tab !== "preferiti";
     syncPosters();
@@ -971,7 +1201,7 @@ footer p { margin: 0; max-width: 80ch; }
     $("stats").innerHTML =
       '<span class="stat"><b>' + upcoming.length + "</b> " + T.statList + "</span>" +
       '<span class="stat"><b>' + soon + "</b> " + T.statSoon + "</span>" +
-      '<span class="stat"><b>' + favs.length + "</b> " + T.statFav + "</span>" +
+      '<span class="stat"><b>' + favTotal() + "</b> " + T.statFav + "</span>" +
       (upd ? '<span class="stat">' + T.updated(upd.getDate() + " " + T.months[upd.getMonth()] + " " + upd.getFullYear()) + "</span>" : "");
   }
 
@@ -1010,6 +1240,7 @@ footer p { margin: 0; max-width: 80ch; }
     Array.prototype.forEach.call(document.querySelectorAll("[data-pl]"), function (b) { b.setAttribute("aria-pressed", String(state.platforms.indexOf(b.getAttribute("data-pl")) !== -1)); });
     $("tab-uscite").setAttribute("aria-selected", String(state.tab === "uscite"));
     $("tab-preferiti").setAttribute("aria-selected", String(state.tab === "preferiti"));
+    $("tab-showcase").setAttribute("aria-selected", String(state.tab === "showcase"));
     $("tab-changelog").setAttribute("aria-selected", String(state.tab === "changelog"));
     $("panel").setAttribute("aria-labelledby", "tab-" + state.tab);
   }
@@ -1098,6 +1329,19 @@ footer p { margin: 0; max-width: 80ch; }
     var top = $("panel").getBoundingClientRect().top, b = barBottom();
     if (top < b) window.scrollBy(0, top - b - 8);
   }
+  /* Schede in alto: se non ci stanno nella larghezza dello schermo, rimpicciolisce testo e margini quanto basta */
+  function fitTabs() {
+    var bar = document.querySelector(".tabs"); if (!bar) return;
+    var tabs = bar.querySelectorAll(".tab");
+    Array.prototype.forEach.call(tabs, function (t) { t.style.fontSize = ""; t.style.paddingLeft = t.style.paddingRight = ""; });
+    if (bar.scrollWidth <= bar.clientWidth) return;
+    var fs = parseFloat(getComputedStyle(tabs[0]).fontSize) || 20;
+    for (var i = 0; i < 20 && bar.scrollWidth > bar.clientWidth && fs > 13; i++) {
+      fs -= 0.5;
+      var pad = Math.max(4, Math.round(fs * 0.45));
+      Array.prototype.forEach.call(tabs, function (t) { t.style.fontSize = fs + "px"; t.style.paddingLeft = t.style.paddingRight = pad + "px"; });
+    }
+  }
   function initSticky() {
     var bar = $("stickybar");
     var setH = function () { document.documentElement.style.setProperty("--sticky-h", bar.offsetHeight + "px"); };
@@ -1142,9 +1386,22 @@ footer p { margin: 0; max-width: 80ch; }
     });
     $("tab-uscite").addEventListener("click", function () { setTab("uscite"); });
     $("tab-preferiti").addEventListener("click", function () { setTab("preferiti"); });
+    $("tab-showcase").addEventListener("click", function () { setTab("showcase"); });
     $("tab-changelog").addEventListener("click", function () { setTab("changelog"); });
-    window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if ((h === "preferiti" || h === "uscite" || h === "changelog") && h !== state.tab) setTab(h); });
+    window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if ((h === "preferiti" || h === "uscite" || h === "changelog" || h === "showcase") && h !== state.tab) setTab(h); });
+    var scClick = function (e) {
+      var f = e.target.closest("[data-scfav]");
+      if (f) { toggleScFav(f.getAttribute("data-scfav")); render(); return true; }
+      var c = e.target.closest("[data-sccal]");
+      if (c) { openCal(scById[c.getAttribute("data-sccal")]); return true; }
+      return false;
+    };
+    $("sc").addEventListener("click", scClick);
+    $("sc").addEventListener("change", function (e) { if (e.target.id === "sc-past") { state.scPast = e.target.checked; render(); } });
+    setInterval(function () { if (state.tab === "showcase" || (state.tab === "preferiti" && scFavs.length)) updateScBadges(); }, 30000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) updateScBadges(); });
     $("list").addEventListener("click", function (e) {
+      if (scClick(e)) return;
       var pst = e.target.closest(".poster");
       if (pst && state.view !== "expanded") { toggleOpen(pst.closest(".game")); return; }
       var f = e.target.closest("[data-fav]");
@@ -1179,7 +1436,7 @@ footer p { margin: 0; max-width: 80ch; }
   var IS_APPLE = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent || "");
   var lastFocus = null, calMode = "event";
   function calPref() { var v = lsGet(CAL_PREF_KEY); return v === "google" || v === "apple" ? v : null; }
-  function icsUrl(g) { return "ics/" + lang + "/" + encodeURIComponent(g.id) + ".ics"; }
+  function icsUrl(g) { return "ics/" + (g.kind === "sc" ? "showcase/" : "") + lang + "/" + encodeURIComponent(g.id) + ".ics"; }
   function launch(href, newTab) {
     var a = document.createElement("a"); a.href = href;
     if (newTab) { a.target = "_blank"; a.rel = "noopener"; }
@@ -1258,7 +1515,7 @@ footer p { margin: 0; max-width: 80ch; }
     } catch (e) { return Promise.resolve(false); }
   }
   function downloadIcs() {
-    var list = favDated();
+    var list = favDated().concat(scFavCards().filter(function (s) { return (s.precision === "time" || s.precision === "day") && scStatus(s).k !== "ended"; }));
     if (!list.length) { setStatus(T.icsNone); return; }
     var text = buildIcs(list), name = T.icsName;
     var viaBlob = function () {
@@ -1289,9 +1546,9 @@ footer p { margin: 0; max-width: 80ch; }
   var CODE_PREFIX = "GD-PREFERITI:";
   function setCodeStatus(t) { $("code-status").textContent = t; }
   function copyCode() {
-    if (!favs.length) { setCodeStatus(T.codeEmpty); return; }
-    var code = CODE_PREFIX + favs.join(",");
-    var n = favs.length;
+    if (!favTotal()) { setCodeStatus(T.codeEmpty); return; }
+    var code = CODE_PREFIX + favs.concat(scFavs.map(function (x) { return "s:" + x; })).join(",");
+    var n = favTotal();
     var manual = function () {
       $("code-out").value = code; $("code-manual").hidden = false;
       setCodeStatus(T.codeCopyFail);
@@ -1311,12 +1568,19 @@ footer p { margin: 0; max-width: 80ch; }
     var ids = raw.slice(i + CODE_PREFIX.length).split(/[,\s]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
     var added = 0, known = 0, missing = 0;
     ids.forEach(function (id) {
+      if (id.indexOf("s:") === 0) {
+        var sid = id.slice(2);
+        if (!scById[sid]) { missing++; return; }
+        known++;
+        if (scFavs.indexOf(sid) === -1) { scFavs.push(sid); added++; }
+        return;
+      }
       if (!byId[id]) { missing++; return; }
       known++;
       if (favs.indexOf(id) === -1) { favs.push(id); added++; }
     });
     if (!known) { setCodeStatus(T.codeNone); return; }
-    lsSet(FAV_KEY, JSON.stringify(favs));
+    lsSet(FAV_KEY, JSON.stringify(favs)); lsSet(SC_FAV_KEY, JSON.stringify(scFavs));
     $("code-in").value = "";
     setCodeStatus(T.codeAdded(added, known - added, missing));
     render();
@@ -1344,8 +1608,11 @@ footer p { margin: 0; max-width: 80ch; }
 
   /* ---------- avvio ---------- */
   var byId = {}, changelog = [];
-  function start(data, m, log) {
+  function start(data, m, log, sc) {
     changelog = Array.isArray(log) ? log : [];
+    showcases = (Array.isArray(sc) ? sc : []).map(scPrep);
+    showcases.forEach(function (s) { scById[s.id] = s; });
+    scFavs = scFavs.filter(function (id) { return scById[id]; });
     games = (data || []).map(prep);
     games.forEach(function (g) { byId[g.id] = g; });
     meta = m || {};
@@ -1353,10 +1620,12 @@ footer p { margin: 0; max-width: 80ch; }
     $("sources").innerHTML = (meta.sources || []).map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>"; }).join(", ");
     $("loading").hidden = true;
     var h = location.hash.slice(1);
-    if (h === "preferiti" || h === "changelog") state.tab = h;
+    if (h === "preferiti" || h === "changelog" || h === "showcase") state.tab = h;
     try { if (window.matchMedia("(max-width: 760px)").matches) $("more").open = false; } catch (e) { }
     importFromUrl();
     initCalPref();
+    window.addEventListener("resize", fitTabs);
+    try { document.fonts.ready.then(fitTabs); } catch (e) { }
     buildControls(); bind(); initSticky(); setView(isPhone() ? "compact" : "expanded"); render();
   }
   /* Preferiti portati dalla vecchia pagina su claude.ai: ?preferiti=id1,id2,… */
@@ -1375,12 +1644,13 @@ footer p { margin: 0; max-width: 80ch; }
   setLang(detectLang(), false);
   var inline = null;
   try { var raw = $("gd-data").textContent.trim(); if (raw && raw.charAt(0) === "{") inline = JSON.parse(raw); } catch (e) { inline = null; }
-  if (inline && inline.games) start(inline.games, inline.meta, inline.changelog);
+  if (inline && inline.games) start(inline.games, inline.meta, inline.changelog, inline.showcases);
   else Promise.all([
     fetch("games.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
     fetch("meta.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
-    fetch("changelog.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
-  ]).then(function (res) { start(res[0], res[1], res[2]); }, fail);
+    fetch("changelog.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+    fetch("showcases.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+  ]).then(function (res) { start(res[0], res[1], res[2], res[3]); }, fail);
 })();
 </script>
 </body>

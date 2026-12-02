@@ -3,9 +3,11 @@
 
 Per ogni gioco di games.json con il giorno di uscita fissato (precision "day")
 scrive ics/it/ID.ics e ics/en/ID.ics: un evento di un giorno intero che
-iPhone, iPad e Mac aprono con "Aggiungi al calendario". Cancella i file dei
-giochi che non ci sono più. Va eseguito dalla cartella del repository dopo
-ogni modifica a games.json:
+iPhone, iPad e Mac aprono con "Aggiungi al calendario". Per ogni showcase di
+showcases.json con orario (precision "time") o giorno (precision "day") scrive
+ics/showcase/it/ID.ics e ics/showcase/en/ID.ics. Cancella i file di giochi e
+showcase che non ci sono più. Va eseguito dalla cartella del repository dopo
+ogni modifica a games.json o showcases.json:
 
     python3 tools/build_ics.py
 """
@@ -84,6 +86,72 @@ def event(g, lang, stamp):
     return "\r\n".join(fold(l) for l in lines) + "\r\n"
 
 
+SC_TXT = {
+    "it": {"title": "Showcase: ", "org": "Organizzazione: ", "watch": "Dove guardarlo: ", "site": "Sito ufficiale: ",
+           "remind": "Tra 15 minuti: ", "from": "Da Gamer's Calendar di Gamer's Digest: " + SITE + "#showcase"},
+    "en": {"title": "Showcase: ", "org": "Organizer: ", "watch": "Where to watch: ", "site": "Official site: ",
+           "remind": "In 15 minutes: ", "from": "From Gamer's Calendar by Gamer's Digest: " + SITE + "#showcase"},
+}
+
+
+def sc_event(s, lang, stamp):
+    t = SC_TXT[lang]
+    org = s.get("organizerEn", s["organizer"]) if lang == "en" else s["organizer"]
+    note = s.get("noteEn" if lang == "en" else "note", "")
+    desc = [t["org"] + org, t["watch"] + ", ".join(s.get("watch", []))]
+    if s.get("site"):
+        desc.append(t["site"] + s["site"])
+    if note:
+        desc += ["", note]
+    desc += ["", t["from"]]
+    lines = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Gamer's Digest//Gamer's Calendar//" + lang.upper(),
+        "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Gamer's Calendar",
+        "BEGIN:VEVENT",
+        "DTSTAMP:" + stamp,
+    ]
+    if s.get("precision") == "time":
+        start = datetime.datetime.fromisoformat(s["start"].replace("Z", "+00:00"))
+        end = start + datetime.timedelta(minutes=int(s.get("duration", 60)))
+        lines += ["UID:sc-" + s["id"] + "-" + start.strftime("%Y%m%dT%H%M") + "@gdigest.github.io",
+                  "DTSTART:" + start.strftime("%Y%m%dT%H%M%SZ"), "DTEND:" + end.strftime("%Y%m%dT%H%M%SZ")]
+    else:
+        day = datetime.date.fromisoformat(s["date"])
+        lines += ["UID:sc-" + s["id"] + "-" + day.strftime("%Y%m%d") + "@gdigest.github.io",
+                  "DTSTART;VALUE=DATE:" + day.strftime("%Y%m%d"),
+                  "DTEND;VALUE=DATE:" + (day + datetime.timedelta(days=1)).strftime("%Y%m%d"), "TRANSP:TRANSPARENT"]
+    lines += ["SUMMARY:" + esc(t["title"] + s["title"]), "DESCRIPTION:" + esc("\n".join(desc)),
+              "URL:" + (s.get("site") or SITE + "#showcase")]
+    if s.get("precision") == "time":
+        lines += ["BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT15M", "DESCRIPTION:" + esc(t["remind"] + s["title"]), "END:VALARM"]
+    lines += ["END:VEVENT", "END:VCALENDAR"]
+    return "\r\n".join(fold(l) for l in lines) + "\r\n"
+
+
+def build_showcases(stamp):
+    if not os.path.exists("showcases.json"):
+        return 0, 0
+    shows = json.load(open("showcases.json", encoding="utf-8"))
+    keep = {s["id"] for s in shows if s.get("precision") in ("time", "day")}
+    written = 0
+    for lang in ("it", "en"):
+        folder = os.path.join("ics", "showcase", lang)
+        os.makedirs(folder, exist_ok=True)
+        for s in shows:
+            if s["id"] in keep:
+                path = os.path.join(folder, s["id"] + ".ics")
+                data = sc_event(s, lang, stamp)
+                old = open(path, encoding="utf-8", newline="").read() if os.path.exists(path) else None
+                if old != data:
+                    with open(path, "w", encoding="utf-8", newline="") as f:
+                        f.write(data)
+                    written += 1
+        for name in os.listdir(folder):
+            if name.endswith(".ics") and name[:-4] not in keep:
+                os.remove(os.path.join(folder, name))
+    return len(keep), written
+
+
 def main():
     games = json.load(open("games.json", encoding="utf-8"))
     try:
@@ -109,6 +177,9 @@ def main():
             if name.endswith(".ics") and name[:-4] not in keep:
                 os.remove(os.path.join(folder, name))
     print(f"{len(keep)} giochi con data esatta, {written} file scritti o aggiornati")
+    n, w = build_showcases(stamp)
+    if n:
+        print(f"{n} showcase con data, {w} file scritti o aggiornati")
 
 
 if __name__ == "__main__":

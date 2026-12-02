@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+DTSTAMP:20261130T000000Z
+UID:sc-new-year-new-games-2027-20270114@gdigest.github.io
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+TRANSP:TRANSPARENT
+SUMMARY:Showcase: New Year\, New Games 2027
+DESCRIPTION:Organizzazione: Insider Gaming\nDove guardarlo: YouTube\n\nGioc
+ hi in uscita nel 2027\, in 60-90 minuti. Orario non ancora annunciato.\n\n
+ Da Gamer's Calendar di Gamer's Digest: https://gdigest.github.io/calendar/
+ #showcase
+URL:https://gdigest.github.io/calendar/#showcase
+END:VEVENT
+END:VCALENDAR

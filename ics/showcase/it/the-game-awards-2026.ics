@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+DTSTAMP:20261130T000000Z
+UID:sc-the-game-awards-2026-20261211T0030@gdigest.github.io
+DTSTART:20261211T003000Z
+DTEND:20261211T040000Z
+SUMMARY:Showcase: The Game Awards 2026
+DESCRIPTION:Organizzazione: The Game Awards (Geoff Keighley)\nDove guardarl
+ o: YouTube\, Twitch\, TikTok\, X\nSito ufficiale: https://thegameawards.co
+ m/\n\nIn diretta dal Peacock Theater di Los Angeles: premi e annunci di nu
+ ovi giochi.\n\nDa Gamer's Calendar di Gamer's Digest: https://gdigest.gith
+ ub.io/calendar/#showcase
+URL:https://thegameawards.com/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Tra 15 minuti: The Game Awards 2026
+END:VALARM
+END:VEVENT
+END:VCALENDAR

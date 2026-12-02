@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+DTSTAMP:20261130T000000Z
+UID:sc-indie-live-expo-2026-12-20261201T0900@gdigest.github.io
+DTSTART:20261201T090000Z
+DTEND:20261201T130000Z
+SUMMARY:Showcase: INDIE Live Expo 2026.12.1
+DESCRIPTION:Organizer: Ryu's Office\nWhere to watch: YouTube\, Twitch\, X\,
+  TikTok\n\nSources disagree on the start time: this uses 6 PM Tokyo time f
+ rom the announcement.\n\nFrom Gamer's Calendar by Gamer's Digest: https://
+ gdigest.github.io/calendar/#showcase
+URL:https://gdigest.github.io/calendar/#showcase
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:In 15 minutes: INDIE Live Expo 2026.12.1
+END:VALARM
+END:VEVENT
+END:VCALENDAR

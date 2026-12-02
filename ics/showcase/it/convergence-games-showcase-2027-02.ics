@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+DTSTAMP:20261130T000000Z
+UID:sc-convergence-games-showcase-2027-02-20270218T1900@gdigest.github.io
+DTSTART:20270218T190000Z
+DTEND:20270218T213000Z
+SUMMARY:Showcase: Convergence Games Showcase
+DESCRIPTION:Organizzazione: Fourth Floor\nDove guardarlo: YouTube\, Twitch\
+ n\nGiochi indipendenti. Pre-show alle 19:00 GMT\, spettacolo principale da
+ lle 19:30 alle 21:30 GMT.\n\nDa Gamer's Calendar di Gamer's Digest: https:
+ //gdigest.github.io/calendar/#showcase
+URL:https://gdigest.github.io/calendar/#showcase
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Tra 15 minuti: Convergence Games Showcase
+END:VALARM
+END:VEVENT
+END:VCALENDAR

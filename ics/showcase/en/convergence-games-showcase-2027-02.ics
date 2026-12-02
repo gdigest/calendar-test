@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+DTSTAMP:20261130T000000Z
+UID:sc-convergence-games-showcase-2027-02-20270218T1900@gdigest.github.io
+DTSTART:20270218T190000Z
+DTEND:20270218T213000Z
+SUMMARY:Showcase: Convergence Games Showcase
+DESCRIPTION:Organizer: Fourth Floor\nWhere to watch: YouTube\, Twitch\n\nIn
+ die games. Pre-show at 7 PM GMT\, main show 7:30–9:30 PM GMT.\n\nFrom Ga
+ mer's Calendar by Gamer's Digest: https://gdigest.github.io/calendar/#show
+ case
+URL:https://gdigest.github.io/calendar/#showcase
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:In 15 minutes: Convergence Games Showcase
+END:VALARM
+END:VEVENT
+END:VCALENDAR

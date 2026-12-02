@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+DTSTAMP:20261130T000000Z
+UID:sc-pc-gaming-show-most-wanted-2026-20261203T2000@gdigest.github.io
+DTSTART:20261203T200000Z
+DTEND:20261203T220000Z
+SUMMARY:Showcase: PC Gaming Show: Most Wanted 2026
+DESCRIPTION:Organizer: PC Gamer\nWhere to watch: YouTube\, Twitch\, X\, Ste
+ am\nOfficial site: https://www.pcgamingshow.com/\n\nA countdown of the 20 
+ most anticipated PC games\, with over 70 games in total.\n\nFrom Gamer's C
+ alendar by Gamer's Digest: https://gdigest.github.io/calendar/#showcase
+URL:https://www.pcgamingshow.com/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:In 15 minutes: PC Gaming Show: Most Wanted 2026
+END:VALARM
+END:VEVENT
+END:VCALENDAR

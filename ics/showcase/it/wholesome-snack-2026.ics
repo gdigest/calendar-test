@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+DTSTAMP:20261130T000000Z
+UID:sc-wholesome-snack-2026-20261205T1700@gdigest.github.io
+DTSTART:20261205T170000Z
+DTEND:20261205T180000Z
+SUMMARY:Showcase: Wholesome Snack 2026
+DESCRIPTION:Organizzazione: Wholesome Games\nDove guardarlo: YouTube\, Twit
+ ch\nSito ufficiale: https://wholesomegames.com/\n\nOltre 25 annunci di gio
+ chi «cozy»\, in collaborazione con The Game Awards. Durata non annunciat
+ a.\n\nDa Gamer's Calendar di Gamer's Digest: https://gdigest.github.io/cal
+ endar/#showcase
+URL:https://wholesomegames.com/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Tra 15 minuti: Wholesome Snack 2026
+END:VALARM
+END:VEVENT
+END:VCALENDAR
