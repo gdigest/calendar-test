@@ -302,7 +302,7 @@ footer p { margin: 0; max-width: 80ch; }
 .sc-lead { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
 .sc-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
 .sc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
-.sc.ended .sc-poster { filter: grayscale(.85); }
+.sc.ended .sc-poster:not(.playing) { filter: grayscale(.85); }
 .sc-poster { position: relative; aspect-ratio: 16 / 9; color: #fff; overflow: hidden; display: flex; align-items: flex-end; padding: 14px 16px;
   background: radial-gradient(120% 90% at 85% 15%, hsl(var(--h) 85% 62% / .55), transparent 55%), linear-gradient(135deg, hsl(var(--h) 62% 36%), hsl(calc(var(--h) + 45) 70% 18%)); }
 .sc-poster::after { content: ""; position: absolute; right: -6%; top: 50%; width: 46%; aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%;
@@ -321,6 +321,13 @@ footer p { margin: 0; max-width: 80ch; }
 .sc-live button.on { background: #d92b2b; }
 .sc-live button:hover { filter: brightness(1.12); }
 .sc-live button svg { width: 14px; height: 14px; }
+.sc-fsbtn { position: absolute; top: 8px; right: 50px; z-index: 4; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(8, 12, 22, .8); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.sc-fsbtn svg { width: 18px; height: 18px; }
+.sc-poster.playing:fullscreen, .sc-poster.playing:-webkit-full-screen { aspect-ratio: auto; width: 100%; height: 100%; border-radius: 0; }
+/* Tutto schermo «simulato» dove il browser non lo permette (iPhone): la locandina copre tutta la finestra */
+.sc-poster.playing.sc-fs { position: fixed; inset: 0; z-index: 1000; aspect-ratio: auto; width: 100vw; height: 100vh; height: 100dvh; border-radius: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+html.sc-fs-on, html.sc-fs-on body { overflow: hidden; }
 .sc-close { position: absolute; top: 8px; right: 8px; z-index: 4; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(8, 12, 22, .8); color: #fff; font: 600 20px/1 var(--font-body); cursor: pointer; }
 .sc-badge { position: absolute; top: 10px; left: 10px; z-index: 2; font: 600 12px/1 var(--font-body); padding: 6px 9px; border-radius: 999px; background: rgba(8, 12, 22, .6); color: #fff; display: inline-flex; align-items: center; gap: 6px; }
 .sc-badge.live { background: #d92b2b; }
@@ -635,7 +642,7 @@ footer p { margin: 0; max-width: 80ch; }
       scWatch: "Dove guardarlo:", scSite: "Sito ufficiale", scSource: "Annuncio", scMonth: function (n) { return n + " showcase"; },
       evShow: "Showcase: ", evOrg: "Organizzazione: ", evWatch: "Dove guardarlo: ", evSite: "Sito ufficiale: ",
       favScHead: "Showcase", favGamesHead: "Giochi",
-      scWatchLive: "Guarda la diretta", scWatchReplay: "Guarda la replica", scOn: function (p) { return "Su " + p; }, scClose: "Chiudi il video",
+      scWatchLive: "Guarda la diretta", scWatchReplay: "Guarda la replica", scOn: function (p) { return "Su " + p; }, scClose: "Chiudi il video", scFull: "Tutto schermo", scFullExit: "Esci da tutto schermo",
       out: "Esce:", devBy: "Sviluppo", pubBy: "Publisher", cal: "Calendario", calNotFinal: "Data non definitiva",
       calNotFinalTitle: "Disponibile quando sarà annunciato il giorno di uscita",
       favOn: "Nei preferiti", favOnShort: "Salvato", favOff: "Aggiungi ai preferiti", favOffShort: "Salva",
@@ -728,7 +735,7 @@ footer p { margin: 0; max-width: 80ch; }
       scWatch: "Where to watch:", scSite: "Official site", scSource: "Announcement", scMonth: function (n) { return n + (n === 1 ? " showcase" : " showcases"); },
       evShow: "Showcase: ", evOrg: "Organizer: ", evWatch: "Where to watch: ", evSite: "Official site: ",
       favScHead: "Showcase", favGamesHead: "Games",
-      scWatchLive: "Watch live", scWatchReplay: "Watch the replay", scOn: function (p) { return "On " + p; }, scClose: "Close video",
+      scWatchLive: "Watch live", scWatchReplay: "Watch the replay", scOn: function (p) { return "On " + p; }, scClose: "Close video", scFull: "Full screen", scFullExit: "Exit full screen",
       out: "Out:", devBy: "Developer", pubBy: "Publisher", cal: "Calendar", calNotFinal: "Date not final",
       calNotFinalTitle: "Available once the release day is announced",
       favOn: "In favorites", favOnShort: "Saved", favOff: "Add to favorites", favOffShort: "Save",
@@ -1002,6 +1009,7 @@ footer p { margin: 0; max-width: 80ch; }
   function scWatchKey(s) { var w = scWatchOptions(s); return w ? w.kind + w.opts.length : ""; }
   function scPlayer(s) {
     return '<iframe src="' + esc(playing.src) + '" title="' + esc(s.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+      '<button class="sc-fsbtn" type="button" data-scfs="' + esc(s.id) + '" aria-label="' + esc(T.scFull) + '" title="' + esc(T.scFull) + '">' + ICON_FS + "</button>" +
       '<button class="sc-close" type="button" data-scstop="' + esc(s.id) + '" aria-label="' + esc(T.scClose) + '" title="' + esc(T.scClose) + '">×</button>';
   }
   function swapPoster(id) {
@@ -1015,7 +1023,40 @@ footer p { margin: 0; max-width: 80ch; }
     if (prev && prev !== id) swapPoster(prev);
     swapPoster(id);
   }
-  function stopShow() { var prev = playing && playing.id; playing = null; if (prev) swapPoster(prev); }
+  var ICON_FS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg>';
+  var ICON_FS_EXIT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 4h2v6H4V8h4zm6 0h2v4h4v2h-6zM4 14h6v6H8v-4H4zm10 0h6v2h-4v4h-2z"/></svg>';
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSync() {
+    var real = fsElement(), fake = document.querySelector(".sc-poster.sc-fs");
+    document.documentElement.classList.toggle("sc-fs-on", !!fake);
+    Array.prototype.forEach.call(document.querySelectorAll(".sc-fsbtn"), function (b) {
+      var on = b.parentNode === real || b.parentNode === fake;
+      b.innerHTML = on ? ICON_FS_EXIT : ICON_FS;
+      b.setAttribute("aria-label", on ? T.scFullExit : T.scFull); b.title = on ? T.scFullExit : T.scFull;
+    });
+  }
+  function fsExit() {
+    var fake = document.querySelector(".sc-poster.sc-fs");
+    if (fake) fake.classList.remove("sc-fs");
+    if (fsElement()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { } }
+    fsSync();
+  }
+  function fsToggle(btn) {
+    var box = btn.closest(".sc-poster"); if (!box) return;
+    if (fsElement() === box || box.classList.contains("sc-fs")) { fsExit(); return; }
+    var req = box.requestFullscreen || box.webkitRequestFullscreen;
+    var fake = function () { box.classList.add("sc-fs"); fsSync(); };
+    if (req) {
+      try {
+        var r = req.call(box);
+        if (r && r.then) r.then(fsSync, fake); else setTimeout(function () { if (fsElement() !== box) fake(); else fsSync(); }, 300);
+      } catch (e) { fake(); }
+    } else fake();
+  }
+  document.addEventListener("fullscreenchange", fsSync);
+  document.addEventListener("webkitfullscreenchange", fsSync);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.querySelector(".sc-poster.sc-fs")) fsExit(); });
+  function stopShow() { if (fsElement() || document.querySelector(".sc-poster.sc-fs")) fsExit(); var prev = playing && playing.id; playing = null; if (prev) swapPoster(prev); }
   function scPoster(s, st) {
     if (playing && playing.id === s.id) return '<div class="sc-poster playing" style="--h:' + s.hue + '" data-w="' + scWatchKey(s) + '">' + scPlayer(s) + "</div>";
     var w = scWatchOptions(s), live = "";
@@ -1453,6 +1494,8 @@ footer p { margin: 0; max-width: 80ch; }
       var pl = e.target.closest("[data-scplay]");
       if (pl) { playShow(pl.getAttribute("data-scplay"), +pl.getAttribute("data-i") || 0); return true; }
       if (e.target.closest("[data-scstop]")) { stopShow(); return true; }
+      var fsb = e.target.closest("[data-scfs]");
+      if (fsb) { fsToggle(fsb); return true; }
       var f = e.target.closest("[data-scfav]");
       if (f) {
         var fid = f.getAttribute("data-scfav");
