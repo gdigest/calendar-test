@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-03",
+    "it": {
+      "items": [
+        "Scheda Showcase",
+        "Diretta dentro la scheda, anche a tutto schermo",
+        "Preferiti nel calendario Google o Apple",
+        "Stella al posto di «Preferiti» sul telefono"
+      ],
+      "text": "Nuova scheda Showcase con gli eventi digitali di sviluppatori e publisher: immagine ufficiale quando c'è, organizzatore, data e ora nel fuso del dispositivo e in CET, PST, GMT e JST, conto alla rovescia, link per guardarli, Salva e Calendario. Da mezz'ora prima dell'inizio un tocco su «Guarda la diretta» apre YouTube o Twitch al posto dell'immagine, con il pulsante per il tutto schermo; dopo la fine c'è la replica, se è su YouTube. Gli showcase salvati compaiono nei Preferiti e finiscono anche nel file per il calendario. Il riquadro per importare i preferiti ora vale per Google Calendar e per il Calendario Apple: un solo pulsante per scaricare il file, istruzioni per il calendario scelto e, su iPhone, iPad e Mac, l'elenco «Aggiungi tutti» che si apre subito. Sul telefono la scheda Preferiti mostra la stella, e le schede in alto si adattano alla larghezza dello schermo."
+    },
+    "en": {
+      "items": [
+        "Showcase tab",
+        "Live streams inside the card, full screen too",
+        "Favorites in Google or Apple Calendar",
+        "Star instead of “Favorites” on phones"
+      ],
+      "text": "New Showcase tab with digital events from developers and publishers: official image when available, organizer, date and time in your time zone and in CET, PST, GMT and JST, countdown, where to watch, Save and Calendar. From half an hour before the start, tapping “Watch live” opens YouTube or Twitch in place of the image, with a full-screen button; after the show there's the replay if it's on YouTube. Saved showcases appear in Favorites and in the calendar file. The favorites import box now covers both Google Calendar and Apple Calendar: one button to download the file, instructions for your chosen calendar and, on iPhone, iPad and Mac, the “Add All” list opening straight away. On phones the Favorites tab shows a star, and the tabs fit the screen width."
+    }
+  },
+  {
     "date": "2026-12-02",
     "it": {
       "items": [
