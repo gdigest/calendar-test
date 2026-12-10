@@ -6,15 +6,18 @@ METHOD:PUBLISH
 X-WR-CALNAME:Gamer's Calendar
 BEGIN:VEVENT
 DTSTAMP:20261130T000000Z
-UID:sc-day-of-the-devs-tga-2026-20261209@gdigest.github.io
-DTSTART;VALUE=DATE:20261209
-DTEND;VALUE=DATE:20261210
-TRANSP:TRANSPARENT
+UID:sc-day-of-the-devs-tga-2026-20261209T1700@gdigest.github.io
+DTSTART:20261209T170000Z
+DTEND:20261209T180000Z
 SUMMARY:Showcase: Day of the Devs: The Game Awards Edition 2026
 DESCRIPTION:Organizzazione: Double Fine e iam8bit\nDove guardarlo: YouTube\
- , Twitch\nSito ufficiale: https://www.dayofthedevs.org/\n\nOrario non anco
- ra annunciato.\n\nDa Gamer's Calendar di Gamer's Digest: https://gdigest.g
- ithub.io/calendar/#showcase
+ , Twitch\nSito ufficiale: https://www.dayofthedevs.org/\n\nDa Gamer's Cale
+ ndar di Gamer's Digest: https://gdigest.github.io/calendar/#showcase
 URL:https://www.dayofthedevs.org/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Tra 15 minuti: Day of the Devs: The Game Awards Edition 2026
+END:VALARM
 END:VEVENT
 END:VCALENDAR

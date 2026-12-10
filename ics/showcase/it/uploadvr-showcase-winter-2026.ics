@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+DTSTAMP:20261130T000000Z
+UID:sc-uploadvr-showcase-winter-2026-20261210T2100@gdigest.github.io
+DTSTART:20261210T210000Z
+DTEND:20261210T220000Z
+SUMMARY:Showcase: The UploadVR Showcase: Winter 2026
+DESCRIPTION:Organizzazione: UploadVR\nDove guardarlo: YouTube\nSito ufficia
+ le: https://www.uploadvr.com/\n\nGiochi in realtà virtuale\, anche sui ca
+ nali di IGN. Gematsu indica le 10:00 del Pacifico\, l'annuncio di UploadVR
+  le 13:00: uso l'orario dell'annuncio. Durata non annunciata.\n\nDa Gamer'
+ s Calendar di Gamer's Digest: https://gdigest.github.io/calendar/#showcase
+URL:https://www.uploadvr.com/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Tra 15 minuti: The UploadVR Showcase: Winter 2026
+END:VALARM
+END:VEVENT
+END:VCALENDAR
