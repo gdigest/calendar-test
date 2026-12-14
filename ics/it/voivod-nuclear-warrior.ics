@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:voivod-nuclear-warrior-20270126@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Uscita: Voivod: The Nuclear Warrior
+DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\, Switch\nSviluppatore:
+  Chaosmonger Studio\nPublisher: Chaosmonger Studio\nGenere: Azione\, Avven
+ tura\n\nDa Gamer's Calendar di Gamer's Digest: https://gdigest.github.io/c
+ alendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

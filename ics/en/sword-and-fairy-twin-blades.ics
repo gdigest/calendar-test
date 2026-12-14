@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:sword-and-fairy-twin-blades-20270528@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
+SUMMARY:Release: Sword & Fairy: The Twin Blades
+DESCRIPTION:Platforms: PC\, PS5\nDeveloper: UP Software\nPublisher: CubeGam
+ e\, Denmu Éditions\nGenre: RPG\n\nFrom Gamer's Calendar by Gamer's Digest
+ : https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

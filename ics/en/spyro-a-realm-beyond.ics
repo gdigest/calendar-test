@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:spyro-a-realm-beyond-20270402@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:Release: Spyro: A Realm Beyond
+DESCRIPTION:Platforms: PC\, PS5\, Xbox Series X|S\, Switch 2\nDeveloper: To
+ ys for Bob\nPublisher: Activision\nGenre: Platformer\n\nFrom Gamer's Calen
+ dar by Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

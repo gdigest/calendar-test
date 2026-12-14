@@ -5,10 +5,10 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Gamer's Calendar
 BEGIN:VEVENT
-UID:road-of-dust-and-sorrow-20261203@gdigest.github.io
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261203
-DTEND;VALUE=DATE:20261204
+UID:road-of-dust-and-sorrow-20270219@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
 SUMMARY:Uscita: The Road of Dust and Sorrow
 DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\, Switch 2\, Switch\nSv
  iluppatore: Painted Black Games\nPublisher: Silver Lining Interactive\nGen

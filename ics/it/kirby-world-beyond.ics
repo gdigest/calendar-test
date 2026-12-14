@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:kirby-world-beyond-20270304@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Uscita: Kirby and the World Beyond
+DESCRIPTION:Piattaforme: Switch 2\nSviluppatore: HAL Laboratory\nPublisher:
+  Nintendo\nGenere: Platform\, Avventura\n\nDa Gamer's Calendar di Gamer's 
+ Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:lufia-sinistrals-saga-20270422@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:Release: Lufia I & II: The Sinistrals Saga
+DESCRIPTION:Platforms: PC\, PS5\, Switch 2\, Switch\nDeveloper: Taito\nPubl
+ isher: Taito\, Clear River Games\nGenre: RPG\, Compilation\n\nFrom Gamer's
+  Calendar by Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

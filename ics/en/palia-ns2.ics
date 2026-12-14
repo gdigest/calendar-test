@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:palia-ns2-20261208@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Release: Palia – Nintendo Switch 2 Edition
+DESCRIPTION:Platforms: Switch 2\nDeveloper: Singularity 6\nPublisher: Singu
+ larity 6\nGenre: Life sim\, MMO\n\nFrom Gamer's Calendar by Gamer's Digest
+ : https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:mr-records-20270325@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Release: Mr. Records
+DESCRIPTION:Platforms: PC\, PS5\, Xbox Series X|S\, Switch 2\nDeveloper: Gl
+ ee-Cheese Studio\nPublisher: Wired Productions\, Gamersky Games\nGenre: Si
+ mulation\n\nFrom Gamer's Calendar by Gamer's Digest: https://gdigest.githu
+ b.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

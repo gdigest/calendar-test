@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:13z-zodiac-trials-20270114@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Uscita: 13Z: The Zodiac Trials
+DESCRIPTION:Piattaforme: PC\, PS5\, Switch 2\nSviluppatore: Mixed Realms\nP
+ ublisher: Mixed Realms\, Aquila\nGenere: Azione\, Avventura\n\nDa Gamer's 
+ Calendar di Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+DTSTAMP:20261214T000000Z
+UID:sc-mega-man-anniversary-special-2026-20261216T2200@gdigest.github.io
+DTSTART:20261216T220000Z
+DTEND:20261216T223000Z
+SUMMARY:Showcase: Mega Man Anniversary Special
+DESCRIPTION:Organizzazione: Capcom\nDove guardarlo: YouTube\n\nPer i 39 ann
+ i di Mega Man: novità su Mega Man: Dual Override\, compresa la data di us
+ cita\, e i piani per i 40 anni della serie. Circa 30 minuti secondo il cal
+ endario di Gematsu.\n\nDa Gamer's Calendar di Gamer's Digest: https://gdig
+ est.github.io/calendar/#showcase
+URL:https://gdigest.github.io/calendar/#showcase
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Tra 15 minuti: Mega Man Anniversary Special
+END:VALARM
+END:VEVENT
+END:VCALENDAR

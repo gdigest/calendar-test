@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:lords-of-the-fallen-2-20270429@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:Uscita: Lords of the Fallen II
+DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\nSviluppatore: Hexworks
+ \nPublisher: CI Games\nGenere: Action RPG\, Soulslike\n\nDa Gamer's Calend
+ ar di Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:nioh-3-complete-edition-20270128@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Release: Nioh 3: Complete Edition
+DESCRIPTION:Platforms: PC\, PS5\, Xbox Series X|S\nDeveloper: Team Ninja\nP
+ ublisher: Koei Tecmo\nGenre: Action RPG\, Soulslike\n\nFrom Gamer's Calend
+ ar by Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

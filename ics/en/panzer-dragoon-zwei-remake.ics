@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:panzer-dragoon-zwei-remake-20270121@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Release: Panzer Dragoon Zwei: Remake
+DESCRIPTION:Platforms: PC\, PS5\, PS4\, Xbox Series X|S\, Xbox One\, Switch
+ \nDeveloper: Forever Entertainment\nPublisher: Forever Entertainment\nGenr
+ e: Shooter\n\nFrom Gamer's Calendar by Gamer's Digest: https://gdigest.git
+ hub.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

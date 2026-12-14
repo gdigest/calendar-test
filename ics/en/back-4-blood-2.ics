@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:back-4-blood-2-20270527@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:Release: Back 4 Blood 2
+DESCRIPTION:Platforms: PC\, PS5\, Xbox Series X|S\nDeveloper: Turtle Rock S
+ tudios\nPublisher: Turtle Rock Studios\nGenre: Shooter (FPS)\, Co-op\n\nFr
+ om Gamer's Calendar by Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

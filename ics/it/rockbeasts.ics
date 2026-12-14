@@ -5,10 +5,10 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Gamer's Calendar
 BEGIN:VEVENT
-UID:rockbeasts-20270129@gdigest.github.io
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20270129
-DTEND;VALUE=DATE:20270130
+UID:rockbeasts-20270127@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
 SUMMARY:Uscita: Rockbeasts
 DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\, Switch\nSviluppatore:
   Lichthund\nPublisher: Lichthund\, Critical Role\nGenere: GDR\, Avventura\

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:kitaria-fables-2-20270422@gdigest.github.io
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:Uscita: Kitaria Fables 2
+DESCRIPTION:Piattaforme: PC\, PS5\, Xbox Series X|S\, Switch 2\nSviluppator
+ e: Secret Level Studios\, Twin Hearts\nPublisher: PQube\nGenere: Action RP
+ G\n\nDa Gamer's Calendar di Gamer's Digest: https://gdigest.github.io/cale
+ ndar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
