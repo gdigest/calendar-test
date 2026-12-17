@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+DTSTAMP:20261214T000000Z
+UID:sc-metroid-ravenous-direct-2027-20270107T1400@gdigest.github.io
+DTSTART:20270107T140000Z
+DTEND:20270107T141500Z
+SUMMARY:Showcase: Metroid Ravenous Direct
+DESCRIPTION:Organizzazione: Nintendo\nDove guardarlo: YouTube\nSito ufficia
+ le: https://www.nintendo.com/\n\nCirca 15 minuti dedicati interamente a Me
+ troid Ravenous\, in uscita il 28 gennaio su Nintendo Switch 2.\n\nDa Gamer
+ 's Calendar di Gamer's Digest: https://gdigest.github.io/calendar/#showcas
+ e
+URL:https://www.nintendo.com/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Tra 15 minuti: Metroid Ravenous Direct
+END:VALARM
+END:VEVENT
+END:VCALENDAR

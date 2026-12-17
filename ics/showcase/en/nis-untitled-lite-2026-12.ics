@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+DTSTAMP:20261214T000000Z
+UID:sc-nis-untitled-lite-2026-12-20261217T1100@gdigest.github.io
+DTSTART:20261217T110000Z
+DTEND:20261217T113000Z
+SUMMARY:Showcase: Nippon Ichi Software UNTITLED// Lite
+DESCRIPTION:Organizer: Nippon Ichi Software\nWhere to watch: YouTube\nOffic
+ ial site: https://nippon1.jp/\n\nNews on previously announced games\, from
+  major updates to downloadable content\, plus new trailers and discounts. 
+ About 30 minutes according to Gematsu's calendar.\n\nFrom Gamer's Calendar
+  by Gamer's Digest: https://gdigest.github.io/calendar/#showcase
+URL:https://nippon1.jp/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:In 15 minutes: Nippon Ichi Software UNTITLED// Lite
+END:VALARM
+END:VEVENT
+END:VCALENDAR
