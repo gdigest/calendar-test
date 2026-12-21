@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:rideshare-stimulator-20270209@gdigest.github.io
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:Release: Rideshare "Stimulator"
+DESCRIPTION:Platforms: PC\, PS5\, Xbox Series X|S\nDeveloper: UNIGINE\nPubl
+ isher: Saber Interactive\nGenre: Driving sim\, Management\n\nFrom Gamer's 
+ Calendar by Gamer's Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

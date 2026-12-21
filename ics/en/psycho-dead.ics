@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:psycho-dead-20270415@gdigest.github.io
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Release: Psycho Dead
+DESCRIPTION:Platforms: PC\, PS5\nDeveloper: Moon Catalyst\nPublisher: Moon 
+ Catalyst\nGenre: Survival horror\n\nFrom Gamer's Calendar by Gamer's Diges
+ t: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

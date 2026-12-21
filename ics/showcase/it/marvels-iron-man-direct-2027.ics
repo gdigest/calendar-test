@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+DTSTAMP:20261221T000000Z
+UID:sc-marvels-iron-man-direct-2027-20270120@gdigest.github.io
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+TRANSP:TRANSPARENT
+SUMMARY:Showcase: Marvel's Iron Man Direct
+DESCRIPTION:Organizzazione: Electronic Arts e Motive\nDove guardarlo: YouTu
+ be\nSito ufficiale: https://www.ea.com/games/marvel/iron-man\n\nPresentazi
+ one dedicata a Marvel's Iron Man\, in uscita nel 2027. Anche su Disney+. O
+ rario e durata non ancora annunciati.\n\nDa Gamer's Calendar di Gamer's Di
+ gest: https://gdigest.github.io/calendar/#showcase
+URL:https://www.ea.com/games/marvel/iron-man
+END:VEVENT
+END:VCALENDAR

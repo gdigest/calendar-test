@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:gungrave-gore-blood-heat-20270325@gdigest.github.io
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Release: Gungrave G.O.R.E: Blood Heat
+DESCRIPTION:Platforms: PC\, PS5\, Xbox Series X|S\nDeveloper: Iggymob\nPubl
+ isher: Iggymob\nGenre: Action\, Shooter\n\nFrom Gamer's Calendar by Gamer'
+ s Digest: https://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

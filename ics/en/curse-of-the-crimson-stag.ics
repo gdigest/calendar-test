@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:curse-of-the-crimson-stag-20270118@gdigest.github.io
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Release: Curse of the Crimson Stag
+DESCRIPTION:Platforms: PC\, PS5\, Xbox Series X|S\, Switch\nDeveloper: One 
+ O One Games\nPublisher: Daedalic Entertainment\nGenre: Adventure\, Horror\
+ n\nFrom Gamer's Calendar by Gamer's Digest: https://gdigest.github.io/cale
+ ndar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

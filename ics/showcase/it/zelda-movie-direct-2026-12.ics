@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+DTSTAMP:20261221T000000Z
+UID:sc-zelda-movie-direct-2026-12-20261222T1400@gdigest.github.io
+DTSTART:20261222T140000Z
+DTEND:20261222T141500Z
+SUMMARY:Showcase: The Legend of Zelda (Movie) Direct
+DESCRIPTION:Organizzazione: Nintendo\nDove guardarlo: YouTube\nSito ufficia
+ le: https://www.nintendo.com/us/nintendo-direct/12-22-2026/\n\nPrimo sguar
+ do al film live action di The Legend of Zelda: non ci saranno novità sui 
+ giochi. Durata indicativa: Gematsu non ne riporta una ufficiale.\n\nDa Gam
+ er's Calendar di Gamer's Digest: https://gdigest.github.io/calendar/#showc
+ ase
+URL:https://www.nintendo.com/us/nintendo-direct/12-22-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Tra 15 minuti: The Legend of Zelda (Movie) Direct
+END:VALARM
+END:VEVENT
+END:VCALENDAR

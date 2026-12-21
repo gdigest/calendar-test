@@ -5,14 +5,14 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Gamer's Calendar
 BEGIN:VEVENT
-UID:no-ghosts-at-the-grand-20261216@gdigest.github.io
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
+UID:no-ghosts-at-the-grand-20270211@gdigest.github.io
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
 SUMMARY:Uscita: There Are No Ghosts at the Grand
-DESCRIPTION:Piattaforme: PC\, Xbox Series X|S\nSviluppatore: Friday Sundae\
- nPublisher: Friday Sundae\nGenere: Simulazione\, Avventura\n\nDa Gamer's C
- alendar di Gamer's Digest: https://gdigest.github.io/calendar/
+DESCRIPTION:Piattaforme: PC\nSviluppatore: Friday Sundae\nPublisher: Friday
+  Sundae\nGenere: Simulazione\, Avventura\n\nDa Gamer's Calendar di Gamer's
+  Digest: https://gdigest.github.io/calendar/
 URL:https://gdigest.github.io/calendar/
 TRANSP:TRANSPARENT
 END:VEVENT

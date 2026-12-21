@@ -5,10 +5,10 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Gamer's Calendar
 BEGIN:VEVENT
-UID:wandering-sword-console-20270121@gdigest.github.io
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
+UID:wandering-sword-console-20270318@gdigest.github.io
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
 SUMMARY:Uscita: Wandering Sword
 DESCRIPTION:Piattaforme: PS5\, Xbox Series X|S\, Switch 2\, Switch\nSvilupp
  atore: The Swordman Studio\nPublisher: Clouded Leopard Entertainment\, Spi

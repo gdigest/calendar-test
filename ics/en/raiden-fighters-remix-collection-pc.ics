@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gamer's Digest//Gamer's Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gamer's Calendar
+BEGIN:VEVENT
+UID:raiden-fighters-remix-collection-pc-20261224@gdigest.github.io
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Release: Raiden Fighters Remix Collection
+DESCRIPTION:Platforms: PC\nDeveloper: MOSS\nPublisher: H2 Interactive\nGenr
+ e: Shooter\, Compilation\n\nFrom Gamer's Calendar by Gamer's Digest: https
+ ://gdigest.github.io/calendar/
+URL:https://gdigest.github.io/calendar/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
